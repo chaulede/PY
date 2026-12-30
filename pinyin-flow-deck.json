@@ -731,58 +731,6 @@
     "sentTip": "Practice the tone clearly.",
     "tip": "Strong puff of air on 'p', then rise smoothly."
   },
-  "p+a|3": {
-    "py": "pǎ",
-    "simp": "葩",
-    "trad": "葩",
-    "meaning": "flower",
-    "struct": "V6 Export",
-    "parts": [
-      [
-        "葩",
-        "flower"
-      ]
-    ],
-    "words": [
-      [
-        "qí pǎ",
-        "奇葩",
-        "奇葩",
-        "rare bloom"
-      ]
-    ],
-    "sent": [
-      [
-        "朵",
-        "duǒ",
-        ""
-      ],
-      [
-        "朵",
-        "duǒ",
-        ""
-      ],
-      [
-        "奇",
-        "qí",
-        ""
-      ],
-      [
-        "葩",
-        "pā",
-        ""
-      ],
-      [
-        "。",
-        "",
-        ""
-      ]
-    ],
-    "sentZhS": "朵朵奇葩。",
-    "sentZhT": "朵朵奇葩。",
-    "sentEn": "Rare blooms.",
-    "sentTip": "Practice the tone clearly."
-  },
   "p+a|4": {
     "py": "pà",
     "simp": "怕",
@@ -11468,7 +11416,7 @@
     "py": "guǎn",
     "simp": "馆",
     "trad": "館",
-    "meaning": "hall /馆",
+    "meaning": "hall / library",
     "struct": "5-Book Merged",
     "parts": [
       [
@@ -15015,7 +14963,7 @@
     "sent": [
       [
         "簸",
-        "bǒ",
+        "bò",
         ""
       ],
       [
@@ -15106,8 +15054,8 @@
     "sentTip": "Common fallback character; edit or sync DB anytime.",
     "tip": "Blend initial 'b' with final 'u' clearly."
   },
-  "b+u|2": {
-    "py": "bú",
+  "b+u|3": {
+    "py": "bǔ",
     "simp": "捕",
     "trad": "捕",
     "meaning": "catch",
@@ -15120,7 +15068,7 @@
     ],
     "words": [
       [
-        "bú",
+        "bǔ",
         "捕",
         "捕",
         "catch"
@@ -15141,44 +15089,6 @@
     "sentZhS": "捕。",
     "sentZhT": "捕。",
     "sentEn": "catch",
-    "sentTip": "Common fallback character; edit or sync DB anytime.",
-    "tip": "Blend initial 'b' with final 'u' clearly."
-  },
-  "b+u|3": {
-    "py": "bǔ",
-    "simp": "补",
-    "trad": "補",
-    "meaning": "repair",
-    "struct": "Auto-filled common",
-    "parts": [
-      [
-        "补",
-        "repair"
-      ]
-    ],
-    "words": [
-      [
-        "bǔ",
-        "补",
-        "補",
-        "repair"
-      ]
-    ],
-    "sent": [
-      [
-        "补",
-        "bǔ",
-        ""
-      ],
-      [
-        "。",
-        "",
-        ""
-      ]
-    ],
-    "sentZhS": "补。",
-    "sentZhT": "補。",
-    "sentEn": "repair",
     "sentTip": "Common fallback character; edit or sync DB anytime.",
     "tip": "Blend initial 'b' with final 'u' clearly."
   },
@@ -15699,7 +15609,7 @@
     "sent": [
       [
         "佛",
-        "fú",
+        "fó",
         ""
       ],
       [
@@ -15905,7 +15815,7 @@
     "tip": "Blend initial 'd' with final 'e' clearly."
   },
   "d+e|4": {
-    "py": "dè",
+    "py": "dé",
     "simp": "德",
     "trad": "德",
     "meaning": "virtue",
@@ -15918,7 +15828,7 @@
     ],
     "words": [
       [
-        "dè",
+        "dé",
         "德",
         "德",
         "virtue"
@@ -16041,7 +15951,7 @@
     "sent": [
       [
         "勒",
-        "lēi",
+        "lē",
         ""
       ],
       [
