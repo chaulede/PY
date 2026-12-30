@@ -1,804 +1,1006 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pinyin Flow Card · Built-in Starter &amp; DB Sync</title>
-  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3/dist/index.js"></script>
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --accent-text: #1d4ed8;
-      --success: #15803d;
-      --shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pinyin Flow — Classroom Studio (Full)</title>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --brand: #15803d;
+    --brand-soft: #dcfce7;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: #fff; border-bottom: 1px solid var(--line);
+    padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button {
+    font: inherit; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer;
+  }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 600; }
+  button.tone-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.active-tool { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 600; }
+  .pill {
+    padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--brand-soft); color: var(--brand); border: 1px solid #86efac;
+  }
+  .status-bar {
+    max-width: 1280px; margin: 12px auto 0; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    font-size: 13px; color: var(--muted);
+  }
+  .grid-3 {
+    max-width: 1280px; margin: 12px auto; padding: 0 16px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  @media (max-width: 980px) { .grid-3 { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--card); border: 2px solid #86efac; border-radius: 20px;
+    padding: 18px; display: flex; flex-direction: column; min-height: 460px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .step-tag {
+    background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 12px;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .blend-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0 14px; }
+  .tile {
+    width: 104px; height: 118px; border-radius: 16px; border: 2px solid var(--brand);
+    background: #f0fdf4; display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 800; color: var(--ink);
+  }
+  .py-big { font-size: 68px; font-weight: 800; text-align: center; color: var(--brand); line-height: 1.1; margin: 6px 0 12px; }
+  .tone-box {
+    border: 2px solid var(--brand); border-radius: 16px; padding: 14px; text-align: center;
+    background: #f8fafc; margin-bottom: 12px;
+  }
+  .tone-cue {
+    border: 1.5px solid var(--brand); border-radius: 14px; padding: 12px; text-align: center;
+    font-weight: 600; color: var(--ink); background: #fff;
+  }
+  .writer-frame {
+    width: 240px; height: 240px; margin: 0 auto 10px; border: 2px solid var(--brand);
+    border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .char-title { font-size: 24px; font-weight: 800; text-align: center; color: var(--accent); margin: 4px 0; }
+  .meaning-text { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
+  .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .panel-foot {
+    margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line);
+    background: #f8fafc; font-size: 18px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn.next-blue { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+  .invalid-banner {
+    background: var(--warn-soft); border: 1.5px solid #f59e0b; color: #78350f;
+    border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.55; text-align: center;
+  }
+  .writer-status { text-align: center; font-size: 12px; color: var(--muted); min-height: 18px; margin-bottom: 6px; }
+  .page2 {
+    max-width: 1280px; margin: 12px auto 28px; padding: 0 16px; display: none;
+  }
+  .page2.active { display: block; }
+  .card-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px;
+  }
+  .words-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .word-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #f8fafc; }
+  .sent-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .sent-tok { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; min-width: 52px; text-align: center; background: #f8fafc; }
+  .sent-tok .py { font-size: 12px; color: var(--accent); }
+  .sent-tok .ch { font-size: 22px; font-weight: 700; }
+  .bottom-nav {
+    max-width: 1280px; margin: 10px auto 28px; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* One-screen classroom view mode & compact charts */
+  .view-tabs {
+    max-width: 1280px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; }
+  body.one-screen .charts-section { display: none; }
+  body.charts-only #page1,
+  body.charts-only #page2,
+  body.charts-only .bottom-nav { display: none; }
+  body.charts-only .charts-section {
+    display: grid; margin-top: 12px; min-height: calc(100vh - 155px); align-content: start;
+  }
+  .charts-section {
+    max-width: 1280px; margin: 12px auto 24px; padding: 0 16px;
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px;
+  }
+  @media (max-width: 960px) { .charts-section { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: var(--card); border: 2px solid #86efac; border-radius: 20px;
+    padding: 14px 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .chart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; gap: 8px;
+  }
+  .chart-head strong { font-size: 16px; color: var(--ink); }
+  .chart-sub { font-size: 12px; color: var(--muted); }
+  .chart-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 7px;
+  }
+  .chart-btn {
+    padding: 9px 4px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #f8fafc; color: var(--ink); font-size: 21px; font-weight: 800;
+    cursor: pointer; text-align: center; transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .chart-btn:hover { background: var(--brand-soft); border-color: var(--brand); transform: translateY(-1px); }
+  .chart-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-size: 18px;
-    }
-
-    .topbar {
-      background: #fff;
-      border-bottom: 2px solid var(--border);
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      flex-wrap: wrap;
-    }
-    .nav-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-size: 20px; font-weight: 900; color: var(--accent-text); margin-right: 4px; }
-    .sel {
-      border: 2px solid var(--border);
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-group { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; gap: 2px; }
-    .pill-btn {
-      border: none; background: transparent; padding: 7px 12px; border-radius: 8px;
-      font-size: 15px; font-weight: 800; color: #1e293b; cursor: pointer;
-    }
-    .pill-btn.active { background: var(--accent); color: #fff; }
-
-    .settings-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
-    .settings-trigger {
-      border: 2px solid var(--border); background: #fff; color: #0f172a;
-      padding: 7px 14px; border-radius: 10px; font-size: 16px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .settings-trigger.open, .settings-trigger.editing {
-      border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text);
-    }
-    .settings-panel {
-      position: absolute; top: calc(100% + 8px); right: 0;
-      width: 356px; max-height: calc(100vh - 76px); overflow-y: auto;
-      background: #fff; border: 2px solid var(--border);
-      border-radius: 16px; padding: 14px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-      display: none; flex-direction: column; gap: 12px; z-index: 50;
-    }
-    .settings-panel.open { display: flex; }
-    .setting-row { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
-    .setting-row:first-child { border-top: none; padding-top: 0; }
-    .setting-label { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: 0.4px; }
-    .toggle-btn {
-      width: 100%; border: 2px solid var(--border); background: #fff; color: #0f172a;
-      padding: 8px 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
-      text-align: center;
-    }
-    .toggle-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
-    .mini-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .cfg-input, .cfg-select {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 9px; padding: 6px 10px;
-      font-size: 14px; font-weight: 600; color: #0f172a; background: #f8fafc;
-    }
-    .sync-status { font-size: 13px; font-weight: 700; color: var(--muted); min-height: 18px; }
-
-    .stage-meta {
-      max-width: 1540px; width: 100%; margin: 10px auto 4px; padding: 0 20px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
-    .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge {
-      background: var(--accent); color: #fff; padding: 5px 16px; border-radius: 999px;
-      font-weight: 900; font-size: 18px;
-    }
-    .badge-soft {
-      background: var(--accent-soft); color: var(--accent-text); border: 2px solid var(--accent);
-      padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 16px;
-    }
-    .badge-edited {
-      background: #fef3c7; color: #92400e; border: 2px solid #f59e0b;
-      padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 14px;
-    }
-    .counter { font-size: 18px; font-weight: 900; color: var(--muted); }
-
-    .main {
-      flex: 1; max-width: 1540px; width: 100%; margin: 0 auto; padding: 6px 20px 14px;
-      display: flex; align-items: stretch;
-    }
-    .stage-grid { width: 100%; display: grid; gap: 18px; align-items: stretch; }
-    .stage-1 { grid-template-columns: 1fr 1fr 1.2fr; }
-    .stage-2 { grid-template-columns: 0.85fr 1.55fr; }
-
-    .card {
-      background: var(--card); border: 2.5px solid var(--border); border-radius: 24px;
-      padding: 20px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 0;
-    }
-    body.edit-mode .card { border-style: dashed; border-color: var(--accent); }
-    .card-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
-    }
-    .step-tag {
-      background: var(--accent-soft); color: var(--accent-text); border: 1.5px solid var(--accent);
-      font-size: 15px; font-weight: 900; padding: 4px 12px; border-radius: 999px; white-space: nowrap;
-    }
-    .card-title { text-align: right; }
-    .card-title .en { font-size: 21px; font-weight: 900; color: #0f172a; }
-    .card-title .zh { font-size: 15px; font-weight: 700; color: var(--muted); }
-
-    .card-body {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 14px; text-align: center; min-height: 0;
-    }
-
-    .edit-stack { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; }
-    .edit-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .edit-field { display: flex; flex-direction: column; gap: 4px; }
-    .edit-field label { font-size: 12px; font-weight: 800; color: var(--muted); }
-    .edit-input, .edit-textarea {
-      width: 100%; border: 2px solid var(--border); border-radius: 12px; padding: 8px 12px;
-      font-size: 17px; font-weight: 700; color: #0f172a; background: #f8fafc;
-      font-family: inherit;
-    }
-    .edit-input:focus, .edit-textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
-    .edit-textarea { min-height: 76px; resize: vertical; }
-    .edit-actions-bar {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-top: 10px; flex-wrap: wrap;
-    }
-    .edit-hint { font-size: 13px; font-weight: 700; color: var(--muted); }
-
-    .blend-box { display: flex; align-items: center; justify-content: center; gap: 16px; }
-    .letter-tile {
-      min-width: 118px; height: 132px; padding: 0 14px; border: 3px solid var(--border); border-radius: 22px;
-      display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 900; background: #f8fafc;
-    }
-    .letter-tile.initial { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
-    .plus { font-size: 44px; font-weight: 900; color: var(--muted); }
-    .sub-labels {
-      display: flex; justify-content: space-between; width: 268px;
-      font-size: 16px; font-weight: 900; color: var(--muted); letter-spacing: 1px;
-    }
-    .tip-text { font-size: 21px; line-height: 1.45; font-weight: 600; color: #1e293b; max-width: 390px; }
-
-    .big-pinyin { font-size: 86px; font-weight: 900; color: var(--accent-text); line-height: 1.05; }
-    .contour-box {
-      width: 100%; max-width: 350px; height: 120px; border: 2px solid var(--border);
-      border-radius: 18px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 8px;
-    }
-    .analogy-box {
-      background: var(--accent-soft); color: #0f172a; border: 1.5px solid var(--accent);
-      border-radius: 16px; padding: 12px 16px; font-size: 21px; font-weight: 800; line-height: 1.35; width: 100%;
-    }
-
-    .writer-wrap {
-      position: relative; width: 264px; height: 264px; border: 4px solid var(--accent);
-      border-radius: 22px; background: #fff; overflow: hidden;
-    }
-    .tianzige {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(to right, transparent calc(50% - 1px), rgba(37,99,235,0.22) calc(50% - 1px), rgba(37,99,235,0.22) calc(50% + 1px), transparent calc(50% + 1px)),
-        linear-gradient(to bottom, transparent calc(50% - 1px), rgba(37,99,235,0.22) calc(50% - 1px), rgba(37,99,235,0.22) calc(50% + 1px), transparent calc(50% + 1px)),
-        linear-gradient(45deg, transparent calc(50% - 0.75px), rgba(37,99,235,0.12) calc(50% - 0.75px), rgba(37,99,235,0.12) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
-        linear-gradient(-45deg, transparent calc(50% - 0.75px), rgba(37,99,235,0.12) calc(50% - 0.75px), rgba(37,99,235,0.12) calc(50% + 0.75px), transparent calc(50% + 0.75px));
-    }
-    #hanzi-target { position: relative; z-index: 2; width: 264px; height: 264px; cursor: crosshair; }
-    .trace-status { font-size: 20px; font-weight: 900; color: var(--accent-text); min-height: 28px; }
-    .trace-status.ok { color: var(--success); }
-    .char-meaning { font-size: 28px; font-weight: 900; color: var(--accent-text); }
-    .parts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .part-chip {
-      background: #f1f5f9; border: 2px solid var(--border); padding: 6px 14px;
-      border-radius: 999px; font-size: 18px; font-weight: 800;
-    }
-    .writer-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
-
-    .word-list { width: 100%; display: flex; flex-direction: column; gap: 14px; }
-    .word-item {
-      width: 100%; border: 2.5px solid var(--border); border-radius: 18px; padding: 16px 20px;
-      background: #f8fafc; display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; text-align: left;
-    }
-    .word-item:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .word-py { font-size: 22px; color: var(--accent-text); font-weight: 800; }
-    .word-hz { font-size: 46px; font-weight: 900; color: #0f172a; line-height: 1.15; }
-    .word-en { font-size: 22px; color: var(--muted); font-weight: 700; }
-
-    .gloss-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .gloss-chip {
-      border: 2.5px solid var(--border); border-radius: 18px; padding: 14px 20px; min-width: 112px;
-      background: #f8fafc; text-align: center; cursor: pointer;
-    }
-    .gloss-chip.focus { background: var(--accent-soft); border-color: var(--accent); }
-    .gloss-hz { font-size: 56px; font-weight: 900; line-height: 1.1; }
-    .gloss-py { font-size: 22px; color: var(--accent-text); font-weight: 800; margin-top: 4px; }
-    .gloss-en { font-size: 18px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .sentence-en { font-size: 32px; font-weight: 900; color: #0f172a; margin-top: 8px; }
-    .sentence-tip {
-      font-size: 20px; font-weight: 700; color: #1e293b; background: #f1f5f9;
-      padding: 12px 18px; border-radius: 16px; max-width: 640px;
-    }
-
-    .wb-tools-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .mini-btn {
-      border: 1.5px solid var(--border); background: #fff; color: #0f172a;
-      padding: 5px 10px; border-radius: 9px; font-size: 14px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-    }
-    .mini-btn.active, .mini-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .color-dot { width: 22px; height: 22px; border-radius: 999px; border: 2px solid #0f172a; cursor: pointer; }
-    .wb-dock-grid { flex: 1; display: grid; grid-template-columns: 0.42fr 1.58fr; gap: 12px; min-height: 0; }
-    .wb-dock-grid.no-pad { grid-template-columns: 1fr; }
-    .wb-dock-grid.no-pad .wb-pad-box { display: none; }
-    .wb-pad-box { border: 2px dashed var(--border); border-radius: 16px; background: #fff; display: flex; flex-direction: column; overflow: hidden; min-height: 220px; }
-    .wb-pad-head { padding: 6px 10px; font-size: 13px; font-weight: 800; color: var(--muted); border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .wb-pad-canvas-wrap { flex: 1; position: relative; min-height: 0; }
-    #wb-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
-    .wb-write-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; text-align: left; }
-    .wb-input { width: 100%; border: 2.5px solid var(--border); border-radius: 16px; padding: 12px 16px; font-size: 30px; font-weight: 800; line-height: 1.35; resize: none; min-height: 96px; color: #0f172a; }
-    .wb-input:focus { outline: none; border-color: var(--accent); }
-    .wb-status { font-size: 14px; font-weight: 700; color: var(--muted); }
-    .wb-preview { flex: 1; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; background: #f8fafc; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
-    .wb-ruby-line { display: flex; flex-wrap: wrap; gap: 10px 8px; align-items: flex-end; }
-    .wb-token { display: inline-flex; flex-direction: column; align-items: center; }
-    .wb-token-py { font-size: 23px; font-weight: 800; color: var(--accent-text); line-height: 1.1; }
-    .wb-token-hz { font-size: 50px; font-weight: 900; color: #0f172a; line-height: 1.15; }
-    .wb-en-box { border-top: 2px dashed var(--border); padding-top: 12px; font-size: 28px; font-weight: 800; color: #1e293b; min-height: 58px; }
-
-    .btn {
-      border: 2px solid var(--border); background: #fff; color: #0f172a;
-      padding: 11px 18px; border-radius: 14px; font-size: 19px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn:hover { background: #f1f5f9; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .icon-action-btn {
-      width: 52px; height: 52px; padding: 0; border-radius: 999px; font-size: 22px; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; align-self: flex-end;
-    }
-
-    .hide-pinyin .pinyin-text { opacity: 0; visibility: hidden; height: 0; overflow: hidden; margin: 0; padding: 0; }
-
-    .footer {
-      background: #fff; border-top: 2px solid var(--border); padding: 10px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      position: sticky; bottom: 0; z-index: 25;
-    }
-
-    @media (max-width: 1080px) {
-      .stage-1, .stage-2, .wb-dock-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  /* 白板与教鞭覆盖层 */
+  #boardOverlay {
+    position: fixed; inset: 0; z-index: 40; display: none; pointer-events: none;
+  }
+  #boardOverlay.active { display: block; }
+  #boardOverlay.drawing { pointer-events: auto; cursor: crosshair; }
+  #boardCanvas { width: 100%; height: 100%; display: block; }
+  #boardBar {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50;
+    display: none; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: rgba(15, 23, 42, 0.92); color: #fff; padding: 8px 14px; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28); pointer-events: auto;
+  }
+  #boardBar.active { display: flex; }
+  #boardBar button, #boardBar input[type="color"] { border-radius: 999px; padding: 5px 10px; font-size: 13px; }
+  #laserDot {
+    position: fixed; width: 18px; height: 18px; border-radius: 999px;
+    background: radial-gradient(circle, #fff 0%, #ef4444 45%, rgba(239,68,68,0) 75%);
+    box-shadow: 0 0 14px #ef4444; transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 60; display: none;
+  }
+  dialog {
+    border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 560px; width: 92vw;
+  }
+  dialog label { display: block; font-size: 13px; margin: 8px 0 4px; font-weight: 600; }
+  dialog input, dialog textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="nav-left">
-      <div class="brand">Pinyin Flow</div>
-      <select class="sel" id="sel-initial" title="Initial (声母)"></select>
-      <span style="font-weight:900; color:var(--muted);">+</span>
-      <select class="sel" id="sel-final" title="Final (韵母)"></select>
-      <div class="btn-group" id="tone-btns"></div>
-    </div>
 
-    <div class="settings-wrap">
-      <button class="settings-trigger" id="btn-edit" type="button" title="Edit current card (E)">✏️ Edit</button>
-      <button class="settings-trigger" id="btn-settings" type="button">⚙️ Settings</button>
-      <div class="settings-panel" id="settings-panel">
-        <div class="setting-row">
-          <span class="setting-label">AUDIO / PINYIN / SCRIPT</span>
-          <button class="toggle-btn on" id="btn-audio" type="button">🔊 Audio: ON</button>
-          <button class="toggle-btn on" id="btn-pinyin" type="button">Pinyin: ON</button>
-          <button class="toggle-btn" id="btn-script" type="button">简/繁: Simplified</button>
-          <div class="btn-group" id="speed-btns" style="width:100%; justify-content:space-between;">
-            <button class="pill-btn" data-speed="0.6" style="flex:1;">0.6x</button>
-            <button class="pill-btn active" data-speed="0.75" style="flex:1;">0.75x</button>
-            <button class="pill-btn" data-speed="1" style="flex:1;">1.0x</button>
-          </div>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-label">DATABASE SYNC (NO AI IN CLASS)</span>
-          <input class="cfg-input" id="gh-owner" placeholder="Owner (e.g. chaulede)" />
-          <input class="cfg-input" id="gh-repo" placeholder="Repo (e.g. pinyin-flow)" />
-          <div class="mini-grid-2">
-            <input class="cfg-input" id="gh-branch" placeholder="Branch (main)" />
-            <input class="cfg-input" id="gh-path" placeholder="Path (pinyin-flow-deck.json)" />
-          </div>
-          <input class="cfg-input" id="gh-token" type="password" placeholder="GitHub PAT (Contents R/W)" />
-          <div class="mini-grid-2">
-            <button class="toggle-btn on" id="btn-gh-save-cfg" type="button">Save DB Config</button>
-            <button class="toggle-btn" id="btn-gh-pull-now" type="button">Pull DB Now</button>
-          </div>
-          <div class="sync-status" id="gh-status">DB: auto-sync (no AI on load)</div>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-label">AI GENERATOR (PREP ONLY → DB)</span>
-          <select class="cfg-select" id="ai-provider">
-            <option value="deepseek">DeepSeek (deepseek-chat)</option>
-            <option value="siliconflow">SiliconFlow (DeepSeek-V3)</option>
-            <option value="gemini">Gemini (gemini-2.5-flash)</option>
-          </select>
-          <input class="cfg-input" id="ai-base" placeholder="Base URL (optional)" />
-          <input class="cfg-input" id="ai-model" placeholder="Model (optional)" />
-          <input class="cfg-input" id="ai-key" type="password" placeholder="AI API Key (prep only)" />
-          <button class="toggle-btn on" id="btn-ai-gen-one" type="button">Gen This Card &amp; Save DB</button>
-          <div class="sync-status" id="ai-status">AI idle (class mode uses DB only)</div>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-label">DECK DATA (LOCAL / FILE)</span>
-          <div class="mini-grid-2">
-            <button class="toggle-btn" id="btn-export" type="button">Export JSON</button>
-            <button class="toggle-btn" id="btn-import" type="button">Import JSON</button>
-            <button class="toggle-btn" id="btn-reset-card" type="button">Reset Card</button>
-            <button class="toggle-btn" id="btn-reset-all" type="button">Reset All</button>
-          </div>
-          <input type="file" id="file-import" accept="application/json" style="display:none;" />
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="stage-meta">
-    <div class="badges">
-      <span class="badge" id="meta-group">m + a</span>
-      <span class="badge-soft" id="meta-tone">Tone 1 · High Flat (ˉ)</span>
-      <span class="badge-soft" id="meta-stage">Page 1 / 2 · Sound &amp; Trace</span>
-      <span class="badge-edited" id="meta-edited" style="display:none;">Edited</span>
-    </div>
-    <div class="counter" id="meta-counter">DB Sync · No AI</div>
+<header>
+  <div class="controls">
+    <strong>Pinyin Flow</strong>
+    <select id="selInitial"></select>
+    <span>+</span>
+    <select id="selFinal"></select>
+    <button class="tone-btn" data-tone="1">T1</button>
+    <button class="tone-btn" data-tone="2">T2</button>
+    <button class="tone-btn" data-tone="3">T3</button>
+    <button class="tone-btn" data-tone="4">T4</button>
+    <button class="tone-btn" data-tone="0">N</button>
   </div>
+  <div class="controls">
+    <select id="selScriptStd" title="繁体标准">
+      <option value="tw">繁体：台湾标准</option>
+      <option value="hk">繁體：香港標準</option>
+    </select>
+    <button id="btnBoard">Whiteboard</button>
+    <button id="btnLaser">Laser</button>
+    <button id="btnEdit">Edit</button>
+    <button id="btnSettings">Settings</button>
+  </div>
+</header>
 
-  <main class="main" id="main-root"></main>
+<div class="view-tabs" id="viewTabs">
+  <div class="controls">
+    <button class="tab-btn active" id="tabStudio" data-view="studio">Blend Studio (1-Screen)</button>
+    <button class="tab-btn" id="tabCharts" data-view="charts">Initials &amp; Finals Chart (1-Screen)</button>
+    <button class="tab-btn" id="tabBoth" data-view="both">Show Both</button>
+  </div>
+  <span class="chart-sub">Tip: Switch tabs for clean screen-sharing in class</span>
+</div>
 
-  <footer class="footer">
-    <button class="btn" id="btn-prev">← Prev</button>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <button class="btn btn-primary" id="btn-play-flow">▶ Play Flow (Steps 1→5)</button>
-      <button class="btn" id="btn-compare">🔊 Compare 5 Tones</button>
-      <button class="btn" id="btn-toggle-wb">🖍️ Whiteboard</button>
+<div class="status-bar">
+  <div class="controls">
+    <span class="pill" id="pillCombo">b + e</span>
+    <span class="pill" id="pillTone">Tone 1</span>
+    <span class="pill" id="pillPage">Page 1 / 2 · Sound &amp; Trace</span>
+  </div>
+  <div id="deckStats">Built-in: 0 · Merged: 0 · No AI</div>
+</div>
+
+<main class="grid-3" id="page1">
+  <!-- STEP 1 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="step-tag">STEP 1</span>
+      <strong>Initial + Final 声母 + 韵母</strong>
     </div>
-    <button class="btn" id="btn-next">Next →</button>
-  </footer>
+    <div class="blend-row">
+      <div class="tile" id="tileIni">b</div>
+      <div style="font-size:28px;font-weight:700;color:var(--muted)">+</div>
+      <div class="tile" id="tileFin">e</div>
+    </div>
+    <p id="step1Tip" style="text-align:center;color:var(--muted);line-height:1.55;"></p>
+    <div class="panel-foot">
+      <button class="icon-btn" id="btnSpeakBlend" title="Speak blend">🔊</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="step-tag">STEP 2</span>
+      <strong>Tone &amp; Pinyin 声调定音</strong>
+    </div>
+    <div class="py-big" id="pyBig">bē</div>
+    <div class="tone-box">
+      <svg id="toneSvg" width="220" height="72" viewBox="0 0 220 72">
+        <line x1="16" y1="20" x2="204" y2="20" stroke="#cbd5e1" stroke-dasharray="4 4" />
+        <line x1="16" y1="54" x2="204" y2="54" stroke="#cbd5e1" stroke-dasharray="4 4" />
+        <path id="tonePath" d="M 20 20 L 200 20" stroke="#1d4ed8" stroke-width="6" fill="none" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="tone-cue" id="toneCue">Tone contour practice</div>
+    <div class="panel-foot">
+      <button class="icon-btn" id="btnSpeakPy" title="Speak pinyin">🔊</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="step-tag">STEP 3</span>
+      <strong>Watch &amp; Trace 笔顺演示与描红</strong>
+    </div>
+    <div class="writer-frame" id="writerFrame">
+      <div id="character-target-div"></div>
+    </div>
+    <div class="writer-status" id="writerStatus"></div>
+    <div class="char-title" id="charTitle">字</div>
+    <div class="meaning-text" id="meaningText"></div>
+    <div class="badges" id="badgesBox"></div>
+    <div class="panel-foot" id="step3Foot">
+      <div class="controls">
+        <button class="icon-btn" id="btnAnimate" title="Animate strokes">▶</button>
+        <button class="icon-btn" id="btnTrace" title="Quiz / Trace strokes">✏</button>
+        <button class="icon-btn" id="btnSpeakChar" title="Speak character">🔊</button>
+      </div>
+      <button class="icon-btn next-blue" id="btnToPage2" title="Words & Sentences">→</button>
+    </div>
+  </section>
+</main>
+
+<section class="page2" id="page2">
+  <div class="card-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>STEP 4 · Vocabulary 词语搭配</strong>
+      <button id="btnBackPage1">← Back to Page 1</button>
+    </div>
+    <div class="words-grid" id="wordsGrid"></div>
+  </div>
+  <div class="card-box">
+    <strong>STEP 5 · Sentence 例句对齐</strong>
+    <div class="sent-strip" id="sentStrip"></div>
+    <div id="sentZh" style="font-size:20px;font-weight:700;"></div>
+    <div id="sentEn" style="color:var(--muted);margin-top:4px;"></div>
+  </div>
+</section>
+
+<div class="bottom-nav">
+  <button id="btnPrev">← Prev</button>
+  <button class="primary" id="btnPlayFlow">▶ Play Flow (Steps 1→5)</button>
+  <button id="btnCompareTones">🔊 Compare 5 Tones</button>
+  <button id="btnNext">Next →</button>
+</div>
+
+<!-- 声母表 / 韵母表独立练习板块 -->
+<section class="charts-section" id="chartsSection">
+  <div class="chart-card">
+    <div class="chart-head">
+      <strong>Initials (21)</strong>
+      <span class="chart-sub">Click to hear &amp; sync</span>
+    </div>
+    <div class="chart-grid" id="initialsChart"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head">
+      <strong>Finals (34)</strong>
+      <span class="chart-sub">Click to hear &amp; sync</span>
+    </div>
+    <div class="chart-grid" id="finalsChart"></div>
+  </div>
+</section>
+
+<!-- 白板与教鞭覆盖层 -->
+<div id="boardOverlay"><canvas id="boardCanvas"></canvas></div>
+<div id="laserDot"></div>
+<div id="boardBar">
+  <span>白板标注</span>
+  <input type="color" id="penColor" value="#dc2626" />
+  <button id="btnPenSize">粗细: 中</button>
+  <button id="btnBoardClear">清空</button>
+  <button id="btnBoardExit">退出白板</button>
+</div>
+
+<dialog id="dlgEdit">
+  <h3>Edit Card</h3>
+  <label>Simplified 简体</label>
+  <input id="edSimp" />
+  <label>Traditional 繁体</label>
+  <input id="edTrad" />
+  <label>Meaning 释义</label>
+  <input id="edMeaning" />
+  <label>Tip 提示</label>
+  <textarea id="edTip" rows="3"></textarea>
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+    <button id="btnSaveEdit" class="primary">Save Local</button>
+    <button onclick="document.getElementById('dlgEdit').close()">Cancel</button>
+  </div>
+</dialog>
+
+<dialog id="dlgSettings">
+  <h3>Deck Sync Settings (No Live AI in Class)</h3>
+  <label>Remote Deck JSON URL</label>
+  <input id="cfgDeckUrl" value="./pinyin-flow-deck.json" />
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+    <button id="btnSyncNow" class="primary">Sync Now</button>
+    <button onclick="document.getElementById('dlgSettings').close()">Close</button>
+  </div>
+</dialog>
 
 <script>
-const STORAGE_KEY = 'pinyin_flow_db_custom_v1';
-const GH_CFG_KEY = 'pinyin_flow_gh_cfg_v1';
-const AI_CFG_KEY = 'pinyin_flow_ai_cfg_v1';
-
-const ALL_INITIALS = [
+const INITIALS = [
   'b','p','m','f','d','t','n','l','g','k','h',
   'j','q','x','zh','ch','sh','r','z','c','s'
 ];
-
-const ALL_FINALS = [
-  'a','o','e','i','u','ü',
-  'ai','ei','ui','ao','ou','iu','ie','üe','er',
-  'an','en','in','un','ün',
-  'ang','eng','ing','ong',
-  'ia','iao','ian','iang','iong','ua','uo','uai','uan','uang','ueng'
+const FINALS = [
+  'a','o','e','i','u','ü','ai','ei','ao','ou','an','en','ang','eng','ong',
+  'ia','ie','iao','iu','ian','in','iang','ing','iong',
+  'ua','uo','uai','ui','uan','un','uang','üe','üan','ün'
 ];
+const VALID_SYLLABLES = [
+  'ba','bo','bai','bei','bao','ban','ben','bang','beng','bi','bie','biao','bian','bin','bing','bu',
+  'pa','po','pai','pei','pao','pou','pan','pen','pang','peng','pi','pie','piao','pian','pin','ping','pu',
+  'ma','mo','me','mai','mei','mao','mou','man','men','mang','meng','mi','mie','miao','miu','mian','min','ming','mu',
+  'fa','fo','fei','fou','fan','fen','fang','feng','fu',
+  'da','de','dai','dei','dao','dou','dan','den','dang','deng','dong','di','die','diao','diu','dian','ding','du','duo','dui','duan','dun',
+  'ta','te','tai','tei','tao','tou','tan','tang','teng','tong','ti','tie','tiao','tian','ting','tu','tuo','tui','tuan','tun',
+  'na','ne','nai','nei','nao','nou','nan','nen','nang','neng','nong','ni','nie','niao','niu','nian','nin','niang','ning','nu','nuo','nuan','nü','nüe',
+  'la','lo','le','lai','lei','lao','lou','lan','lang','leng','long','li','lia','lie','liao','liu','lian','lin','liang','ling','lu','luo','luan','lun','lü','lüe',
+  'ga','ge','gai','gei','gao','gou','gan','gen','gang','geng','gong','gu','gua','guo','guai','gui','guan','gun','guang',
+  'ka','ke','kai','kei','kao','kou','kan','ken','kang','keng','kong','ku','kua','kuo','kuai','kui','kuan','kun','kuang',
+  'ha','he','hai','hei','hao','hou','han','hen','hang','heng','hong','hu','hua','huo','huai','hui','huan','hun','huang',
+  'ji','jia','jie','jiao','jiu','jian','jin','jiang','jing','jiong','ju','jue','juan','jun',
+  'qi','qia','qie','qiao','qiu','qian','qin','qiang','qing','qiong','qu','que','quan','qun',
+  'xi','xia','xie','xiao','xiu','xian','xin','xiang','xing','xiong','xu','xue','xuan','xun',
+  'zha','zhe','zhi','zhai','zhei','zhao','zhou','zhan','zhen','zhang','zheng','zhong','zhu','zhua','zhuo','zhuai','zhui','zhuan','zhun','zhuang',
+  'cha','che','chi','chai','chao','chou','chan','chen','chang','cheng','chong','chu','chua','chuo','chuai','chui','chuan','chun','chuang',
+  'sha','she','shi','shai','shei','shao','shou','shan','shen','shang','sheng','shu','shua','shuo','shuai','shui','shuan','shun','shuang',
+  're','ri','rao','rou','ran','ren','rang','reng','rong','ru','ruo','rui','ruan','run',
+  'za','ze','zi','zai','zei','zao','zou','zan','zen','zang','zeng','zong','zu','zuo','zui','zuan','zun',
+  'ca','ce','ci','cai','cao','cou','can','cen','cang','ceng','cong','cu','cuo','cui','cuan','cun',
+  'sa','se','si','sai','sao','sou','san','sen','sang','seng','song','su','suo','sui','suan','sun'
+];
+const VALID_SYLLABLE_SET = new Set(VALID_SYLLABLES);
 
-const TONE_META = {
-  1: { label: 'T1', name: 'Tone 1 · High Flat (ˉ)', color: '#2563eb', soft: '#eff6ff', dark: '#1d4ed8', path: 'M 25 22 L 215 22', analogy: 'Like singing a steady, high "maaaaa" 🎵' },
-  2: { label: 'T2', name: 'Tone 2 · Rising (ˊ)', color: '#16a34a', soft: '#f0fdf4', dark: '#15803d', path: 'M 25 66 Q 115 48 215 18', analogy: 'Like asking a surprised "Huh?" ↗' },
-  3: { label: 'T3', name: 'Tone 3 · Dipping (ˇ)', color: '#ea580c', soft: '#fff7ed', dark: '#c2410c', path: 'M 25 54 Q 95 82 215 34', analogy: 'Like a hesitant "Well..." ↘↗' },
-  4: { label: 'T4', name: 'Tone 4 · Falling (ˋ)', color: '#dc2626', soft: '#fef2f2', dark: '#b91c1c', path: 'M 25 18 L 215 74', analogy: 'Like a firm, quick "No!" ↘' },
-  0: { label: 'N',  name: 'Neutral Tone · Light', color: '#475569', soft: '#f1f5f9', dark: '#334155', path: 'M 105 52 A 7 7 0 1 0 119 52 A 7 7 0 1 0 105 52', analogy: 'Short, light, and relaxed at the end ·' }
-};
-
-function makeCard(py, simp, trad, meaning, words, sentZhS, sentZhT, sentEn, parts = [], struct = 'High-frequency', sentTip = 'Practice the tone clearly.') {
-  return {
-    py, simp, trad, meaning, struct,
-    parts: parts.length ? parts : [[simp, meaning]],
-    words,
-    sent: [...sentZhS].map(ch => [ch, '', '']),
-    sentZhS, sentZhT, sentEn, sentTip
-  };
-}
-
+// 更厚的内置 BASE_CARDS（键名均为纯字母+声调号，与 cardKey() 一致）
 const BASE_CARDS = {
-  'b+a|1': makeCard('bā', '八', '八', 'eight (8)', [['bā yuè','八月','八月','August'],['shí bā','十八','十八','18']], '我有八本书。', '我有八本書。', 'I have eight books.', [['八','eight']], 'Single'),
-  'b+a|3': makeCard('bǎ', '把', '把', 'hold / measure word', [['yì bǎ','一把','一把','a handle'],['bǎ shǒu','把手','把手','handle']], '给我一把椅子。', '給我一把椅子。', 'Give me a chair.', [['扌','hand'],['巴','sound']]),
-  'b+a|4': makeCard('bà', '爸', '爸', 'dad / father', [['bà ba','爸爸','爸爸','dad'],['lǎo bà','老爸','老爸','dad']], '爸爸在看书。', '爸爸在看書。', 'Dad is reading.', [['父','father'],['巴','sound']]),
-  'b+o|1': makeCard('bō', '波', '波', 'wave', [['bō li','玻璃','玻璃','glass'],['shuǐ bō','水波','水波','ripple']], '湖面有小波。', '湖面有小波。', 'There are ripples on the lake.', [['氵','water'],['皮','sound']]),
-  'b+ai|2': makeCard('bái', '白', '白', 'white', [['bái sè','白色','白色','white'],['míng bai','明白','明白','understand']], '这是白色的猫。', '這是白色的貓。', 'This is a white cat.', [['白','white']], 'Single'),
-  'b+ei|1': makeCard('bēi', '杯', '杯', 'cup', [['shuǐ bēi','水杯','水杯','cup'],['kā fēi bēi','咖啡杯','咖啡杯','coffee cup']], '桌上有水杯。', '桌上有水杯。', 'There is a cup on the table.', [['木','wood'],['不','sound']]),
-  'b+u|4': makeCard('bù', '不', '不', 'not / no', [['bú shì','不是','不是','is not'],['bù hǎo','不好','不好','not good']], '我不知道。', '我不知道。', 'I don\'t know.', [['不','not']], 'Single'),
-
-  'p+a|2': makeCard('pá', '爬', '爬', 'climb / crawl', [['pá shān','爬山','爬山','hike'],['pá xíng','爬行','爬行','crawl']], '小猫在爬树。', '小貓在爬樹。', 'The kitten is climbing.', [['爪','claw'],['巴','sound']]),
-  'p+ao|3': makeCard('pǎo', '跑', '跑', 'run', [['pǎo bù','跑步','跑步','jog'],['cháng pǎo','长跑','長跑','long run']], '他每天跑步。', '他每天跑步。', 'He jogs every day.', [['足','foot'],['包','sound']]),
-  'p+eng|2': makeCard('péng', '朋', '朋', 'friend', [['péng you','朋友','朋友','friend']], '她是我的朋友。', '她是我的朋友。', 'She is my friend.', [['月','moon'],['月','moon']]),
-  'p+ing|2': makeCard('píng', '苹', '蘋', 'apple', [['píng guǒ','苹果','蘋果','apple']], '我吃苹果。', '我吃蘋果。', 'I eat an apple.', [['艹','grass'],['平','flat']]),
-
-  'm+a|1': makeCard('mā', '妈', '媽', 'mom / mother', [['mā ma','妈妈','媽媽','mom'],['gū mā','姑妈','姑媽','aunt']], '我爱妈妈。', '我愛媽媽。', 'I love my mom.', [['女','woman'],['马','sound']]),
-  'm+a|2': makeCard('má', '麻', '麻', 'sesame / hemp', [['zhī ma','芝麻','芝麻','sesame'],['má fan','麻烦','麻煩','trouble']], '我喜欢芝麻。', '我喜歡芝麻。', 'I like sesame.', [['广','shelter'],['林','forest']]),
-  'm+a|3': makeCard('mǎ', '马', '馬', 'horse', [['xiǎo mǎ','小马','小馬','pony'],['qí mǎ','骑马','騎馬','ride a horse']], '他骑马。', '他騎馬。', 'He rides a horse.', [['马','horse']], 'Pictograph'),
-  'm+a|4': makeCard('mà', '骂', '罵', 'scold', [['mà rén','骂人','罵人','scold']], '不要骂人。', '不要罵人。', 'Don\'t scold people.', [['口','mouth'],['马','sound']]),
-  'm+a|0': makeCard('ma', '吗', '嗎', 'question (?)', [['hǎo ma','好吗','好嗎','okay?'],['duì ma','对吗','對嗎','right?']], '你开心吗？', '你開心嗎？', 'Are you happy?', [['口','mouth'],['马','sound']]),
-  'm+ei|3': makeCard('měi', '美', '美', 'beautiful', [['měi lì','美丽','美麗','pretty'],['měi tiān','每天','每天','every day']], '花很美。', '花很美。', 'The flowers are pretty.', [['羊','sheep'],['大','big']]),
-  'm+en|2': makeCard('mén', '门', '門', 'door', [['kāi mén','开门','開門','open door'],['dà mén','大门','大門','gate']], '请开门。', '請開門。', 'Please open the door.', [['門','door']], 'Pictograph'),
-  'm+ing|2': makeCard('míng', '名', '名', 'name', [['míng zi','名字','名字','name'],['míng tiān','明天','明天','tomorrow']], '你的名字是什么？', '你的名字是什麼？', 'What is your name?', [['夕','evening'],['口','mouth']]),
-
-  'f+a|1': makeCard('fā', '发', '發', 'send / emit', [['fā xiàn','发现','發現','discover'],['chū fā','出发','出發','set out']], '我们出发吧。', '我們出發吧。', 'Let\'s set out.', [['癶','legs'],['又','again']]),
-  'f+an|4': makeCard('fàn', '饭', '飯', 'meal / rice', [['chī fàn','吃饭','吃飯','eat meal'],['mǐ fàn','米饭','米飯','steamed rice']], '晚饭好了。', '晚飯好了。', 'Dinner is ready.', [['饣','food'],['反','sound']]),
-  'f+ei|1': makeCard('fēi', '飞', '飛', 'fly', [['fēi jī','飞机','飛機','airplane'],['qǐ fēi','起飞','起飛','take off']], '飞机飞走了。', '飛機飛走了。', 'The plane flew away.', [['飞','fly']], 'Single'),
-  'f+eng|1': makeCard('fēng', '风', '風', 'wind', [['fēng jǐng','风景','風景','scenery']], '今天风很大。', '今天風很大。', 'It\'s windy today.', [['风','wind']], 'Single'),
-
-  'd+a|3': makeCard('dǎ', '打', '打', 'hit / play / call', [['dǎ qiú','打球','打球','play ball'],['dǎ diàn huà','打电话','打電話','call']], '我喜欢打球。', '我喜歡打球。', 'I like playing ball.', [['扌','hand'],['丁','sound']]),
-  'd+a|4': makeCard('dà', '大', '大', 'big / large', [['dà jiā','大家','大家','everyone'],['hěn dà','很大','很大','very big']], '这个苹果很大。', '這個蘋果很大。', 'This apple is big.', [['大','big']], 'Single'),
-  'd+e|0': makeCard('de', '的', '的', 'possessive (of)', [['wǒ de','我的','我的','my'],['hǎo de','好的','好的','okay']], '这是我的书。', '這是我的書。', 'This is my book.', [['白','white'],['勺','spoon']]),
-  'd+u|2': makeCard('dú', '读', '讀', 'read', [['dú shū','读书','讀書','read books']], '我在读书。', '我在讀書。', 'I am reading.', [['讠','speech'],['卖','sound']]),
-
-  't+a|1': makeCard('tā', '他', '他', 'he / him', [['tā men','他们','他們','they']], '他是老师。', '他是老師。', 'He is a teacher.', [['亻','person'],['也','sound']]),
-  't+ian|1': makeCard('tiān', '天', '天', 'sky / day', [['jīn tiān','今天','今天','today'],['tiān qì','天气','天氣','weather']], '今天天气很好。', '今天天氣很好。', 'The weather is nice today.', [['一','one'],['大','big']]),
-  't+ing|1': makeCard('tīng', '听', '聽', 'listen', [['tīng yīn yuè','听音乐','聽音樂','listen to music']], '请听我说。', '請聽我說。', 'Please listen to me.', [['口','mouth'],['斤','ax']]),
-
-  'n+i|3': makeCard('nǐ', '你', '你', 'you', [['nǐ hǎo','你好','你好','hello'],['nǐ men','你们','你們','you all']], '你好！', '你好！', 'Hello!', [['亻','person'],['尔','sound']]),
-  'n+v|3': makeCard('nǚ', '女', '女', 'female / girl', [['nǚ hái','女孩','女孩','girl']], '那个女孩很可爱。', '那個女孩很可愛。', 'That girl is cute.', [['女','female']], 'Single'),
-
-  'l+ai|2': makeCard('lái', '来', '來', 'come', [['huān yíng','欢迎','歡迎','welcome'],['lái le','来了','來了','arrived']], '快过来！', '快過來！', 'Come over quickly!', [['来','come']], 'Single'),
-  'l+ao|3': makeCard('lǎo', '老', '老', 'old / teacher', [['lǎo shī','老师','老師','teacher']], '谢谢老师！', '謝謝老師！', 'Thank you, teacher!', [['耂','old']]),
-  'l+e|0': makeCard('le', '了', '了', 'completed action', [['hǎo le','好了','好了','done']], '我吃饱了。', '我吃飽了。', 'I\'m full.', [['了','finish']], 'Single'),
-
-  'g+e|1': makeCard('gē', '哥', '哥', 'older brother', [['gē ge','哥哥','哥哥','older brother']], '哥哥在写字。', '哥哥在寫字。', 'Older brother is writing.', [['可','can'],['可','can']]),
-  'g+uo|2': makeCard('guó', '国', '國', 'country', [['zhōng guó','中国','中國','China']], '我爱中国。', '我愛中國。', 'I love China.', [['囗','enclosure'],['玉','jade']]),
-
-  'k+an|4': makeCard('kàn', '看', '看', 'look / watch', [['kàn shū','看书','看書','read'],['kàn jiàn','看见','看見','see']], '你在看什么？', '你在看什麼？', 'What are you looking at?', [['手','hand'],['目','eye']]),
-  'k+ai|1': makeCard('kāi', '开', '開', 'open / start', [['kāi mén','开门','開門','open door'],['kāi xīn','开心','開心','happy']], '我们很开心。', '我們很開心。', 'We are very happy.', [['开','open']], 'Single'),
-
-  'h+ao|3': makeCard('hǎo', '好', '好', 'good / well', [['hǎo chī','好吃','好吃','delicious'],['hěn hǎo','很好','很好','very good']], '这个很好。', '這個很好。', 'This one is very good.', [['女','woman'],['子','child']]),
-  'h+e|1': makeCard('hē', '喝', '喝', 'drink', [['hē shuǐ','喝水','喝水','drink water'],['hē chá','喝茶','喝茶','drink tea']], '我想喝水。', '我想喝水。', 'I want to drink water.', [['口','mouth'],['喝','sound']]),
-
-  'j+ia|1': makeCard('jiā', '家', '家', 'home / family', [['jiā rén','家人','家人','family'],['huí jiā','回家','回家','go home']], '我们回家吧。', '我們回家吧。', 'Let\'s go home.', [['宀','roof'],['豕','pig']]),
-  'j+ian|4': makeCard('jiàn', '见', '見', 'see / meet', [['zài jiàn','再见','再見','goodbye']], '明天见！', '明天見！', 'See you tomorrow!', [['见','see']], 'Single'),
-
-  'q+u|4': makeCard('qù', '去', '去', 'go', [['shàng xué','上学','上學','go to school']], '你去哪里？', '你去哪裡？', 'Where are you going?', [['土','earth'],['厶','private']]),
-  'q+ing|3': makeCard('qǐng', '请', '請', 'please / invite', [['qǐng jìn','请进','請進','come in']], '请坐！', '請坐！', 'Please sit!', [['讠','speech'],['青','blue']]),
-
-  'x+iao|3': makeCard('xiǎo', '小', '小', 'small / little', [['xiǎo māo','小猫','小貓','kitten']], '小猫在睡觉。', '小貓在睡覺。', 'The kitten is sleeping.', [['小','small']], 'Single'),
-  'x+ue|2': makeCard('xué', '学', '學', 'study / learn', [['xué xí','学习','學習','study'],['xué shēng','学生','學生','student']], '我学中文。', '我學中文。', 'I study Chinese.', [['子','child']]),
-
-  'zh+ong|1': makeCard('zhōng', '中', '中', 'middle / China', [['zhōng guó','中国','中國','China'],['zhōng wén','中文','中文','Chinese']], '我学中文。', '我學中文。', 'I study Chinese.', [['口','frame'],['丨','center']]),
-  'zh+e|4': makeCard('zhè', '这', '這', 'this', [['zhè ge','这个','這個','this one']], '这是什么？', '這是什麼？', 'What is this?', [['辵','walk'],['文','script']]),
-
-  'ch+i|1': makeCard('chī', '吃', '吃', 'eat', [['chī fàn','吃饭','吃飯','eat meal'],['hǎo chī','好吃','好吃','tasty']], '我吃苹果。', '我吃蘋果。', 'I eat an apple.', [['口','mouth'],['乞','sound']]),
-  'sh+ui|3': makeCard('shuǐ', '水', '水', 'water', [['hē shuǐ','喝水','喝水','drink water'],['shuǐ guǒ','水果','水果','fruit']], '我喝水。', '我喝水。', 'I drink water.', [['水','water']], 'Single'),
-  'sh+u|1': makeCard('shū', '书', '書', 'book', [['kàn shū','看书','看書','read book']], '这本书很好。', '這本書很好。', 'This book is great.', [['书','book']], 'Single'),
-  'r+en|2': makeCard('rén', '人', '人', 'person / people', [['dà rén','大人','大人','adult']], '那个人是谁？', '那個人是誰？', 'Who is that person?', [['人','person']], 'Single'),
-  'z+ai|4': makeCard('zài', '在', '在', 'at / in', [['xiàn zài','现在','現在','now']], '现在几点？', '現在幾點？', 'What time is it now?', [['土','earth']]),
-  'z+uo|4': makeCard('zuò', '坐', '坐', 'sit', [['qǐng zuò','请坐','請坐','please sit']], '请大家坐下。', '請大家坐下。', 'Please sit down.', [['人','person'],['土','earth']]),
-  'c+ai|4': makeCard('cài', '菜', '菜', 'vegetable / dish', [['shū cài','蔬菜','蔬菜','vegetables']], '妈妈在做菜。', '媽媽在做菜。', 'Mom is cooking.', [['艹','grass'],['采','pick']]),
-  's+an|1': makeCard('sān', '三', '三', 'three (3)', [['sān yuè','三月','三月','March']], '我有三支笔。', '我有三支筆。', 'I have three pens.', [['三','three']], 'Single')
+  'b+a|1': { py:'bā', simp:'八', trad:'八', meaning:'eight', words:[['bā gè','八个','八個','eight'],['bā yuè','八月','八月','August']], sentZhS:'八角在桌上。', sentZhT:'八角在桌上。', sentEn:'Star anise is on the table.' },
+  'b+a|2': { py:'bá', simp:'拔', trad:'拔', meaning:'pull', words:[['bá hé','拔河','拔河','tug-of-war']], sentZhS:'大家在拔河。', sentZhT:'大家在拔河。', sentEn:'Everyone is playing tug-of-war.' },
+  'b+a|3': { py:'bǎ', simp:'把', trad:'把', meaning:'hold / handle', words:[['bǎ shou','把手','把手','handle']], sentZhS:'请握紧把手。', sentZhT:'請握緊把手。', sentEn:'Hold the handle.' },
+  'b+a|4': { py:'bà', simp:'爸', trad:'爸', meaning:'dad', words:[['bà ba','爸爸','爸爸','dad']], sentZhS:'我的爸爸。', sentZhT:'我的爸爸。', sentEn:'My dad.' },
+  'b+o|1': { py:'bō', simp:'波', trad:'波', meaning:'wave', words:[['bō li','玻璃','玻璃','glass']], sentZhS:'擦玻璃。', sentZhT:'擦玻璃。', sentEn:'Wipe the glass.' },
+  'p+a|1': { py:'pā', simp:'趴', trad:'趴', meaning:'lie prone', words:[['pā xia','趴下','趴下','lie down']], sentZhS:'小猫趴在桌上。', sentZhT:'小貓趴在桌子上。', sentEn:'The kitten lies on the desk.' },
+  'p+a|2': { py:'pá', simp:'爬', trad:'爬', meaning:'climb', words:[['pá shān','爬山','爬山','hike']], sentZhS:'我去爬山。', sentZhT:'我去爬山。', sentEn:'I go hiking.' },
+  'm+a|1': { py:'mā', simp:'妈', trad:'媽', meaning:'mom', words:[['mā ma','妈妈','媽媽','mom']], sentZhS:'我的妈妈。', sentZhT:'我的媽媽。', sentEn:'My mom.' },
+  'm+a|3': { py:'mǎ', simp:'马', trad:'馬', meaning:'horse', words:[['mù mǎ','木马','木馬','wooden horse']], sentZhS:'骑木马。', sentZhT:'騎木馬。', sentEn:'Ride the wooden horse.' },
+  'f+ei|1': { py:'fēi', simp:'飞', trad:'飛', meaning:'fly', words:[['fēi jī','飞机','飛機','airplane']], sentZhS:'飞机飞走了。', sentZhT:'飛機飛走了。', sentEn:'The plane flew away.' },
+  'd+a|4': { py:'dà', simp:'大', trad:'大', meaning:'big', words:[['dà xiàng','大象','大象','elephant']], sentZhS:'房子很大。', sentZhT:'房子很大。', sentEn:'The house is big.' },
+  't+a|1': { py:'tā', simp:'他', trad:'他', meaning:'he / she', words:[['tā men','他们','他們','they']], sentZhS:'他们一起去。', sentZhT:'他們一起去。', sentEn:'They go together.' },
+  'n+i|3': { py:'nǐ', simp:'你', trad:'你', meaning:'you', words:[['nǐ hǎo','你好','你好','hello']], sentZhS:'你好！', sentZhT:'你好！', sentEn:'Hello!' },
+  'l+e|4': { py:'lè', simp:'乐', trad:'樂', meaning:'happy', words:[['kuài lè','快乐','快樂','happy']], sentZhS:'祝你快乐。', sentZhT:'祝你快樂。', sentEn:'Wish you happiness.' },
+  'g+e|1': { py:'gē', simp:'哥', trad:'哥', meaning:'older brother', words:[['gē ge','哥哥','哥哥','older brother']], sentZhS:'哥哥爱科学。', sentZhT:'哥哥愛科學。', sentEn:'Brother loves science.' },
+  'k+ai|1': { py:'kāi', simp:'开', trad:'開', meaning:'open', words:[['kāi mén','开门','開門','open door']], sentZhS:'请开门。', sentZhT:'請開門。', sentEn:'Please open the door.' },
+  'h+ao|3': { py:'hǎo', simp:'好', trad:'好', meaning:'good', words:[['hěn hǎo','很好','很好','very good']], sentZhS:'你好！', sentZhT:'你好！', sentEn:'Hello!' },
+  'j+ia|1': { py:'jiā', simp:'家', trad:'家', meaning:'home', words:[['huí jiā','回家','回家','go home']], sentZhS:'我们回家吧。', sentZhT:'我們回家吧。', sentEn:'Let us go home.' },
+  'q+u|4': { py:'qù', simp:'去', trad:'去', meaning:'go', words:[['chū qù','出去','出去','go out']], sentZhS:'我们上学去。', sentZhT:'我們上學去。', sentEn:'We go to school.' },
+  'x+ue|2': { py:'xué', simp:'学', trad:'學', meaning:'learn', words:[['xué xí','学习','學習','study']], sentZhS:'认真学习。', sentZhT:'認真學習。', sentEn:'Study carefully.' },
+  'zh+i|1': { py:'zhī', simp:'知', trad:'知', meaning:'know', words:[['zhī dào','知道','知道','know']], sentZhS:'我知道了。', sentZhT:'我知道了。', sentEn:'I know.' },
+  'ch+i|1': { py:'chī', simp:'吃', trad:'吃', meaning:'eat', words:[['chī fàn','吃饭','吃飯','eat meal']], sentZhS:'吃水果。', sentZhT:'吃水果。', sentEn:'Eat fruit.' },
+  'sh+u|1': { py:'shū', simp:'书', trad:'書', meaning:'book', words:[['shū bāo','书包','書包','schoolbag']], sentZhS:'看书吧。', sentZhT:'看書吧。', sentEn:'Read a book.' },
+  'r+en|2': { py:'rén', simp:'人', trad:'人', meaning:'person', words:[['dà rén','大人','大人','adult']], sentZhS:'大家一起读。', sentZhT:'大家一起讀。', sentEn:'Read together.' },
+  'z+i|4': { py:'zì', simp:'字', trad:'字', meaning:'character', words:[['hàn zì','汉字','漢字','character']], sentZhS:'写汉字。', sentZhT:'寫漢字。', sentEn:'Write characters.' },
+  'c+ao|3': { py:'cǎo', simp:'草', trad:'草', meaning:'grass', words:[['cǎo dì','草地','草地','lawn']], sentZhS:'草地很绿。', sentZhT:'草地很綠。', sentEn:'The lawn is green.' },
+  's+i|4': { py:'sì', simp:'四', trad:'四', meaning:'four', words:[['sì jì','四季','四季','four seasons']], sentZhS:'四季如春。', sentZhT:'四季如春。', sentEn:'Spring all year round.' }
 };
 
-let DB_DECK = {};
-let customMap = loadCustomMap();
-let ghSha = '';
+const COMMON_CHAR_FALLBACK = {
+  'b+o|2': ['博', '博', '博', 'broad / rich'],
+  'b+o|3': ['跛', '跛', '跛', 'limp'],
+  'b+o|4': ['簸', '簸', '簸', 'winnow'],
+  'b+i|4': ['币', '幣', '幣', 'currency'],
+  'b+u|3': ['补', '補', '補', 'repair'],
+  'p+o|2': ['婆', '婆', '婆', 'grandma'],
+  'p+o|4': ['破', '破', '破', 'broken'],
+  'm+o|1': ['摸', '摸', '摸', 'touch'],
+  'm+o|2': ['魔', '魔', '魔', 'magic'],
+  'm+o|4': ['墨', '墨', '墨', 'ink'],
+  'f+o|2': ['佛', '佛', '佛', 'Buddha'],
+  'f+u|4': ['富', '富', '富', 'wealthy'],
+  'd+e|2': ['得', '得', '得', 'get'],
+  'd+e|4': ['德', '德', '德', 'virtue'],
+  't+e|4': ['特', '特', '特', 'special'],
+  'n+e|0': ['呢', '呢', '呢', 'particle'],
+  'l+i|3': ['里', '裡', '裏', 'inside'],
+  'l+i|4': ['力', '力', '力', 'power'],
+  'g+e|2': ['格', '格', '格', 'grid'],
+  'g+e|4': ['个', '個', '個', 'measure word'],
+  'k+e|1': ['科', '科', '科', 'science'],
+  'h+e|4': ['贺', '賀', '賀', 'congratulate'],
+  'h+u|3': ['虎', '虎', '虎', 'tiger'],
+  'j+i|2': ['级', '級', '級', 'level'],
+  'q+i|4': ['气', '氣', '氣', 'air'],
+  'x+i|2': ['习', '習', '習', 'practice'],
+  'zh+i|2': ['直', '直', '直', 'straight'],
+  'ch+i|2': ['池', '池', '池', 'pond'],
+  'sh+i|3': ['史', '史', '史', 'history'],
+  'r+u|2': ['如', '如', '如', 'like / as'],
+  'z+i|1': ['资', '資', '資', 'resource'],
+  'c+i|1': ['疵', '疵', '疵', 'flaw'],
+  's+i|1': ['思', '思', '思', 'think']
+};
 
-function loadCustomMap() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
-function saveCustomMap() { localStorage.setItem(STORAGE_KEY, JSON.stringify(customMap)); }
-function loadJsonCfg(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { return {}; } }
-function saveJsonCfg(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+const TW_TO_HK = { '裏': '裏', '裡': '裏', '臺': '台', '麵': '麪', '說': '説' };
+function formatTrad(card, std) {
+  const base = (std === 'hk' && card.tradHK) ? card.tradHK : (card.trad || card.simp);
+  if (std !== 'hk') return base;
+  return [...base].map(ch => TW_TO_HK[ch] || ch).join('');
+}
 
-function inferOwnerRepoFromPages() {
-  const host = location.hostname || '';
-  const parts = (location.pathname || '/').split('/').filter(Boolean);
-  if (host.endsWith('.github.io')) return { owner: host.replace('.github.io', ''), repo: parts[0] || '' };
-  return { owner: '', repo: '' };
-}
-function getGhCfg() {
-  const inferred = inferOwnerRepoFromPages(), saved = loadJsonCfg(GH_CFG_KEY);
-  return { owner: saved.owner || inferred.owner || '', repo: saved.repo || inferred.repo || '', branch: saved.branch || 'main', path: saved.path || 'pinyin-flow-deck.json', token: saved.token || '' };
-}
-function getAiCfg() {
-  const saved = loadJsonCfg(AI_CFG_KEY);
-  return { provider: saved.provider || 'deepseek', base: saved.base || '', model: saved.model || '', key: saved.key || '' };
-}
-function setStatus(id, msg, isErr = false) { const el = document.getElementById(id); if (!el) return; el.textContent = msg; el.style.color = isErr ? '#dc2626' : '#15803d'; }
+const TONE_MARKS = {
+  a: ['ā','á','ǎ','à'], o: ['ō','ó','ǒ','ò'], e: ['ē','é','ě','è'],
+  i: ['ī','í','ǐ','ì'], u: ['ū','ú','ǔ','ù'], ü: ['ǖ','ǘ','ǚ','ǜ']
+};
+const TONE_PATHS = {
+  1: 'M 20 20 L 200 20',
+  2: 'M 20 54 L 200 18',
+  3: 'M 20 34 Q 105 68 200 24',
+  4: 'M 20 16 L 200 58',
+  0: 'M 20 38 L 200 38'
+};
+const TONE_LABELS = {
+  1: 'Tone 1 · High Flat (ˉ)',
+  2: 'Tone 2 · Rising (ˊ)',
+  3: 'Tone 3 · Dipping (ˇ)',
+  4: 'Tone 4 · Falling (ˋ)',
+  0: 'Neutral Tone · Light'
+};
 
-function addToneMark(syllable, tone) {
-  if (!tone || tone === 0) return syllable;
-  const map = { a: ['ā','á','ǎ','à'], o: ['ō','ó','ǒ','ò'], e: ['ē','é','ě','è'], i: ['ī','í','ǐ','ì'], u: ['ū','ú','ǔ','ù'], ü: ['ǖ','ǘ','ǚ','ǜ'] };
-  for (const v of ['a','o','e','iu','ui','i','u','ü']) {
-    if (v === 'iu' && syllable.includes('iu')) return syllable.replace('u', map.u[tone - 1]);
-    if (v === 'ui' && syllable.includes('ui')) return syllable.replace('i', map.i[tone - 1]);
-    if (syllable.includes(v)) return syllable.replace(v, map[v][tone - 1]);
+const state = {
+  initial: 'b',
+  final: 'e',
+  tone: 1,
+  page: 1,
+  scriptStd: localStorage.getItem('py_script_std') || 'tw',
+  deckUrl: localStorage.getItem('py_deck_url') || './pinyin-flow-deck.json',
+  dbDeck: {},
+  customMap: JSON.parse(localStorage.getItem('py_custom_map') || '{}'),
+  writer: null,
+  boardActive: false,
+  laserActive: false,
+  penSize: 4
+};
+
+function addToneMark(syl, tone) {
+  if (tone === 0) return syl;
+  const idx = tone - 1;
+  for (const v of ['a', 'o', 'e']) {
+    if (syl.includes(v)) return syl.replace(v, TONE_MARKS[v][idx]);
   }
-  return syllable;
+  if (syl.includes('iu')) return syl.replace('u', TONE_MARKS.u[idx]);
+  if (syl.includes('ui')) return syl.replace('i', TONE_MARKS.i[idx]);
+  for (const v of ['i', 'u', 'ü']) {
+    if (syl.includes(v)) return syl.replace(v, TONE_MARKS[v][idx]);
+  }
+  return syl;
 }
 
-let state = { initial: 'm', final: 'a', tone: 1, stage: 1, editMode: false, wbDocked: false, padCollapsed: false, audioOn: true, showPinyin: true, trad: false, speed: 0.75, writer: null, wbDraftText: '', wbDraftEn: 'Class mode: no AI translation' };
-let wbTool = 'pen', wbColor = '#0f172a', wbDrawing = false, wbPinyinTimer = null, wbIsComposing = false, wbCtx = null, wbSnapshot = null;
+function isValidPinyinCombo(ini, fin) {
+  let raw = ini + fin;
+  if (['j', 'q', 'x'].includes(ini) && fin.startsWith('ü')) {
+    raw = ini + fin.replace('ü', 'u');
+  }
+  return VALID_SYLLABLE_SET.has(raw);
+}
 
-function cardKey(i = state.initial, f = state.final, t = state.tone) { return `${i}+${f}|${t}`; }
-function getMergedDeck() { return { ...BASE_CARDS, ...DB_DECK, ...customMap }; }
+function cardKey() {
+  return `${state.initial}+${state.final}|${state.tone}`;
+}
+
+function getMergedDeck() {
+  return { ...BASE_CARDS, ...state.dbDeck, ...state.customMap };
+}
 
 function getCurrentCard() {
-  const key = cardKey(), basePy = addToneMark(state.initial + state.final, state.tone);
+  const key = cardKey();
+  const basePy = addToneMark(state.initial + state.final, state.tone);
+
+  if (!isValidPinyinCombo(state.initial, state.final)) {
+    return {
+      initial: state.initial,
+      final: state.final,
+      tone: state.tone,
+      group: `${state.initial}+${state.final}`,
+      tip: `这个声母 "${state.initial}" 和韵母 "${state.final}" 不能组成拼音，仅练习发音。`,
+      py: basePy,
+      simp: '—',
+      trad: '—',
+      meaning: '仅练习发音（无法组成标准拼音）',
+      struct: 'Invalid combo',
+      parts: [['说明', '仅练习发音']],
+      words: [],
+      sent: [],
+      sentZhS: '这个声母和韵母不能组成拼音，仅练习发音。',
+      sentZhT: '這個聲母和韻母不能組成拼音，僅練習發音。',
+      sentEn: 'This initial and final do not form a valid Pinyin syllable; pronunciation practice only.',
+      isInvalid: true
+    };
+  }
+
+  const hit = COMMON_CHAR_FALLBACK[key];
+  const defSimp = hit ? hit[0] : '字';
+  const defTradTW = hit ? hit[1] : '字';
+  const defTradHK = hit ? hit[2] : '字';
+  const defMeaning = hit ? hit[3] : 'Use Edit (E) to add a character';
+
   const fallback = {
-    initial: state.initial, final: state.final, tone: state.tone, group: `${state.initial}+${state.final}`,
+    initial: state.initial,
+    final: state.final,
+    tone: state.tone,
+    group: `${state.initial}+${state.final}`,
     tip: `Blend initial "${state.initial}" with final "${state.final}" clearly.`,
-    py: basePy, simp: '字', trad: '字', meaning: 'Use AI Gen in Settings or Edit (E)',
-    struct: 'Starter slot', parts: [[state.initial, 'initial'], [state.final, 'final']],
-    words: [[basePy, `${state.initial}${state.final}`, `${state.initial}${state.final}`, '']],
-    sent: [['我','',''],['读','',''],[basePy,'','']], sentZhS: `我读 ${basePy}。`, sentZhT: `我讀 ${basePy}。`, sentEn: '', sentTip: 'Saved cards sync from DB without calling AI.'
+    py: basePy,
+    simp: defSimp,
+    trad: defTradTW,
+    tradHK: defTradHK,
+    meaning: defMeaning,
+    struct: hit ? 'Common fallback' : 'Starter slot',
+    parts: [[defSimp, defMeaning]],
+    words: [[basePy, defSimp, defTradTW, defMeaning]],
+    sent: [[defSimp, basePy, defMeaning]],
+    sentZhS: `${defSimp}。`,
+    sentZhT: `${defTradTW}。`,
+    sentEn: defMeaning,
+    isInvalid: false
   };
+
   const merged = getMergedDeck();
-  return merged[key] ? { ...fallback, ...merged[key], initial: state.initial, final: state.final, tone: state.tone } : fallback;
+  return merged[key]
+    ? { ...fallback, ...merged[key], isInvalid: false }
+    : fallback;
 }
 
-function escAttr(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
-function applyTheme(tone) { const m = TONE_META[tone]; document.documentElement.style.setProperty('--accent', m.color); document.documentElement.style.setProperty('--accent-soft', m.soft); document.documentElement.style.setProperty('--accent-text', m.dark); }
-function speak(text) { if (!state.audioOn || !text || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; u.rate = state.speed; window.speechSynthesis.speak(u); }
+function mountHanziWriter(charStr) {
+  const frame = document.getElementById('writerFrame');
+  frame.innerHTML = '<div id="character-target-div"></div>';
+  state.writer = null;
+  const statusEl = document.getElementById('writerStatus');
 
-function getPinyinArray(text) {
-  const chars = [...String(text ?? '')], lib = window.pinyinPro || window.PinyinPro || window;
-  const fn = lib && typeof lib.pinyin === 'function' ? lib.pinyin : null;
-  if (fn) {
-    try {
-      const arr = fn(text, { type: 'array', toneType: 'symbol' });
-      if (Array.isArray(arr) && arr.length === chars.length) {
-        return chars.map((ch, idx) => { const py = String(arr[idx] || ''); return { ch, py: /[\u4e00-\u9fff]/.test(py) ? '' : py }; });
-      }
-    } catch (_) {}
-  }
-  return chars.map(ch => ({ ch, py: '' }));
-}
-function toPinyinLine(text) { return getPinyinArray(text).map(t => t.py).filter(Boolean).join(' '); }
-function sanitizePinyinDisplay(py, zh) { const raw = String(py || '').trim(); return (!raw || /[\u4e00-\u9fff]/.test(raw)) ? toPinyinLine(zh) : raw; }
-
-async function pullDatabaseDeck() {
-  const cfg = getGhCfg();
-  try {
-    if (cfg.owner && cfg.repo && cfg.token) {
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURIComponent(cfg.path)}?ref=${encodeURIComponent(cfg.branch)}`;
-      const res = await fetch(apiUrl, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' } });
-      if (res.ok) {
-        const meta = await res.json(); ghSha = meta.sha || '';
-        const decoded = JSON.parse(decodeURIComponent(escape(atob((meta.content || '').replace(/\n/g, '')))));
-        if (decoded && typeof decoded === 'object') { DB_DECK = decoded; setStatus('gh-status', `DB synced ✓ (${Object.keys(DB_DECK).length} cards)`); render(); return; }
-      }
-    }
-    const res = await fetch(`./${cfg.path || 'pinyin-flow-deck.json'}`, { cache: 'no-cache' });
-    if (res.ok) { const data = await res.json(); if (data && typeof data === 'object') { DB_DECK = data; setStatus('gh-status', `DB loaded ✓ (${Object.keys(DB_DECK).length} cards)`); render(); } }
-  } catch (_) {}
-}
-
-async function pushDatabaseDeck() {
-  const cfg = getGhCfg();
-  if (!cfg.owner || !cfg.repo || !cfg.token) { setStatus('gh-status', 'Saved locally (add GitHub PAT to sync DB)', true); return; }
-  setStatus('gh-status', 'Writing DB...');
-  const payloadDeck = { ...DB_DECK, ...customMap };
-  const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(payloadDeck, null, 2))));
-  const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURIComponent(cfg.path)}`;
-  try {
-    if (!ghSha) {
-      const head = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' } });
-      if (head.ok) ghSha = (await head.json()).sha || '';
-    }
-    const body = { message: 'chore: sync pinyin flow deck DB', content: contentB64, branch: cfg.branch };
-    if (ghSha) body.sha = ghSha;
-    const res = await fetch(apiUrl, { method: 'PUT', headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json(); ghSha = data.content?.sha || ghSha; DB_DECK = payloadDeck;
-    setStatus('gh-status', `DB saved ✓ (${Object.keys(DB_DECK).length} cards)`);
-  } catch (e) { setStatus('gh-status', `DB write failed: ${e.message}`, true); }
-}
-
-async function callAiGenerateOne(key) {
-  const ai = getAiCfg();
-  if (!ai.key) throw new Error('Missing AI API Key');
-  const prompt = `Generate 1 Mandarin Pinyin card for "${key}". Return strict JSON ONLY: {"simp":"","trad":"","meaning":"","struct":"","parts":[["",""]],"words":[["拼音","简","繁","EN"]],"sentZhS":"","sentZhT":"","sentEn":"","sentTip":""}`;
-  let text = '';
-  if (ai.provider === 'gemini') {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ai.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(ai.key)}`;
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }) });
-    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-    text = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-  } else {
-    const base = (ai.base || (ai.provider === 'siliconflow' ? 'https://api.siliconflow.cn/v1' : 'https://api.deepseek.com')).replace(/\/+$/, '');
-    const model = ai.model || (ai.provider === 'siliconflow' ? 'deepseek-ai/DeepSeek-V3' : 'deepseek-chat');
-    const res = await fetch(`${base}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${ai.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_object' }, temperature: 0.3 }) });
-    if (!res.ok) throw new Error(`LLM HTTP ${res.status}`);
-    text = (await res.json())?.choices?.[0]?.message?.content || '{}';
-  }
-  const v = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, '').trim());
-  const simp = String(v.simp || '').trim();
-  if (!simp) throw new Error('Empty AI result');
-  const sentZhS = String(v.sentZhS || simp).trim();
-  customMap[key] = {
-    py: sanitizePinyinDisplay(v.py, simp), simp, trad: String(v.trad || simp).trim(),
-    meaning: String(v.meaning || ''), struct: String(v.struct || 'AI-generated'),
-    parts: Array.isArray(v.parts) ? v.parts : [[simp, 'char']],
-    words: Array.isArray(v.words) ? v.words.map(w => [sanitizePinyinDisplay(w?.[0], w?.[1] || ''), String(w?.[1] || ''), String(w?.[2] || w?.[1] || ''), String(w?.[3] || '')]) : [],
-    sent: [...sentZhS].map(ch => [ch, '', '']), sentZhS, sentZhT: String(v.sentZhT || sentZhS).trim(),
-    sentEn: String(v.sentEn || ''), sentTip: String(v.sentTip || '')
-  };
-  saveCustomMap(); render(); await pushDatabaseDeck();
-}
-
-function buildSelectors() {
-  document.getElementById('sel-initial').innerHTML = ALL_INITIALS.map(i => `<option value="${i}" ${i === state.initial ? 'selected' : ''}>${i}</option>`).join('');
-  document.getElementById('sel-final').innerHTML = ALL_FINALS.map(f => `<option value="${f}" ${f === state.final ? 'selected' : ''}>${f}</option>`).join('');
-  document.getElementById('tone-btns').innerHTML = [1,2,3,4,0].map(t => `<button class="pill-btn ${state.tone === t ? 'active' : ''}" onclick="setTone(${t})">${TONE_META[t].label}</button>`).join('');
-}
-function setTone(t) { state.tone = t; state.stage = 1; state.wbDocked = false; render(); }
-function goStage2() { state.stage = 2; render(); }
-function goStage1() { state.stage = 1; state.wbDocked = false; render(); }
-async function saveAndSync(item) { customMap[cardKey()] = item; saveCustomMap(); render(); await pushDatabaseDeck(); }
-
-function saveEditStep1() { const item = getCurrentCard(); item.initial = document.getElementById('ed-initial').value.trim() || item.initial; item.final = document.getElementById('ed-final').value.trim() || item.final; item.tip = document.getElementById('ed-tip').value.trim(); saveAndSync(item); }
-function saveEditStep2() { const item = getCurrentCard(); item.py = sanitizePinyinDisplay(document.getElementById('ed-py').value.trim(), item.simp) || item.py; const anal = document.getElementById('ed-analogy').value.trim(); if (anal) TONE_META[item.tone].analogy = anal; saveAndSync(item); }
-function saveEditStep3() {
-  const item = getCurrentCard(); item.simp = document.getElementById('ed-simp').value.trim() || item.simp; item.trad = document.getElementById('ed-trad').value.trim() || item.simp;
-  item.meaning = document.getElementById('ed-meaning').value.trim(); item.struct = document.getElementById('ed-struct').value.trim();
-  const raw = document.getElementById('ed-parts').value.trim();
-  item.parts = raw ? raw.split(',').map(s => { const [p,m] = s.split(':'); return [(p||'').trim(), (m||'').trim()]; }).filter(x => x[0]) : [];
-  saveAndSync(item);
-}
-async function saveEditStep4() {
-  const item = getCurrentCard(), lines = (document.getElementById('ed-words')?.value || '').split('\n').map(l => l.trim()).filter(Boolean), parsed = [];
-  for (const line of lines) {
-    const parts = line.split('|').map(s => s.trim());
-    let simp = parts[1] || parts.find(p => /[\u4e00-\u9fff]/.test(p)) || line.replace(/\|+/g, '').trim();
-    if (!simp) continue;
-    parsed.push([sanitizePinyinDisplay(parts[0], simp), simp, parts[2] || simp, parts[3] || '']);
-  }
-  item.words = parsed; await saveAndSync(item);
-}
-async function saveEditStep5() {
-  const item = getCurrentCard(), cleanZh = (document.getElementById('ed-sent-tokens')?.value || '').replace(/[:：]+$/g, '').trim();
-  item.sent = cleanZh ? [...cleanZh].map(ch => [ch, '', '']) : [];
-  if (cleanZh) { item.sentZhS = cleanZh; item.sentZhT = cleanZh; }
-  item.sentEn = (document.getElementById('ed-sent-en')?.value || '').trim();
-  item.sentTip = (document.getElementById('ed-sent-tip')?.value || '').trim();
-  await saveAndSync(item);
-}
-
-function initWriter(ch, toneColor) {
-  const target = document.getElementById('hanzi-target'); if (!target || typeof HanziWriter === 'undefined') return;
-  target.innerHTML = '';
-  state.writer = HanziWriter.create('hanzi-target', ch, { width: 264, height: 264, padding: 14, showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 260, strokeColor: '#0f172a', outlineColor: '#cbd5e1', radicalColor: toneColor, highlightColor: toneColor, drawingWidth: 24 });
-  const statusEl = document.getElementById('trace-status'); if (statusEl) { statusEl.textContent = 'Watch stroke order animation...'; statusEl.className = 'trace-status'; }
-  state.writer.animateCharacter({ onComplete: () => startTraceQuiz() });
-}
-function startTraceQuiz() {
-  if (!state.writer) return; const statusEl = document.getElementById('trace-status');
-  if (statusEl) { statusEl.textContent = 'Now trace the character! ✍️'; statusEl.className = 'trace-status'; }
-  state.writer.quiz({ showHintAfterMisses: 2, onMistake: () => { if (statusEl) statusEl.textContent = 'Try that stroke again 💡'; }, onCorrectStroke: () => { if (statusEl) statusEl.textContent = 'Great stroke! Keep going…'; }, onComplete: () => { const item = getCurrentCard(); if (statusEl) { statusEl.textContent = 'Perfect! Jumping to Words & Sentence… 🎉'; statusEl.className = 'trace-status ok'; } speak(state.trad ? item.trad : item.simp); setTimeout(() => { if (state.stage === 1 && !state.editMode) goStage2(); }, 950); } });
-}
-function replayAnimation() { if (state.writer) state.writer.animateCharacter({ onComplete: () => startTraceQuiz() }); }
-
-function renderWhiteboardPinyinOnly(raw) {
-  const rubyEl = document.getElementById('wb-ruby'), statusEl = document.getElementById('wb-status'); if (!rubyEl || !statusEl) return;
-  if (!raw.trim()) { rubyEl.innerHTML = ''; statusEl.textContent = 'Live Pinyin (no AI)'; return; }
-  rubyEl.innerHTML = getPinyinArray(raw).map(t => `<span class="wb-token"><span class="wb-token-py pinyin-text">${/[\u4e00-\u9fff]/.test(t.ch) ? t.py : ''}</span><span class="wb-token-hz">${t.ch}</span></span>`).join('');
-  statusEl.textContent = 'Live Pinyin updated (no AI)';
-}
-function initDockedPad() {
-  const canvas = document.getElementById('wb-canvas'); if (!canvas || state.padCollapsed) return;
-  const rect = canvas.parentElement.getBoundingClientRect(); canvas.width = Math.max(1, Math.floor(rect.width)); canvas.height = Math.max(1, Math.floor(rect.height));
-  wbCtx = canvas.getContext('2d'); wbCtx.lineCap = 'round'; wbCtx.lineJoin = 'round'; if (wbSnapshot) wbCtx.drawImage(wbSnapshot, 0, 0);
-  const getPos = (e) => { const r = canvas.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e; return { x: src.clientX - r.left, y: src.clientY - r.top }; };
-  canvas.onpointerdown = (e) => { wbDrawing = true; const p = getPos(e); wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y); };
-  canvas.onpointermove = (e) => { if (!wbDrawing) return; const p = getPos(e); wbCtx.globalCompositeOperation = wbTool === 'eraser' ? 'destination-out' : 'source-over'; wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = wbTool === 'eraser' ? 24 : 5; wbCtx.lineTo(p.x, p.y); wbCtx.stroke(); };
-  canvas.onpointerup = canvas.onpointerleave = () => { if (!wbDrawing) return; wbDrawing = false; const snap = document.createElement('canvas'); snap.width = canvas.width; snap.height = canvas.height; snap.getContext('2d').drawImage(canvas, 0, 0); wbSnapshot = snap; };
-}
-function bindDockedWhiteboardEvents() {
-  const input = document.getElementById('wb-input'); if (!input) return;
-  input.addEventListener('compositionstart', () => { wbIsComposing = true; });
-  input.addEventListener('compositionend', () => { wbIsComposing = false; clearTimeout(wbPinyinTimer); wbPinyinTimer = setTimeout(() => renderWhiteboardPinyinOnly(input.value), 60); });
-  input.addEventListener('input', () => { state.wbDraftText = input.value; if (wbIsComposing) return; clearTimeout(wbPinyinTimer); wbPinyinTimer = setTimeout(() => renderWhiteboardPinyinOnly(input.value), 80); });
-  document.getElementById('wb-dock-speak').addEventListener('click', () => speak(input.value.trim()));
-  document.getElementById('wb-dock-close').addEventListener('click', () => { state.wbDocked = false; render(); });
-  document.getElementById('wb-toggle-pad').addEventListener('click', () => { state.padCollapsed = !state.padCollapsed; render(); });
-  document.getElementById('wb-tool-pen').addEventListener('click', () => { wbTool = 'pen'; });
-  document.getElementById('wb-tool-eraser').addEventListener('click', () => { wbTool = 'eraser'; });
-  document.querySelectorAll('.color-dot').forEach(d => d.addEventListener('click', () => { wbTool = 'pen'; wbColor = d.dataset.color; }));
-  document.getElementById('wb-clear').addEventListener('click', () => { wbSnapshot = null; if (wbCtx && document.getElementById('wb-canvas')) { const c = document.getElementById('wb-canvas'); wbCtx.clearRect(0, 0, c.width, c.height); } });
-  if (!state.wbDraftText.trim()) { const item = getCurrentCard(); input.value = state.trad ? item.sentZhT : item.sentZhS; }
-  renderWhiteboardPinyinOnly(input.value);
-}
-
-function render() {
-  const item = getCurrentCard(), meta = TONE_META[item.tone], ch = state.trad ? item.trad : item.simp;
-  applyTheme(item.tone); buildSelectors();
-  document.body.classList.toggle('hide-pinyin', !state.showPinyin); document.body.classList.toggle('edit-mode', state.editMode);
-  document.getElementById('btn-edit').classList.toggle('editing', state.editMode); document.getElementById('btn-edit').textContent = state.editMode ? '✓ Editing' : '✏️ Edit';
-  document.getElementById('meta-edited').style.display = customMap[cardKey()] ? 'inline-flex' : 'none';
-  document.getElementById('meta-group').textContent = `${state.initial} + ${state.final}`; document.getElementById('meta-tone').textContent = meta.name;
-  document.getElementById('meta-stage').textContent = state.stage === 1 ? 'Page 1 / 2 · Sound & Trace' : (state.wbDocked ? 'Page 2 / 2 · Words + Docked Whiteboard' : 'Page 2 / 2 · Words & Sentence');
-  document.getElementById('meta-counter').textContent = `Built-in: ${Object.keys(BASE_CARDS).length} · Merged: ${Object.keys(getMergedDeck()).length} · No AI`;
-  document.getElementById('btn-toggle-wb').textContent = state.wbDocked ? '✕ Close Board' : '🖍️ Whiteboard';
-
-  const root = document.getElementById('main-root');
-  if (state.stage === 1) {
-    root.innerHTML = `<div class="stage-grid stage-1"><section class="card"><div class="card-header"><span class="step-tag">STEP 1</span><div class="card-title"><div class="en">Initial + Final</div><div class="zh">声母 + 韵母</div></div></div>${state.editMode?`<div class="edit-stack"><div class="edit-row-2"><div class="edit-field"><label>Initial</label><input class="edit-input" id="ed-initial" value="${escAttr(item.initial)}"/></div><div class="edit-field"><label>Final</label><input class="edit-input" id="ed-final" value="${escAttr(item.final)}"/></div></div><div class="edit-field"><label>Tip</label><textarea class="edit-textarea" id="ed-tip">${escAttr(item.tip)}</textarea></div></div><div class="edit-actions-bar"><span class="edit-hint">Syncs DB</span><button class="mini-btn primary" onclick="saveEditStep1()">Save</button></div>`:`<div class="card-body"><div class="blend-box"><div class="letter-tile initial">${item.initial}</div><div class="plus">+</div><div class="letter-tile">${item.final}</div></div><div class="sub-labels"><span>INITIAL</span><span>FINAL</span></div><p class="tip-text">${item.tip}</p></div><button class="btn icon-action-btn" onclick="speak('${ch}')">🔊</button>`}</section><section class="card"><div class="card-header"><span class="step-tag">STEP 2</span><div class="card-title"><div class="en">Tone &amp; Pinyin</div><div class="zh">声调定音</div></div></div>${state.editMode?`<div class="edit-stack"><div class="edit-field"><label>Pinyin</label><input class="edit-input" id="ed-py" value="${escAttr(sanitizePinyinDisplay(item.py, ch))}"/></div><div class="edit-field"><label>Tone Analogy</label><textarea class="edit-textarea" id="ed-analogy">${escAttr(meta.analogy)}</textarea></div></div><div class="edit-actions-bar"><span class="edit-hint">Syncs DB</span><button class="mini-btn primary" onclick="saveEditStep2()">Save</button></div>`:`<div class="card-body"><div class="big-pinyin pinyin-text">${sanitizePinyinDisplay(item.py, ch)}</div><div class="contour-box"><svg viewBox="0 0 240 90" width="100%" height="100%"><line x1="15" y1="20" x2="225" y2="20" stroke="#cbd5e1" stroke-dasharray="4 4"/><line x1="15" y1="45" x2="225" y2="45" stroke="#cbd5e1" stroke-dasharray="4 4"/><line x1="15" y1="70" x2="225" y2="70" stroke="#cbd5e1" stroke-dasharray="4 4"/><path d="${meta.path}" fill="${item.tone===0?meta.color:'none'}" stroke="${meta.color}" stroke-width="${item.tone===0?0:8}" stroke-linecap="round"/></svg></div><div class="analogy-box">${meta.analogy}</div></div><button class="btn icon-action-btn" onclick="speak('${ch}')">🔊</button>`}</section><section class="card"><div class="card-header"><span class="step-tag">STEP 3</span><div class="card-title"><div class="en">Watch &amp; Trace</div><div class="zh">笔顺演示与描红</div></div></div>${state.editMode?`<div class="edit-stack"><div class="edit-row-2"><div class="edit-field"><label>Simplified</label><input class="edit-input" id="ed-simp" value="${escAttr(item.simp)}"/></div><div class="edit-field"><label>Traditional</label><input class="edit-input" id="ed-trad" value="${escAttr(item.trad)}"/></div></div><div class="edit-field"><label>Meaning</label><input class="edit-input" id="ed-meaning" value="${escAttr(item.meaning)}"/></div><div class="edit-field"><label>Structure</label><input class="edit-input" id="ed-struct" value="${escAttr(item.struct)}"/></div><div class="edit-field"><label>Parts</label><textarea class="edit-textarea" id="ed-parts">${escAttr(item.parts.map(p=>p.join(':')).join(', '))}</textarea></div></div><div class="edit-actions-bar"><span class="edit-hint">Syncs DB</span><button class="mini-btn primary" onclick="saveEditStep3()">Save</button></div>`:`<div class="card-body"><div class="writer-wrap"><div class="tianzige"></div><div id="hanzi-target"></div></div><div class="trace-status" id="trace-status">Loading stroke order…</div><div class="char-meaning">${item.meaning}</div><div class="parts-row"><span class="part-chip">${item.struct}</span>${item.parts.map(([p,m])=>`<span class="part-chip"><b>${p}</b> ${m}</span>`).join('')}</div><div class="writer-actions"><button class="btn icon-action-btn" style="margin-top:0; align-self:auto;" onclick="replayAnimation()">▶</button><button class="btn icon-action-btn" style="margin-top:0; align-self:auto;" onclick="startTraceQuiz()">✍️</button><button class="btn icon-action-btn" style="margin-top:0; align-self:auto;" onclick="speak('${ch}')">🔊</button><button class="btn btn-primary icon-action-btn" style="margin-top:0; align-self:auto;" onclick="goStage2()">→</button></div></div>`}</section></div>`;
-    if (!state.editMode) setTimeout(() => initWriter(ch, meta.color), 30);
+  if (typeof window.HanziWriter === 'undefined') {
+    frame.innerHTML = `<div style="font-size:112px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+    statusEl.textContent = '离线模式：未加载 HanziWriter 脚本，显示静态字形';
     return;
   }
 
-  const wordsHtml = `<section class="card"><div class="card-header"><span class="step-tag">STEP 4</span><div class="card-title"><div class="en">Words</div><div class="zh">高频组词</div></div></div>${state.editMode?`<div class="edit-stack"><div class="edit-field"><label>Words (pinyin | simp | trad | en)</label><textarea class="edit-textarea" style="min-height:220px;" id="ed-words">${escAttr(item.words.map(w=>w.join(' | ')).join('\n'))}</textarea></div></div><div class="edit-actions-bar"><span class="edit-hint">Ctrl+Enter saves DB</span><button class="mini-btn primary" onclick="saveEditStep4()">Save</button></div>`:`<div class="card-body" style="justify-content:flex-start;"><div class="word-list">${item.words.map(([py,ws,wt,en])=>{ const w = state.trad?wt:ws; return `<button class="word-item" onclick="speak('${w}')"><div><div class="word-py pinyin-text">${sanitizePinyinDisplay(py, w)}</div><div class="word-hz">${w}</div><div class="word-en">${en}</div></div><span style="font-size:28px;">🔊</span></button>`; }).join('')}</div></div><button class="btn icon-action-btn" onclick="goStage1()">←</button>`}</section>`;
-  if (state.wbDocked) {
-    root.innerHTML = `<div class="stage-grid stage-2">${wordsHtml}<section class="card"><div class="card-header"><div class="wb-tools-mini"><span class="step-tag">WHITEBOARD</span><button class="mini-btn" id="wb-toggle-pad">${state.padCollapsed?'⇄ Pad':'⇄ Hide Pad'}</button><button class="mini-btn" id="wb-tool-pen">✏️</button><button class="mini-btn" id="wb-tool-eraser">🧽</button><button class="color-dot" style="background:#0f172a;" data-color="#0f172a"></button><button class="color-dot" style="background:#dc2626;" data-color="#dc2626"></button><button class="color-dot" style="background:#2563eb;" data-color="#2563eb"></button><button class="mini-btn" id="wb-clear">Clear</button></div><div class="wb-tools-mini"><button class="mini-btn" id="wb-dock-speak">🔊</button><button class="mini-btn" id="wb-dock-close">✕ Board</button></div></div><div class="wb-dock-grid ${state.padCollapsed?'no-pad':''}"><div class="wb-pad-box"><div class="wb-pad-head"><span>Pad</span><span>Draw</span></div><div class="wb-pad-canvas-wrap"><canvas id="wb-canvas"></canvas></div></div><div class="wb-write-col"><textarea class="wb-input" id="wb-input" placeholder="Type Chinese (live Pinyin, no AI)...">${state.wbDraftText}</textarea><div class="wb-status" id="wb-status">Live Pinyin (no AI)</div><div class="wb-preview"><div class="wb-ruby-line" id="wb-ruby"></div><div class="wb-en-box" id="wb-en">${state.wbDraftEn}</div></div></div></div></section></div>`;
-    bindDockedWhiteboardEvents(); requestAnimationFrame(initDockedPad);
-  } else {
-    const sentText = state.trad ? item.sentZhT : item.sentZhS;
-    root.innerHTML = `<div class="stage-grid stage-2">${wordsHtml}<section class="card"><div class="card-header"><span class="step-tag">STEP 5</span><div class="card-title"><div class="en">Sentence</div><div class="zh">逐词对齐句子</div></div></div>${state.editMode?`<div class="edit-stack"><div class="edit-field"><label>Sentence</label><input class="edit-input" id="ed-sent-tokens" value="${escAttr(sentText)}"/></div><div class="edit-field"><label>English Sentence</label><input class="edit-input" id="ed-sent-en" value="${escAttr(item.sentEn)}"/></div><div class="edit-field"><label>Tip</label><textarea class="edit-textarea" id="ed-sent-tip">${escAttr(item.sentTip)}</textarea></div></div><div class="edit-actions-bar"><span class="edit-hint">Syncs DB</span><button class="mini-btn primary" onclick="saveEditStep5()">Save</button></div>`:`<div class="card-body"><div class="gloss-row">${item.sent.map(([hz,py,en])=>`<div class="gloss-chip ${hz.includes(ch)||hz.includes(item.simp)?'focus':''}" onclick="speak('${hz}')"><div class="gloss-hz">${hz}</div><div class="gloss-py pinyin-text">${sanitizePinyinDisplay(py, hz)}</div><div class="gloss-en">${en}</div></div>`).join('')}</div><div class="sentence-en">${item.sentEn}</div><div class="sentence-tip">Tip: ${item.sentTip}</div></div><button class="btn btn-primary icon-action-btn" onclick="speak('${sentText}')">🔊</button>`}</section></div>`;
-    if (state.editMode) {
-      const edWords = document.getElementById('ed-words');
-      if (edWords) edWords.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); saveEditStep4(); } });
-    }
+  try {
+    state.writer = HanziWriter.create('character-target-div', charStr, {
+      width: 224,
+      height: 224,
+      padding: 12,
+      showOutline: true,
+      strokeAnimationSpeed: 1,
+      delayBetweenStrokes: 220,
+      radicalColor: '#15803d',
+      onLoadCharDataError: () => {
+        frame.innerHTML = `<div style="font-size:112px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+        statusEl.textContent = '该字暂无笔顺数据，显示静态字形';
+      }
+    });
+    statusEl.textContent = '点击 ▶ 演示笔顺，点击 ✏ 描红练习';
+  } catch (e) {
+    frame.innerHTML = `<div style="font-size:112px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+    statusEl.textContent = '笔顺初始化失败，已回退静态字形';
   }
 }
 
-function hydrateConfigs() {
-  const gh = getGhCfg(), ai = getAiCfg();
-  document.getElementById('gh-owner').value = gh.owner; document.getElementById('gh-repo').value = gh.repo; document.getElementById('gh-branch').value = gh.branch; document.getElementById('gh-path').value = gh.path; document.getElementById('gh-token').value = gh.token;
-  document.getElementById('ai-provider').value = ai.provider; document.getElementById('ai-base').value = ai.base; document.getElementById('ai-model').value = ai.model; document.getElementById('ai-key').value = ai.key;
+function goToPage(page) {
+  const card = getCurrentCard();
+  if (page === 2 && card.isInvalid) return;
+  state.page = page;
+  document.getElementById('page1').style.display = page === 1 ? 'grid' : 'none';
+  document.getElementById('page2').classList.toggle('active', page === 2);
+  document.getElementById('pillPage').textContent =
+    page === 1 ? 'Page 1 / 2 · Sound & Trace' : 'Page 2 / 2 · Words & Sentences';
 }
-function persistAiCfg() { saveJsonCfg(AI_CFG_KEY, { provider: document.getElementById('ai-provider').value, base: document.getElementById('ai-base').value.trim(), model: document.getElementById('ai-model').value.trim(), key: document.getElementById('ai-key').value.trim() }); }
 
-document.getElementById('btn-gh-save-cfg').addEventListener('click', () => { saveJsonCfg(GH_CFG_KEY, { owner: document.getElementById('gh-owner').value.trim(), repo: document.getElementById('gh-repo').value.trim(), branch: document.getElementById('gh-branch').value.trim() || 'main', path: document.getElementById('gh-path').value.trim() || 'pinyin-flow-deck.json', token: document.getElementById('gh-token').value.trim() }); setStatus('gh-status', 'DB config saved'); pullDatabaseDeck(); });
-document.getElementById('btn-gh-pull-now').addEventListener('click', pullDatabaseDeck);
-document.getElementById('btn-ai-gen-one').addEventListener('click', async () => { persistAiCfg(); setStatus('ai-status', 'Generating...'); try { await callAiGenerateOne(cardKey()); setStatus('ai-status', 'Generated & synced DB ✓'); } catch (e) { setStatus('ai-status', e.message, true); } });
+function render() {
+  const card = getCurrentCard();
+  if (card.isInvalid && state.page === 2) goToPage(1);
 
-document.getElementById('sel-initial').addEventListener('change', (e) => { state.initial = e.target.value; state.stage = 1; state.wbDocked = false; render(); });
-document.getElementById('sel-final').addEventListener('change', (e) => { state.final = e.target.value; state.stage = 1; state.wbDocked = false; render(); });
+  document.getElementById('selInitial').value = state.initial;
+  document.getElementById('selFinal').value = state.final;
+  document.getElementById('selScriptStd').value = state.scriptStd;
+  document.querySelectorAll('.tone-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.tone) === state.tone);
+  });
 
-const settingsBtn = document.getElementById('btn-settings'), settingsPanel = document.getElementById('settings-panel');
-settingsBtn.addEventListener('click', (e) => { e.stopPropagation(); const open = settingsPanel.classList.toggle('open'); settingsBtn.classList.toggle('open', open); });
-settingsPanel.addEventListener('click', (e) => e.stopPropagation());
-document.addEventListener('click', () => { settingsPanel.classList.remove('open'); settingsBtn.classList.remove('open'); });
+  document.getElementById('pillCombo').textContent = `${state.initial} + ${state.final}`;
+  document.getElementById('pillTone').textContent = TONE_LABELS[state.tone];
+  document.getElementById('deckStats').textContent =
+    `Built-in: ${Object.keys(BASE_CARDS).length} · Merged: ${Object.keys(getMergedDeck()).length} · No AI`;
 
-document.getElementById('btn-edit').addEventListener('click', () => { state.editMode = !state.editMode; state.wbDocked = false; render(); });
-document.getElementById('btn-export').addEventListener('click', () => { const blob = new Blob([JSON.stringify(getMergedDeck(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pinyin-flow-deck.json'; a.click(); });
-document.getElementById('btn-import').addEventListener('click', () => document.getElementById('file-import').click());
-document.getElementById('file-import').addEventListener('change', async (e) => { const f = e.target.files?.[0]; if (!f) return; try { customMap = JSON.parse(await f.text()) || {}; saveCustomMap(); render(); await pushDatabaseDeck(); } catch (_) {} });
-document.getElementById('btn-reset-card').addEventListener('click', () => { delete customMap[cardKey()]; saveCustomMap(); render(); });
-document.getElementById('btn-reset-all').addEventListener('click', () => { customMap = {}; localStorage.removeItem(STORAGE_KEY); render(); });
+  document.getElementById('tileIni').textContent = state.initial;
+  document.getElementById('tileFin').textContent = state.final;
+  document.getElementById('step1Tip').textContent = card.tip;
 
-document.getElementById('btn-audio').addEventListener('click', (e) => { state.audioOn = !state.audioOn; if (!state.audioOn && 'speechSynthesis' in window) window.speechSynthesis.cancel(); e.target.textContent = state.audioOn ? '🔊 Audio: ON' : '🔇 Audio: OFF'; e.target.classList.toggle('on', state.audioOn); });
-document.getElementById('btn-pinyin').addEventListener('click', (e) => { state.showPinyin = !state.showPinyin; e.target.textContent = state.showPinyin ? 'Pinyin: ON' : 'Pinyin: OFF'; e.target.classList.toggle('on', state.showPinyin); document.body.classList.toggle('hide-pinyin', !state.showPinyin); });
-document.getElementById('btn-script').addEventListener('click', (e) => { state.trad = !state.trad; e.target.textContent = state.trad ? '简/繁: Traditional' : '简/繁: Simplified'; e.target.classList.toggle('on', state.trad); render(); });
-document.querySelectorAll('#speed-btns .pill-btn').forEach(btn => btn.addEventListener('click', () => { state.speed = parseFloat(btn.dataset.speed); document.querySelectorAll('#speed-btns .pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }));
+  document.getElementById('pyBig').textContent = card.py;
+  document.getElementById('tonePath').setAttribute('d', TONE_PATHS[state.tone] || TONE_PATHS[1]);
+  document.getElementById('toneCue').textContent = card.isInvalid
+    ? '仅练习发音：模仿声调与拼读即可'
+    : TONE_LABELS[state.tone];
 
-document.getElementById('btn-toggle-wb').addEventListener('click', () => { state.editMode = false; state.stage = 2; state.wbDocked = !state.wbDocked; render(); });
-document.getElementById('btn-prev').addEventListener('click', () => { const idx = ALL_FINALS.indexOf(state.final); state.final = ALL_FINALS[(idx - 1 + ALL_FINALS.length) % ALL_FINALS.length]; state.stage = 1; state.wbDocked = false; render(); });
-document.getElementById('btn-next').addEventListener('click', () => { const idx = ALL_FINALS.indexOf(state.final); state.final = ALL_FINALS[(idx + 1) % ALL_FINALS.length]; state.stage = 1; state.wbDocked = false; render(); });
-document.getElementById('btn-compare').addEventListener('click', () => { if (!state.audioOn) return; const tones = [1,2,3,4,0]; let i = 0; function next() { if (!state.audioOn || i >= tones.length) return; speak(addToneMark(state.initial + state.final, tones[i++])); setTimeout(next, 950); } next(); });
-document.getElementById('btn-play-flow').addEventListener('click', () => { const item = getCurrentCard(); state.editMode = false; state.wbDocked = false; state.stage = 1; render(); speak(state.trad ? item.trad : item.simp); setTimeout(() => { state.stage = 2; render(); speak(state.trad ? item.sentZhT : item.sentZhS); }, 1800); });
+  const frame = document.getElementById('writerFrame');
+  const badges = document.getElementById('badgesBox');
+  const btnToPage2 = document.getElementById('btnToPage2');
+  const tradDisplay = formatTrad(card, state.scriptStd);
+  const stdLabel = state.scriptStd === 'hk' ? '港' : '台';
 
-window.addEventListener('keydown', (e) => {
-  const inField = ['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName);
-  if (!inField && e.key.toLowerCase() === 'e') { state.editMode = !state.editMode; state.wbDocked = false; render(); return; }
-  if (!inField && e.key.toLowerCase() === 'w') { state.editMode = false; state.stage = 2; state.wbDocked = !state.wbDocked; render(); return; }
-  if (e.key === 'Escape') { settingsPanel.classList.remove('open'); settingsBtn.classList.remove('open'); if (state.editMode) { state.editMode = false; render(); return; } if (state.wbDocked) { state.wbDocked = false; render(); return; } if (state.stage === 2) goStage1(); }
-  if (!inField) { if (e.key === 'ArrowRight') document.getElementById('btn-next').click(); if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click(); }
+  if (card.isInvalid) {
+    state.writer = null;
+    frame.innerHTML = `
+      <div class="invalid-banner">
+        <div style="font-size:28px;margin-bottom:6px;">🔇</div>
+        <div><strong>这个声母和韵母不能组成拼音，仅练习发音。</strong></div>
+        <div style="margin-top:4px;font-size:12px;">已隐藏笔顺与字词展示入口</div>
+      </div>
+    `;
+    document.getElementById('writerStatus').textContent = '';
+    document.getElementById('charTitle').textContent = '—';
+    document.getElementById('meaningText').textContent = '仅练习发音（无法组成标准拼音）';
+    badges.innerHTML = '<span class="badge">Pronunciation Only</span>';
+    document.querySelectorAll('#btnAnimate, #btnTrace, #btnSpeakChar, #btnToPage2')
+      .forEach(el => el.style.display = 'none');
+  } else {
+    document.querySelectorAll('#btnAnimate, #btnTrace, #btnSpeakChar, #btnToPage2')
+      .forEach(el => el.style.display = '');
+    btnToPage2.disabled = false;
+    mountHanziWriter(card.simp);
+    document.getElementById('charTitle').textContent = `${card.simp} / ${tradDisplay} (${stdLabel})`;
+    document.getElementById('meaningText').textContent = card.meaning;
+    badges.innerHTML = `<span class="badge">${card.struct}</span><span class="badge">${card.group}</span>`;
+  }
+
+  // Page 2
+  const wg = document.getElementById('wordsGrid');
+  wg.innerHTML = (card.words || []).map(w => `
+    <div class="word-item">
+      <div style="font-size:12px;color:var(--accent)">${w[0] || ''}</div>
+      <div style="font-size:22px;font-weight:700">${w[1] || ''} <span style="font-size:16px;color:var(--muted)">${w[2] || ''}</span></div>
+      <div style="font-size:13px;color:var(--muted)">${w[3] || ''}</div>
+    </div>
+  `).join('');
+
+  const strip = document.getElementById('sentStrip');
+  const sentArr = Array.isArray(card.sent) ? card.sent : [];
+  strip.innerHTML = sentArr.map(t => `
+    <div class="sent-tok">
+      <div class="py">${t[1] || ''}</div>
+      <div class="ch">${t[0] || ''}</div>
+    </div>
+  `).join('');
+  const rawSentTrad = card.sentZhT || card.sentZhS || '';
+  const sentText = state.scriptStd === 'hk'
+    ? [...rawSentTrad].map(ch => TW_TO_HK[ch] || ch).join('')
+    : rawSentTrad;
+  document.getElementById('sentZh').textContent = sentText;
+  document.getElementById('sentEn').textContent = card.sentEn || '';
+  if (typeof renderCharts === 'function') renderCharts();
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window) || !text || text === '—') return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = 0.72;
+  const voices = window.speechSynthesis.getVoices().filter(v => /zh/i.test(v.lang) && !/hk|yue|tw/i.test(v.lang));
+  if (voices[0]) u.voice = voices[0];
+  window.speechSynthesis.speak(u);
+}
+
+async function syncDeck() {
+  try {
+    const res = await fetch(state.deckUrl, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    state.dbDeck = await res.json();
+    render();
+  } catch (e) {
+    console.warn('Deck sync skipped:', e);
+  }
+}
+
+function initBoardAndLaser() {
+  const overlay = document.getElementById('boardOverlay');
+  const canvas = document.getElementById('boardCanvas');
+  const ctx = canvas.getContext('2d');
+  const bar = document.getElementById('boardBar');
+  const laserDot = document.getElementById('laserDot');
+  let drawing = false;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function setBoard(on) {
+    state.boardActive = on;
+    overlay.classList.toggle('active', on);
+    overlay.classList.toggle('drawing', on);
+    bar.classList.toggle('active', on);
+    document.getElementById('btnBoard').classList.toggle('active-tool', on);
+  }
+
+  document.getElementById('btnBoard').addEventListener('click', () => {
+    const next = !state.boardActive;
+    if (next && state.laserActive) {
+      state.laserActive = false;
+      document.getElementById('btnLaser').classList.remove('active-tool');
+      laserDot.style.display = 'none';
+    }
+    setBoard(next);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.boardActive) setBoard(false);
+  });
+  document.getElementById('btnBoardExit').addEventListener('click', () => setBoard(false));
+  document.getElementById('btnBoardClear').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+  document.getElementById('btnPenSize').addEventListener('click', e => {
+    const sizes = [2, 4, 8];
+    const labels = ['细', '中', '粗'];
+    const idx = (sizes.indexOf(state.penSize) + 1) % sizes.length;
+    state.penSize = sizes[idx];
+    e.target.textContent = `粗细: ${labels[idx]}`;
+  });
+
+  canvas.addEventListener('pointerdown', e => {
+    if (!state.boardActive) return;
+    drawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    ctx.strokeStyle = document.getElementById('penColor').value;
+    ctx.lineWidth = state.penSize;
+    ctx.lineCap = 'round';
+    ctx.lineTo(e.clientX, e.clientY);
+    ctx.stroke();
+  });
+  window.addEventListener('pointerup', () => { drawing = false; });
+
+  document.getElementById('btnLaser').addEventListener('click', () => {
+    state.laserActive = !state.laserActive;
+    document.getElementById('btnLaser').classList.toggle('active-tool', state.laserActive);
+    laserDot.style.display = state.laserActive ? 'block' : 'none';
+  });
+  window.addEventListener('pointermove', e => {
+    if (!state.laserActive) return;
+    laserDot.style.left = e.clientX + 'px';
+    laserDot.style.top = e.clientY + 'px';
+  });
+}
+
+function speakStandalone(type, sym) {
+  const INI_CALL = {
+    b:'玻', p:'坡', m:'摸', f:'佛', d:'得', t:'特', n:'讷', l:'勒',
+    g:'哥', k:'科', h:'喝', j:'基', q:'欺', x:'希',
+    zh:'知', ch:'吃', sh:'诗', r:'日', z:'资', c:'雌', s:'思'
+  };
+  const FIN_CALL = {
+    a:'啊', o:'哦', e:'鹅', i:'衣', u:'乌', 'ü':'迂',
+    ai:'哀', ei:'诶', ao:'熬', ou:'欧', an:'安', en:'恩', ang:'昂', eng:'亨', ong:'轰',
+    ia:'呀', ie:'耶', iao:'腰', iu:'优', ian:'烟', in:'因', iang:'央', ing:'英', iong:'雍',
+    ua:'蛙', uo:'窝', uai:'歪', ui:'威', uan:'弯', un:'温', uang:'汪', 'üe':'约', 'üan':'冤', 'ün':'晕'
+  };
+  const text = type === 'ini' ? (INI_CALL[sym] || sym) : (FIN_CALL[sym] || sym);
+  speak(text);
+}
+
+function renderCharts() {
+  const iniBox = document.getElementById('initialsChart');
+  const finBox = document.getElementById('finalsChart');
+  if (!iniBox || !finBox) return;
+
+  iniBox.innerHTML = INITIALS.map(i =>
+    `<button class="chart-btn ${i === state.initial ? 'active' : ''}" data-ini="${i}">${i}</button>`
+  ).join('');
+  finBox.innerHTML = FINALS.map(f =>
+    `<button class="chart-btn ${f === state.final ? 'active' : ''}" data-fin="${f}">${f}</button>`
+  ).join('');
+
+  iniBox.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.initial = btn.dataset.ini;
+      speakStandalone('ini', state.initial);
+      render();
+    });
+  });
+  finBox.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.final = btn.dataset.fin;
+      speakStandalone('fin', state.final);
+      render();
+    });
+  });
+}
+
+function setViewMode(mode) {
+  localStorage.setItem('py_view_mode', mode);
+  document.body.classList.remove('one-screen', 'charts-only');
+  if (mode === 'studio') document.body.classList.add('one-screen');
+  else if (mode === 'charts') document.body.classList.add('charts-only');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === mode);
+  });
+}
+
+function initSelectors() {
+  const selI = document.getElementById('selInitial');
+  const selF = document.getElementById('selFinal');
+  selI.innerHTML = INITIALS.map(i => `<option value="${i}">${i}</option>`).join('');
+  selF.innerHTML = FINALS.map(f => `<option value="${f}">${f}</option>`).join('');
+
+  selI.addEventListener('change', e => { state.initial = e.target.value; render(); });
+  selF.addEventListener('change', e => { state.final = e.target.value; render(); });
+  document.getElementById('selScriptStd').addEventListener('change', e => {
+    state.scriptStd = e.target.value;
+    localStorage.setItem('py_script_std', state.scriptStd);
+    render();
+  });
+  document.querySelectorAll('.tone-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.tone = Number(btn.dataset.tone); render(); });
+  });
+
+  document.getElementById('btnAnimate').addEventListener('click', () => {
+    if (!state.writer) return;
+    document.getElementById('writerStatus').textContent = '笔顺演示中…';
+    state.writer.animateCharacter({
+      onComplete: () => { document.getElementById('writerStatus').textContent = '演示完成'; }
+    });
+  });
+
+  document.getElementById('btnTrace').addEventListener('click', () => {
+    if (!state.writer) return;
+    document.getElementById('writerStatus').textContent = '描红练习：请按笔画顺序书写';
+    state.writer.quiz({
+      onMistake: () => { document.getElementById('writerStatus').textContent = '笔画方向有误，请再试一次'; },
+      onComplete: () => { document.getElementById('writerStatus').textContent = '描红完成！🎉'; }
+    });
+  });
+
+  document.getElementById('btnToPage2').addEventListener('click', () => goToPage(2));
+  document.getElementById('btnBackPage1').addEventListener('click', () => goToPage(1));
+  document.getElementById('btnSpeakBlend').addEventListener('click', () => speak(state.initial + state.final));
+  document.getElementById('btnSpeakPy').addEventListener('click', () => speak(getCurrentCard().py));
+  document.getElementById('btnSpeakChar').addEventListener('click', () => speak(getCurrentCard().simp));
+
+  document.getElementById('btnPlayFlow').addEventListener('click', () => {
+    goToPage(1);
+    const card = getCurrentCard();
+    speak(card.py);
+    if (card.isInvalid) return;
+    if (state.writer) state.writer.animateCharacter();
+    setTimeout(() => goToPage(2), 1800);
+  });
+
+  document.getElementById('btnCompareTones').addEventListener('click', () => {
+    const base = state.initial + state.final;
+    [1,2,3,4].forEach((t, i) => setTimeout(() => speak(addToneMark(base, t)), i * 750));
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    const idx = FINALS.indexOf(state.final);
+    if (idx > 0) state.final = FINALS[idx - 1];
+    else {
+      const i = INITIALS.indexOf(state.initial);
+      state.initial = INITIALS[(i - 1 + INITIALS.length) % INITIALS.length];
+      state.final = FINALS[FINALS.length - 1];
+    }
+    render();
+  });
+
+  document.getElementById('btnNext').addEventListener('click', () => {
+    const idx = FINALS.indexOf(state.final);
+    if (idx < FINALS.length - 1) state.final = FINALS[idx + 1];
+    else {
+      const i = INITIALS.indexOf(state.initial);
+      state.initial = INITIALS[(i + 1) % INITIALS.length];
+      state.final = FINALS[0];
+    }
+    render();
+  });
+
+  document.getElementById('btnEdit').addEventListener('click', () => {
+    const card = getCurrentCard();
+    document.getElementById('edSimp').value = card.isInvalid ? '' : card.simp;
+    document.getElementById('edTrad').value = card.isInvalid ? '' : (card.trad || '');
+    document.getElementById('edMeaning').value = card.isInvalid ? '' : card.meaning;
+    document.getElementById('edTip').value = card.tip || '';
+    document.getElementById('dlgEdit').showModal();
+  });
+
+  document.getElementById('btnSaveEdit').addEventListener('click', () => {
+    const key = cardKey();
+    const card = getCurrentCard();
+    const simp = document.getElementById('edSimp').value.trim() || '字';
+    const trad = document.getElementById('edTrad').value.trim() || simp;
+    const meaning = document.getElementById('edMeaning').value.trim();
+    const tip = document.getElementById('edTip').value.trim();
+    state.customMap[key] = {
+      ...card, simp, trad, meaning, tip,
+      words: [[card.py, simp, trad, meaning]],
+      sent: [[simp, card.py, meaning]],
+      sentZhS: `${simp}。`, sentZhT: `${trad}。`, sentEn: meaning
+    };
+    localStorage.setItem('py_custom_map', JSON.stringify(state.customMap));
+    document.getElementById('dlgEdit').close();
+    render();
+  });
+
+  document.getElementById('btnSettings').addEventListener('click', () => {
+    document.getElementById('cfgDeckUrl').value = state.deckUrl;
+    document.getElementById('dlgSettings').showModal();
+  });
+
+  document.getElementById('btnSyncNow').addEventListener('click', async () => {
+    state.deckUrl = document.getElementById('cfgDeckUrl').value.trim() || './pinyin-flow-deck.json';
+    localStorage.setItem('py_deck_url', state.deckUrl);
+    await syncDeck();
+    document.getElementById('dlgSettings').close();
+  });
+}
+
+initBoardAndLaser();
+initSelectors();
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => setViewMode(btn.dataset.view));
 });
-
-hydrateConfigs();
+setViewMode(localStorage.getItem('py_view_mode') || 'studio');
 render();
-pullDatabaseDeck();
+syncDeck();
 </script>
 </body>
 </html>
