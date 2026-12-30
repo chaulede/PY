@@ -14915,5 +14915,2019 @@
     "sentEn": "Calculate it.",
     "sentTip": "Practice the tone clearly.",
     "tip": "Three-part blend s-u-an with falling tone."
+  },
+  "b+o|2": {
+    "py": "bó",
+    "simp": "博",
+    "trad": "博",
+    "meaning": "broad / rich",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "博",
+        "broad / rich"
+      ]
+    ],
+    "words": [
+      [
+        "bó",
+        "博",
+        "博",
+        "broad / rich"
+      ]
+    ],
+    "sent": [
+      [
+        "博",
+        "bó",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "博。",
+    "sentZhT": "博。",
+    "sentEn": "broad / rich",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'o' clearly."
+  },
+  "b+o|3": {
+    "py": "bǒ",
+    "simp": "跛",
+    "trad": "跛",
+    "meaning": "limp",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "跛",
+        "limp"
+      ]
+    ],
+    "words": [
+      [
+        "bǒ",
+        "跛",
+        "跛",
+        "limp"
+      ]
+    ],
+    "sent": [
+      [
+        "跛",
+        "bǒ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "跛。",
+    "sentZhT": "跛。",
+    "sentEn": "limp",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'o' clearly."
+  },
+  "b+o|4": {
+    "py": "bò",
+    "simp": "簸",
+    "trad": "簸",
+    "meaning": "winnow",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "簸",
+        "winnow"
+      ]
+    ],
+    "words": [
+      [
+        "bò",
+        "簸",
+        "簸",
+        "winnow"
+      ]
+    ],
+    "sent": [
+      [
+        "簸",
+        "bǒ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "簸。",
+    "sentZhT": "簸。",
+    "sentEn": "winnow",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'o' clearly."
+  },
+  "b+i|4": {
+    "py": "bì",
+    "simp": "币",
+    "trad": "幣",
+    "meaning": "currency",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "币",
+        "currency"
+      ]
+    ],
+    "words": [
+      [
+        "bì",
+        "币",
+        "幣",
+        "currency"
+      ]
+    ],
+    "sent": [
+      [
+        "币",
+        "bì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "币。",
+    "sentZhT": "幣。",
+    "sentEn": "currency",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'i' clearly."
+  },
+  "b+u|1": {
+    "py": "bū",
+    "simp": "逋",
+    "trad": "逋",
+    "meaning": "flee",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "逋",
+        "flee"
+      ]
+    ],
+    "words": [
+      [
+        "bū",
+        "逋",
+        "逋",
+        "flee"
+      ]
+    ],
+    "sent": [
+      [
+        "逋",
+        "bū",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "逋。",
+    "sentZhT": "逋。",
+    "sentEn": "flee",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'u' clearly."
+  },
+  "b+u|2": {
+    "py": "bú",
+    "simp": "捕",
+    "trad": "捕",
+    "meaning": "catch",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "捕",
+        "catch"
+      ]
+    ],
+    "words": [
+      [
+        "bú",
+        "捕",
+        "捕",
+        "catch"
+      ]
+    ],
+    "sent": [
+      [
+        "捕",
+        "bǔ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "捕。",
+    "sentZhT": "捕。",
+    "sentEn": "catch",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'u' clearly."
+  },
+  "b+u|3": {
+    "py": "bǔ",
+    "simp": "补",
+    "trad": "補",
+    "meaning": "repair",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "补",
+        "repair"
+      ]
+    ],
+    "words": [
+      [
+        "bǔ",
+        "补",
+        "補",
+        "repair"
+      ]
+    ],
+    "sent": [
+      [
+        "补",
+        "bǔ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "补。",
+    "sentZhT": "補。",
+    "sentEn": "repair",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'b' with final 'u' clearly."
+  },
+  "p+o|2": {
+    "py": "pó",
+    "simp": "婆",
+    "trad": "婆",
+    "meaning": "grandma",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "婆",
+        "grandma"
+      ]
+    ],
+    "words": [
+      [
+        "pó",
+        "婆",
+        "婆",
+        "grandma"
+      ]
+    ],
+    "sent": [
+      [
+        "婆",
+        "pó",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "婆。",
+    "sentZhT": "婆。",
+    "sentEn": "grandma",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'o' clearly."
+  },
+  "p+o|3": {
+    "py": "pǒ",
+    "simp": "叵",
+    "trad": "叵",
+    "meaning": "unpredictable",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "叵",
+        "unpredictable"
+      ]
+    ],
+    "words": [
+      [
+        "pǒ",
+        "叵",
+        "叵",
+        "unpredictable"
+      ]
+    ],
+    "sent": [
+      [
+        "叵",
+        "pǒ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "叵。",
+    "sentZhT": "叵。",
+    "sentEn": "unpredictable",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'o' clearly."
+  },
+  "p+o|4": {
+    "py": "pò",
+    "simp": "破",
+    "trad": "破",
+    "meaning": "broken",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "破",
+        "broken"
+      ]
+    ],
+    "words": [
+      [
+        "pò",
+        "破",
+        "破",
+        "broken"
+      ]
+    ],
+    "sent": [
+      [
+        "破",
+        "pò",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "破。",
+    "sentZhT": "破。",
+    "sentEn": "broken",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'o' clearly."
+  },
+  "p+i|1": {
+    "py": "pī",
+    "simp": "批",
+    "trad": "批",
+    "meaning": "batch",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "批",
+        "batch"
+      ]
+    ],
+    "words": [
+      [
+        "pī",
+        "批",
+        "批",
+        "batch"
+      ]
+    ],
+    "sent": [
+      [
+        "批",
+        "pī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "批。",
+    "sentZhT": "批。",
+    "sentEn": "batch",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'i' clearly."
+  },
+  "p+i|3": {
+    "py": "pǐ",
+    "simp": "匹",
+    "trad": "匹",
+    "meaning": "measure word",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "匹",
+        "measure word"
+      ]
+    ],
+    "words": [
+      [
+        "pǐ",
+        "匹",
+        "匹",
+        "measure word"
+      ]
+    ],
+    "sent": [
+      [
+        "匹",
+        "pǐ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "匹。",
+    "sentZhT": "匹。",
+    "sentEn": "measure word",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'i' clearly."
+  },
+  "p+i|4": {
+    "py": "pì",
+    "simp": "屁",
+    "trad": "屁",
+    "meaning": "fart",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "屁",
+        "fart"
+      ]
+    ],
+    "words": [
+      [
+        "pì",
+        "屁",
+        "屁",
+        "fart"
+      ]
+    ],
+    "sent": [
+      [
+        "屁",
+        "pì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "屁。",
+    "sentZhT": "屁。",
+    "sentEn": "fart",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'p' with final 'i' clearly."
+  },
+  "m+o|1": {
+    "py": "mō",
+    "simp": "摸",
+    "trad": "摸",
+    "meaning": "touch",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "摸",
+        "touch"
+      ]
+    ],
+    "words": [
+      [
+        "mō",
+        "摸",
+        "摸",
+        "touch"
+      ]
+    ],
+    "sent": [
+      [
+        "摸",
+        "mō",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "摸。",
+    "sentZhT": "摸。",
+    "sentEn": "touch",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'o' clearly."
+  },
+  "m+o|2": {
+    "py": "mó",
+    "simp": "魔",
+    "trad": "魔",
+    "meaning": "magic",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "魔",
+        "magic"
+      ]
+    ],
+    "words": [
+      [
+        "mó",
+        "魔",
+        "魔",
+        "magic"
+      ]
+    ],
+    "sent": [
+      [
+        "魔",
+        "mó",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "魔。",
+    "sentZhT": "魔。",
+    "sentEn": "magic",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'o' clearly."
+  },
+  "m+o|3": {
+    "py": "mǒ",
+    "simp": "抹",
+    "trad": "抹",
+    "meaning": "wipe",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "抹",
+        "wipe"
+      ]
+    ],
+    "words": [
+      [
+        "mǒ",
+        "抹",
+        "抹",
+        "wipe"
+      ]
+    ],
+    "sent": [
+      [
+        "抹",
+        "mǒ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "抹。",
+    "sentZhT": "抹。",
+    "sentEn": "wipe",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'o' clearly."
+  },
+  "m+o|4": {
+    "py": "mò",
+    "simp": "墨",
+    "trad": "墨",
+    "meaning": "ink",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "墨",
+        "ink"
+      ]
+    ],
+    "words": [
+      [
+        "mò",
+        "墨",
+        "墨",
+        "ink"
+      ]
+    ],
+    "sent": [
+      [
+        "墨",
+        "mò",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "墨。",
+    "sentZhT": "墨。",
+    "sentEn": "ink",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'o' clearly."
+  },
+  "m+i|1": {
+    "py": "mī",
+    "simp": "咪",
+    "trad": "咪",
+    "meaning": "kitty",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "咪",
+        "kitty"
+      ]
+    ],
+    "words": [
+      [
+        "mī",
+        "咪",
+        "咪",
+        "kitty"
+      ]
+    ],
+    "sent": [
+      [
+        "咪",
+        "mī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "咪。",
+    "sentZhT": "咪。",
+    "sentEn": "kitty",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'i' clearly."
+  },
+  "m+i|2": {
+    "py": "mí",
+    "simp": "迷",
+    "trad": "迷",
+    "meaning": "fan",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "迷",
+        "fan"
+      ]
+    ],
+    "words": [
+      [
+        "mí",
+        "迷",
+        "迷",
+        "fan"
+      ]
+    ],
+    "sent": [
+      [
+        "迷",
+        "mí",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "迷。",
+    "sentZhT": "迷。",
+    "sentEn": "fan",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'i' clearly."
+  },
+  "m+i|4": {
+    "py": "mì",
+    "simp": "密",
+    "trad": "密",
+    "meaning": "secret",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "密",
+        "secret"
+      ]
+    ],
+    "words": [
+      [
+        "mì",
+        "密",
+        "密",
+        "secret"
+      ]
+    ],
+    "sent": [
+      [
+        "密",
+        "mì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "密。",
+    "sentZhT": "密。",
+    "sentEn": "secret",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'm' with final 'i' clearly."
+  },
+  "f+o|2": {
+    "py": "fó",
+    "simp": "佛",
+    "trad": "佛",
+    "meaning": "Buddha",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "佛",
+        "Buddha"
+      ]
+    ],
+    "words": [
+      [
+        "fó",
+        "佛",
+        "佛",
+        "Buddha"
+      ]
+    ],
+    "sent": [
+      [
+        "佛",
+        "fú",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "佛。",
+    "sentZhT": "佛。",
+    "sentEn": "Buddha",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'f' with final 'o' clearly."
+  },
+  "f+u|1": {
+    "py": "fū",
+    "simp": "夫",
+    "trad": "夫",
+    "meaning": "husband",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "夫",
+        "husband"
+      ]
+    ],
+    "words": [
+      [
+        "fū",
+        "夫",
+        "夫",
+        "husband"
+      ]
+    ],
+    "sent": [
+      [
+        "夫",
+        "fū",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "夫。",
+    "sentZhT": "夫。",
+    "sentEn": "husband",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'f' with final 'u' clearly."
+  },
+  "f+u|3": {
+    "py": "fǔ",
+    "simp": "府",
+    "trad": "府",
+    "meaning": "residence",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "府",
+        "residence"
+      ]
+    ],
+    "words": [
+      [
+        "fǔ",
+        "府",
+        "府",
+        "residence"
+      ]
+    ],
+    "sent": [
+      [
+        "府",
+        "fǔ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "府。",
+    "sentZhT": "府。",
+    "sentEn": "residence",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'f' with final 'u' clearly."
+  },
+  "f+u|4": {
+    "py": "fù",
+    "simp": "富",
+    "trad": "富",
+    "meaning": "rich",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "富",
+        "rich"
+      ]
+    ],
+    "words": [
+      [
+        "fù",
+        "富",
+        "富",
+        "rich"
+      ]
+    ],
+    "sent": [
+      [
+        "富",
+        "fù",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "富。",
+    "sentZhT": "富。",
+    "sentEn": "rich",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'f' with final 'u' clearly."
+  },
+  "d+a|1": {
+    "py": "dā",
+    "simp": "搭",
+    "trad": "搭",
+    "meaning": "put up",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "搭",
+        "put up"
+      ]
+    ],
+    "words": [
+      [
+        "dā",
+        "搭",
+        "搭",
+        "put up"
+      ]
+    ],
+    "sent": [
+      [
+        "搭",
+        "dā",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "搭。",
+    "sentZhT": "搭。",
+    "sentEn": "put up",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'd' with final 'a' clearly."
+  },
+  "d+e|2": {
+    "py": "dé",
+    "simp": "得",
+    "trad": "得",
+    "meaning": "get",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "得",
+        "get"
+      ]
+    ],
+    "words": [
+      [
+        "dé",
+        "得",
+        "得",
+        "get"
+      ]
+    ],
+    "sent": [
+      [
+        "得",
+        "dé",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "得。",
+    "sentZhT": "得。",
+    "sentEn": "get",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'd' with final 'e' clearly."
+  },
+  "d+e|4": {
+    "py": "dè",
+    "simp": "德",
+    "trad": "德",
+    "meaning": "virtue",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "德",
+        "virtue"
+      ]
+    ],
+    "words": [
+      [
+        "dè",
+        "德",
+        "德",
+        "virtue"
+      ]
+    ],
+    "sent": [
+      [
+        "德",
+        "dé",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "德。",
+    "sentZhT": "德。",
+    "sentEn": "virtue",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'd' with final 'e' clearly."
+  },
+  "t+e|4": {
+    "py": "tè",
+    "simp": "特",
+    "trad": "特",
+    "meaning": "special",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "特",
+        "special"
+      ]
+    ],
+    "words": [
+      [
+        "tè",
+        "特",
+        "特",
+        "special"
+      ]
+    ],
+    "sent": [
+      [
+        "特",
+        "tè",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "特。",
+    "sentZhT": "特。",
+    "sentEn": "special",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 't' with final 'e' clearly."
+  },
+  "n+e|0": {
+    "py": "ne",
+    "simp": "呢",
+    "trad": "呢",
+    "meaning": "particle",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "呢",
+        "particle"
+      ]
+    ],
+    "words": [
+      [
+        "ne",
+        "呢",
+        "呢",
+        "particle"
+      ]
+    ],
+    "sent": [
+      [
+        "呢",
+        "ne",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "呢。",
+    "sentZhT": "呢。",
+    "sentEn": "particle",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'n' with final 'e' clearly."
+  },
+  "l+e|1": {
+    "py": "lē",
+    "simp": "勒",
+    "trad": "勒",
+    "meaning": "rein in",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "勒",
+        "rein in"
+      ]
+    ],
+    "words": [
+      [
+        "lē",
+        "勒",
+        "勒",
+        "rein in"
+      ]
+    ],
+    "sent": [
+      [
+        "勒",
+        "lēi",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "勒。",
+    "sentZhT": "勒。",
+    "sentEn": "rein in",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'l' with final 'e' clearly."
+  },
+  "l+i|1": {
+    "py": "lī",
+    "simp": "哩",
+    "trad": "哩",
+    "meaning": "particle",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "哩",
+        "particle"
+      ]
+    ],
+    "words": [
+      [
+        "lī",
+        "哩",
+        "哩",
+        "particle"
+      ]
+    ],
+    "sent": [
+      [
+        "哩",
+        "lī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "哩。",
+    "sentZhT": "哩。",
+    "sentEn": "particle",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'l' with final 'i' clearly."
+  },
+  "l+i|3": {
+    "py": "lǐ",
+    "simp": "里",
+    "trad": "裡",
+    "meaning": "inside",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "里",
+        "inside"
+      ]
+    ],
+    "words": [
+      [
+        "lǐ",
+        "里",
+        "裡",
+        "inside"
+      ]
+    ],
+    "sent": [
+      [
+        "里",
+        "lǐ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "里。",
+    "sentZhT": "裡。",
+    "sentEn": "inside",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'l' with final 'i' clearly."
+  },
+  "l+i|4": {
+    "py": "lì",
+    "simp": "力",
+    "trad": "力",
+    "meaning": "power",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "力",
+        "power"
+      ]
+    ],
+    "words": [
+      [
+        "lì",
+        "力",
+        "力",
+        "power"
+      ]
+    ],
+    "sent": [
+      [
+        "力",
+        "lì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "力。",
+    "sentZhT": "力。",
+    "sentEn": "power",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'l' with final 'i' clearly."
+  },
+  "g+e|2": {
+    "py": "gé",
+    "simp": "格",
+    "trad": "格",
+    "meaning": "grid",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "格",
+        "grid"
+      ]
+    ],
+    "words": [
+      [
+        "gé",
+        "格",
+        "格",
+        "grid"
+      ]
+    ],
+    "sent": [
+      [
+        "格",
+        "gé",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "格。",
+    "sentZhT": "格。",
+    "sentEn": "grid",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'g' with final 'e' clearly."
+  },
+  "g+e|4": {
+    "py": "gè",
+    "simp": "个",
+    "trad": "個",
+    "meaning": "measure word",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "个",
+        "measure word"
+      ]
+    ],
+    "words": [
+      [
+        "gè",
+        "个",
+        "個",
+        "measure word"
+      ]
+    ],
+    "sent": [
+      [
+        "个",
+        "gè",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "个。",
+    "sentZhT": "個。",
+    "sentEn": "measure word",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'g' with final 'e' clearly."
+  },
+  "k+e|1": {
+    "py": "kē",
+    "simp": "科",
+    "trad": "科",
+    "meaning": "science",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "科",
+        "science"
+      ]
+    ],
+    "words": [
+      [
+        "kē",
+        "科",
+        "科",
+        "science"
+      ]
+    ],
+    "sent": [
+      [
+        "科",
+        "kē",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "科。",
+    "sentZhT": "科。",
+    "sentEn": "science",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'k' with final 'e' clearly."
+  },
+  "h+e|4": {
+    "py": "hè",
+    "simp": "贺",
+    "trad": "賀",
+    "meaning": "congratulate",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "贺",
+        "congratulate"
+      ]
+    ],
+    "words": [
+      [
+        "hè",
+        "贺",
+        "賀",
+        "congratulate"
+      ]
+    ],
+    "sent": [
+      [
+        "贺",
+        "hè",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "贺。",
+    "sentZhT": "賀。",
+    "sentEn": "congratulate",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'h' with final 'e' clearly."
+  },
+  "h+u|1": {
+    "py": "hū",
+    "simp": "呼",
+    "trad": "呼",
+    "meaning": "breathe",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "呼",
+        "breathe"
+      ]
+    ],
+    "words": [
+      [
+        "hū",
+        "呼",
+        "呼",
+        "breathe"
+      ]
+    ],
+    "sent": [
+      [
+        "呼",
+        "hū",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "呼。",
+    "sentZhT": "呼。",
+    "sentEn": "breathe",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'h' with final 'u' clearly."
+  },
+  "h+u|3": {
+    "py": "hǔ",
+    "simp": "虎",
+    "trad": "虎",
+    "meaning": "tiger",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "虎",
+        "tiger"
+      ]
+    ],
+    "words": [
+      [
+        "hǔ",
+        "虎",
+        "虎",
+        "tiger"
+      ]
+    ],
+    "sent": [
+      [
+        "虎",
+        "hǔ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "虎。",
+    "sentZhT": "虎。",
+    "sentEn": "tiger",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'h' with final 'u' clearly."
+  },
+  "h+u|4": {
+    "py": "hù",
+    "simp": "护",
+    "trad": "護",
+    "meaning": "protect",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "护",
+        "protect"
+      ]
+    ],
+    "words": [
+      [
+        "hù",
+        "护",
+        "護",
+        "protect"
+      ]
+    ],
+    "sent": [
+      [
+        "护",
+        "hù",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "护。",
+    "sentZhT": "護。",
+    "sentEn": "protect",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'h' with final 'u' clearly."
+  },
+  "j+i|2": {
+    "py": "jí",
+    "simp": "级",
+    "trad": "級",
+    "meaning": "level",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "级",
+        "level"
+      ]
+    ],
+    "words": [
+      [
+        "jí",
+        "级",
+        "級",
+        "level"
+      ]
+    ],
+    "sent": [
+      [
+        "级",
+        "jí",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "级。",
+    "sentZhT": "級。",
+    "sentEn": "level",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'j' with final 'i' clearly."
+  },
+  "x+i|2": {
+    "py": "xí",
+    "simp": "习",
+    "trad": "習",
+    "meaning": "practice",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "习",
+        "practice"
+      ]
+    ],
+    "words": [
+      [
+        "xí",
+        "习",
+        "習",
+        "practice"
+      ]
+    ],
+    "sent": [
+      [
+        "习",
+        "xí",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "习。",
+    "sentZhT": "習。",
+    "sentEn": "practice",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'x' with final 'i' clearly."
+  },
+  "zh+i|2": {
+    "py": "zhí",
+    "simp": "直",
+    "trad": "直",
+    "meaning": "straight",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "直",
+        "straight"
+      ]
+    ],
+    "words": [
+      [
+        "zhí",
+        "直",
+        "直",
+        "straight"
+      ]
+    ],
+    "sent": [
+      [
+        "直",
+        "zhí",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "直。",
+    "sentZhT": "直。",
+    "sentEn": "straight",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'zh' with final 'i' clearly."
+  },
+  "zh+i|4": {
+    "py": "zhì",
+    "simp": "志",
+    "trad": "志",
+    "meaning": "ambition",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "志",
+        "ambition"
+      ]
+    ],
+    "words": [
+      [
+        "zhì",
+        "志",
+        "志",
+        "ambition"
+      ]
+    ],
+    "sent": [
+      [
+        "志",
+        "zhì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "志。",
+    "sentZhT": "志。",
+    "sentEn": "ambition",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'zh' with final 'i' clearly."
+  },
+  "ch+i|2": {
+    "py": "chí",
+    "simp": "池",
+    "trad": "池",
+    "meaning": "pond",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "池",
+        "pond"
+      ]
+    ],
+    "words": [
+      [
+        "chí",
+        "池",
+        "池",
+        "pond"
+      ]
+    ],
+    "sent": [
+      [
+        "池",
+        "chí",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "池。",
+    "sentZhT": "池。",
+    "sentEn": "pond",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'ch' with final 'i' clearly."
+  },
+  "ch+i|3": {
+    "py": "chǐ",
+    "simp": "尺",
+    "trad": "尺",
+    "meaning": "ruler",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "尺",
+        "ruler"
+      ]
+    ],
+    "words": [
+      [
+        "chǐ",
+        "尺",
+        "尺",
+        "ruler"
+      ]
+    ],
+    "sent": [
+      [
+        "尺",
+        "chǐ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "尺。",
+    "sentZhT": "尺。",
+    "sentEn": "ruler",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'ch' with final 'i' clearly."
+  },
+  "ch+i|4": {
+    "py": "chì",
+    "simp": "翅",
+    "trad": "翅",
+    "meaning": "wing",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "翅",
+        "wing"
+      ]
+    ],
+    "words": [
+      [
+        "chì",
+        "翅",
+        "翅",
+        "wing"
+      ]
+    ],
+    "sent": [
+      [
+        "翅",
+        "chì",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "翅。",
+    "sentZhT": "翅。",
+    "sentEn": "wing",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'ch' with final 'i' clearly."
+  },
+  "sh+i|3": {
+    "py": "shǐ",
+    "simp": "史",
+    "trad": "史",
+    "meaning": "history",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "史",
+        "history"
+      ]
+    ],
+    "words": [
+      [
+        "shǐ",
+        "史",
+        "史",
+        "history"
+      ]
+    ],
+    "sent": [
+      [
+        "史",
+        "shǐ",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "史。",
+    "sentZhT": "史。",
+    "sentEn": "history",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'sh' with final 'i' clearly."
+  },
+  "r+u|2": {
+    "py": "rú",
+    "simp": "如",
+    "trad": "如",
+    "meaning": "like / as",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "如",
+        "like / as"
+      ]
+    ],
+    "words": [
+      [
+        "rú",
+        "如",
+        "如",
+        "like / as"
+      ]
+    ],
+    "sent": [
+      [
+        "如",
+        "rú",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "如。",
+    "sentZhT": "如。",
+    "sentEn": "like / as",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'r' with final 'u' clearly."
+  },
+  "z+e|2": {
+    "py": "zé",
+    "simp": "则",
+    "trad": "則",
+    "meaning": "rule / responsibility",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "则",
+        "rule / responsibility"
+      ]
+    ],
+    "words": [
+      [
+        "zé",
+        "则",
+        "則",
+        "rule / responsibility"
+      ]
+    ],
+    "sent": [
+      [
+        "则",
+        "zé",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "则。",
+    "sentZhT": "則。",
+    "sentEn": "rule / responsibility",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'z' with final 'e' clearly."
+  },
+  "z+i|1": {
+    "py": "zī",
+    "simp": "资",
+    "trad": "資",
+    "meaning": "resource",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "资",
+        "resource"
+      ]
+    ],
+    "words": [
+      [
+        "zī",
+        "资",
+        "資",
+        "resource"
+      ]
+    ],
+    "sent": [
+      [
+        "资",
+        "zī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "资。",
+    "sentZhT": "資。",
+    "sentEn": "resource",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'z' with final 'i' clearly."
+  },
+  "c+i|1": {
+    "py": "cī",
+    "simp": "疵",
+    "trad": "疵",
+    "meaning": "flaw",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "疵",
+        "flaw"
+      ]
+    ],
+    "words": [
+      [
+        "cī",
+        "疵",
+        "疵",
+        "flaw"
+      ]
+    ],
+    "sent": [
+      [
+        "疵",
+        "cī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "疵。",
+    "sentZhT": "疵。",
+    "sentEn": "flaw",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 'c' with final 'i' clearly."
+  },
+  "s+i|1": {
+    "py": "sī",
+    "simp": "思",
+    "trad": "思",
+    "meaning": "think",
+    "struct": "Auto-filled common",
+    "parts": [
+      [
+        "思",
+        "think"
+      ]
+    ],
+    "words": [
+      [
+        "sī",
+        "思",
+        "思",
+        "think"
+      ]
+    ],
+    "sent": [
+      [
+        "思",
+        "sī",
+        ""
+      ],
+      [
+        "。",
+        "",
+        ""
+      ]
+    ],
+    "sentZhS": "思。",
+    "sentZhT": "思。",
+    "sentEn": "think",
+    "sentTip": "Common fallback character; edit or sync DB anytime.",
+    "tip": "Blend initial 's' with final 'i' clearly."
   }
 }
