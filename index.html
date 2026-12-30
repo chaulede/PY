@@ -140,7 +140,7 @@
   .page2.active { display: block; }
   .page2-split {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 20px; align-items: stretch;
+    gap: 20px; align-items: start;
   }
   @media (max-width: 1020px) { .page2-split { grid-template-columns: 1fr; } }
   .card-box {
@@ -162,10 +162,9 @@
   .word-item:hover { border-color: var(--blue); transform: translateY(-2px); }
   .word-py { font-size: 22px; color: var(--blue); font-weight: 800; margin-bottom: 6px; }
   .word-zh { font-size: 52px; font-weight: 800; color: var(--ink); line-height: 1.15; }
-  .word-alt { font-size: 26px; font-weight: 700; color: var(--muted); margin-left: 12px; }
   .word-en { font-size: 22px; color: var(--muted); font-weight: 600; margin-top: 8px; }
 
-  .sent-strip { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 22px; }
+  .sent-strip { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 22px; align-items: flex-end; }
   .sent-tok {
     border: 2px solid #93c5fd; border-radius: 16px; padding: 10px 16px;
     min-width: 82px; text-align: center; background: #f8fafc; cursor: pointer;
@@ -173,7 +172,8 @@
   .sent-tok:hover { border-color: var(--blue); background: var(--blue-soft); }
   .sent-tok .py { font-size: 19px; color: var(--blue); font-weight: 800; }
   .sent-tok .ch { font-size: 42px; font-weight: 800; line-height: 1.15; }
-  .sent-zh { font-size: 42px; font-weight: 800; color: var(--ink); line-height: 1.3; margin-top: auto; }
+  .sent-punct { font-size: 42px; font-weight: 800; color: var(--muted); padding: 0 4px 6px; }
+  .sent-zh { font-size: 42px; font-weight: 800; color: var(--ink); line-height: 1.3; }
   .sent-en { color: var(--muted); font-size: 24px; font-weight: 600; margin-top: 10px; }
 
   .bottom-nav {
@@ -266,7 +266,7 @@
     <button class="tab-btn active" data-view="studio">Blend Studio (1-Screen)</button>
     <button class="tab-btn" data-view="charts">Initials &amp; Finals Chart (1-Screen)</button>
   </div>
-  <span>Tip: Switch tabs for clean screen-sharing in class</span>
+  <span>Tip: Esc / Backspace returns from Page 2 to Page 1</span>
 </div>
 
 <div class="status-bar">
@@ -585,7 +585,7 @@ const state = {
   final: 'a',
   tone: 1,
   page: 1,
-  scriptMode: localStorage.getItem('py_script_mode') || 'simp', // 'simp' | 'trad'
+  scriptMode: localStorage.getItem('py_script_mode') || 'simp',
   scriptStd: localStorage.getItem('py_script_std') || 'tw',
   deckUrl: localStorage.getItem('py_deck_url') || './pinyin-flow-deck.json',
   dbDeck: {},
@@ -777,20 +777,16 @@ function render() {
     `;
   }
 
-  // 左侧：词
+  // 左侧：词（简体模式下绝不显示繁体对照）
   const wg = document.getElementById('wordsGrid');
   wg.innerHTML = (card.words || []).map(w => {
-    const simpWord = w[1] || '';
+    const simpWord = toSimp(w[1] || '');
     const tradWord = toTrad(w[2] || simpWord, state.scriptStd);
     const mainWord = isTrad ? tradWord : simpWord;
-    const altWord = isTrad ? simpWord : tradWord;
     return `
       <div class="word-item" data-speak="${mainWord}">
         <div class="word-py">${w[0] || ''}</div>
-        <div>
-          <span class="word-zh">${mainWord}</span>
-          ${altWord !== mainWord ? `<span class="word-alt">${altWord}</span>` : ''}
-        </div>
+        <div class="word-zh">${mainWord}</div>
         <div class="word-en">${w[3] || ''}</div>
       </div>
     `;
@@ -800,7 +796,9 @@ function render() {
   });
 
   // 右侧：句
-  const rawSent = isTrad ? (card.sentZhT || toTrad(card.sentZhS || '', state.scriptStd)) : (card.sentZhS || toSimp(card.sentZhT || ''));
+  const rawSent = isTrad
+    ? (card.sentZhT || toTrad(card.sentZhS || '', state.scriptStd))
+    : (card.sentZhS || toSimp(card.sentZhT || ''));
   const sentText = isTrad && state.scriptStd === 'hk'
     ? [...rawSent].map(ch => TW_TO_HK[ch] || ch).join('')
     : rawSent;
@@ -809,6 +807,9 @@ function render() {
   const strip = document.getElementById('sentStrip');
   strip.innerHTML = alignedTokens.map(t => {
     const ch = t[0] || '';
+    if (/[。！？，、；：]/.test(ch)) {
+      return `<span class="sent-punct">${ch}</span>`;
+    }
     const dispCh = isTrad ? toTrad(ch, state.scriptStd) : toSimp(ch);
     return `
       <div class="sent-tok" data-speak="${dispCh}">
@@ -880,7 +881,17 @@ function initBoardAndLaser() {
     }
     setBoard(next);
   });
-  window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.boardActive) setBoard(false); });
+  window.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === 'Escape') {
+      if (state.boardActive) setBoard(false);
+      else if (state.page === 2) goToPage(1);
+    } else if (e.key === 'Backspace' && state.page === 2 && !state.boardActive) {
+      e.preventDefault();
+      goToPage(1);
+    }
+  });
   document.getElementById('btnBoardExit').addEventListener('click', () => setBoard(false));
   document.getElementById('btnBoardClear').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
   document.getElementById('btnPenSize').addEventListener('click', e => {
