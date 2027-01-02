@@ -176,41 +176,234 @@
   .sent-zh { font-size: 42px; font-weight: 800; color: var(--ink); line-height: 1.3; }
   .sent-en { color: var(--muted); font-size: 24px; font-weight: 600; margin-top: 10px; }
 
+  /* Header middle tools: Whiteboard & Laser (available on all 3 tabs) */
+  .header-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .header-tools button {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  body.jwb-docked .header-tools button {
+    padding: 5px 8px;
+    font-size: 12.5px;
+  }
+  body.jwb-docked .header-tools .tool-lbl {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .header-tools button { padding: 5px 9px; font-size: 12.5px; }
+  }
+  @media (max-width: 900px) {
+    .header-tools .tool-lbl { display: none; }
+  }
   .bottom-nav {
     max-width: 1380px; margin: 8px auto 12px; padding: 0 16px;
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
   }
   .bottom-nav button { font-size: 14.5px; padding: 8px 16px; font-weight: 700; }
 
-  .charts-section {
-    max-width: 1380px; margin: 14px auto 36px; padding: 0 18px;
-    display: grid; grid-template-columns: 1fr; gap: 20px;
+  /* ===== Initials & Finals Complete Chart — Ultra-Clean Giant-Tile Wall (100vh) ===== */
+  .charts-section { display: none; }
+  body.one-screen .charts-section { display: none !important; }
+
+  body.charts-only {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  .chart-card {
-    background: #fff; border: 2.5px solid #93c5fd; border-radius: 24px;
-    padding: 26px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  body.charts-only header,
+  body.charts-only .view-tabs {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
   }
-  .chart-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: 10px; margin-bottom: 18px;
+  body.charts-only .view-tabs { margin-top: 4px; }
+  body.charts-only #page1,
+  body.charts-only #page2,
+  body.charts-only .bottom-nav,
+  body.charts-only .status-bar,
+  body.charts-only #guideSection {
+    display: none !important;
   }
-  .chart-head strong { font-size: 28px; font-weight: 800; color: var(--ink); }
-  .chart-sub { font-size: 17px; font-weight: 600; color: var(--blue); }
-  .chart-grid { display: flex; flex-wrap: wrap; gap: 14px; }
-  .chart-btn {
-    min-width: 96px; height: 76px; padding: 0 22px; border-radius: 20px;
-    border: 2px solid var(--line); background: #f8fafc;
-    font-size: 36px; font-weight: 800; color: var(--ink);
-    display: inline-flex; align-items: center; justify-content: center;
+  body.charts-only #chartsSection {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 6px auto 10px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
   }
-  .chart-btn.active {
-    background: var(--blue); color: #fff; border-color: var(--blue);
-    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+  body.jwb-docked.charts-only #chartsSection {
+    width: 50vw;
+    max-width: 50vw;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 10px;
+    overflow-y: auto;
   }
 
-  body.one-screen .charts-section { display: none; }
-  body.charts-only #page1, body.charts-only #page2, body.charts-only .bottom-nav { display: none; }
-  body.charts-only .charts-section { display: grid; min-height: calc(100vh - 180px); align-content: center; }
+  .ch-card {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 10px 16px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .ch-card.ch-ini-card { flex: 0 0 auto; }
+  .ch-card.ch-fin-card { flex: 1 1 0; }
+  .ch-card.ch-whole-card { flex: 0 0 auto; }
+
+  .ch-card-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ch-card-title {
+    font-size: clamp(16px, 2.2vh, 21px);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .ch-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ch-pill {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ch-pill:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+  .ch-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .ch-pill.studio-btn { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ch-pill.studio-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* 23 initials: clean 2-row grid (12 per row) */
+  .ch-ini-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* 35 finals: 5 clean horizontal rows, zero labels */
+  .ch-fin-rows {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ch-fin-row {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  /* 16 whole syllables: 1 clean row */
+  .ch-whole-row {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  /* Giant clean tile */
+  .ch-btn {
+    width: 100%;
+    min-width: 0;
+    height: clamp(40px, 6.4vh, 62px);
+    padding: 0 4px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: clamp(20px, 3.2vh, 30px);
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.08s ease, border-color 0.1s ease, background 0.1s ease, opacity 0.12s ease;
+  }
+  .ch-btn:hover { border-color: var(--blue); background: #eff6ff; transform: translateY(-1px); }
+  .ch-btn.active {
+    background: var(--blue); color: #fff; border-color: var(--blue);
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+  }
+  .ch-fin-row .ch-btn {
+    height: 100%;
+    min-height: 38px;
+    font-size: clamp(20px, 3.3vh, 31px);
+  }
+  .ch-btn.fin { border-color: #99f6e4; background: #f0fdfa; color: #0f172a; }
+  .ch-btn.fin:hover { border-color: #0f766e; background: #ccfbf1; }
+  .ch-btn.fin.valid { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
+  .ch-btn.fin.active {
+    background: #0f766e; color: #fff; border-color: #0f766e;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+  }
+  .ch-btn.dim { opacity: 0.24; border-style: dashed; }
+  .ch-btn.dim:hover { opacity: 0.85; }
+  .ch-btn.whole {
+    height: clamp(38px, 5.8vh, 54px);
+    font-size: clamp(16px, 2.5vh, 23px);
+    border-color: #fde68a; background: #fffbeb; color: #78350f;
+  }
+  .ch-btn.whole:hover { border-color: #b45309; background: #fef3c7; }
+  .ch-btn.whole.active { background: #b45309; color: #fff; border-color: #b45309; }
+
+  @media (max-width: 1120px) {
+    .ch-ini-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .ch-whole-row { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  body.jwb-docked.charts-only .ch-ini-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body.jwb-docked.charts-only .ch-fin-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  body.jwb-docked.charts-only .ch-whole-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  @media (max-height: 750px) {
+    body.charts-only header { padding: 4px 12px; }
+    body.charts-only #chartsSection { margin: 4px auto 6px; gap: 7px; }
+    .ch-card { padding: 7px 12px 9px; gap: 6px; }
+    .ch-ini-grid, .ch-fin-rows, .ch-fin-row { gap: 6px; }
+    .ch-btn { height: clamp(34px, 5.6vh, 48px); font-size: clamp(18px, 2.8vh, 25px); }
+    .ch-btn.whole { height: clamp(34px, 5.2vh, 44px); font-size: clamp(15px, 2.3vh, 20px); }
+  }
 
   #boardOverlay { position: fixed; inset: 0; z-index: 40; display: none; pointer-events: none; }
   #boardOverlay.active { display: block; }
@@ -427,6 +620,716 @@
     body.jwb-docked .bottom-nav,
     body.jwb-docked #chartsSection { width: 100vw; max-width: 100vw; }
   }
+
+  /* ===== Pinyin Guide v8 — 1-Screen (100vh) Big-Font Paginated Layout ===== */
+  body.guide-only {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body.guide-only header,
+  body.guide-only .view-tabs {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body.guide-only #page1,
+  body.guide-only #page2,
+  body.guide-only .bottom-nav,
+  body.guide-only .status-bar,
+  body.guide-only #chartsSection { display: none !important; }
+  body:not(.guide-only) #guideSection { display: none; }
+
+  #guideSection {
+    --pg-paper: #FBF7EE;
+    --pg-paper-dark: #F2EBD9;
+    --pg-ink: #1A1A1A;
+    --pg-terra: #C84B31;
+    --pg-teal: #2D6A6A;
+    --pg-mustard: #D9A05B;
+    --pg-blue: #1D4ED8;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 1420px;
+    margin: 6px auto 8px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body.jwb-docked #guideSection {
+    width: 50vw; max-width: 50vw; margin-left: 0; margin-right: 0; padding: 0 10px;
+  }
+  body.guide-only .view-tabs { margin-top: 4px; }
+
+  .pg-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  /* Compact non-scrolling sidebar */
+  .pg-sidebar {
+    width: 214px;
+    flex: 0 0 214px;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    background: var(--pg-paper-dark);
+    border: 2.5px solid var(--pg-ink);
+    border-radius: 16px;
+    padding: 8px 9px;
+    box-shadow: 3px 3px 0 var(--pg-ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pg-side-head {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 6px; margin-bottom: 6px; border-bottom: 2px solid var(--pg-ink);
+    font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .pg-side-badge {
+    background: var(--pg-ink); color: var(--pg-paper); border-radius: 6px; padding: 1px 6px; font-size: 10.5px;
+  }
+  .pg-toc-nav {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .pg-nav-btn {
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+    border: 1.5px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--pg-ink);
+    padding: 3px 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.1s ease, border-color 0.1s ease;
+  }
+  .pg-nav-btn:hover { border-color: var(--pg-ink); background: #fff; }
+  .pg-nav-btn.active {
+    background: var(--pg-ink); color: var(--pg-paper); box-shadow: 2px 2px 0 var(--pg-terra);
+  }
+  .pg-nav-icon {
+    width: 20px; text-align: center; font-weight: 900; font-size: 12.5px; flex-shrink: 0;
+  }
+  .pg-nav-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .pg-nav-title { font-size: 12px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pg-nav-cn { font-size: 10px; opacity: 0.78; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pg-rate-box {
+    flex: 0 0 auto;
+    margin-top: 6px; padding-top: 6px; border-top: 1.5px dashed rgba(26,26,26,0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 800;
+  }
+  .pg-rate-btn {
+    padding: 3px 9px; border-radius: 999px; border: 2px solid var(--pg-ink);
+    background: #fff; color: var(--pg-ink); font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .pg-rate-btn:hover { background: var(--pg-paper); }
+
+  /* Right Main 1-Screen Stage */
+  .pg-main {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .pg-card {
+    background: #fff; border: 2.5px solid var(--pg-ink); border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--pg-ink); overflow: hidden; box-sizing: border-box;
+  }
+
+  /* Compact top bar inside pg-main */
+  .pg-top-bar {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pg-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pg-title-group {
+    display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap;
+  }
+  .pg-h2 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; }
+  .pg-h2-cn { color: var(--pg-terra); }
+  .pg-sub-inline { font-size: 12px; color: #57534e; font-weight: 600; }
+
+  /* Center flexible stage (fills exact remaining height, no scroll) */
+  .pg-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  /* Capsule quick-switch strip */
+  .pg-cap-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .pg-cap-sep {
+    width: 3px; height: 18px; border-radius: 2px; background: rgba(26,26,26,0.22); margin: 0 2px;
+    display: inline-block; flex-shrink: 0;
+  }
+  .pg-cap-btn {
+    border: 2px solid var(--pg-ink);
+    border-radius: 8px;
+    padding: 2px 7px;
+    min-width: 28px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--pg-paper);
+    color: var(--pg-ink);
+    cursor: pointer;
+    line-height: 1.25;
+    transition: background 0.1s ease, color 0.1s ease;
+  }
+  .pg-cap-btn:hover { background: var(--pg-paper-dark); }
+  .pg-cap-btn.active {
+    background: var(--pg-ink); color: #fff; box-shadow: 2px 2px 0 var(--pg-terra);
+  }
+  .pg-cap-btn.g0 { border-color: #C84B31; }
+  .pg-cap-btn.g1 { border-color: #2D6A6A; }
+  .pg-cap-btn.g2 { border-color: #B45309; }
+  .pg-cap-btn.g3 { border-color: #1D4ED8; }
+  .pg-cap-btn.g4 { border-color: #7C3AED; }
+  .pg-cap-btn.g5 { border-color: #0F766E; }
+  .pg-cap-btn.g6 { border-color: #BE123C; }
+  .pg-cap-btn.active.g0, .pg-cap-btn.active.g1, .pg-cap-btn.active.g2,
+  .pg-cap-btn.active.g3, .pg-cap-btn.active.g4, .pg-cap-btn.active.g5,
+  .pg-cap-btn.active.g6 {
+    border-color: var(--pg-ink);
+  }
+
+  /* Sub-mode toggle pills */
+  .pg-subtoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .pg-pill-btn {
+    border: 2px solid var(--pg-ink);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--pg-paper);
+    color: var(--pg-ink);
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .pg-pill-btn:hover { background: #fff; }
+  .pg-pill-btn.active { background: var(--pg-teal); color: #fff; }
+  .pg-pill-btn.terra.active { background: var(--pg-terra); color: #fff; }
+
+  /* Focus Banner Card (for 1-symbol pages: Consonant / Vowel / Compound) */
+  .pg-focus-card {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pg-focus-head {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    background: var(--pg-paper-dark);
+    border-bottom: 2px solid var(--pg-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pg-focus-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .pg-sym-badge {
+    min-width: 60px; height: 56px; padding: 0 14px; border-radius: 13px;
+    border: 2.5px solid var(--pg-ink); background: var(--pg-terra); color: #fff;
+    font-weight: 900; font-size: clamp(26px, 3.6vh, 36px);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 2px 2px 0 var(--pg-ink); flex-shrink: 0;
+  }
+  .pg-sym-badge.teal { background: var(--pg-teal); }
+  .pg-sym-badge.dark { background: var(--pg-ink); }
+  .pg-focus-tip { font-size: clamp(20px, 3.1vh, 28px); font-weight: 900; color: #0F172A; line-height: 1.2; }
+  .pg-focus-kicker {
+    font-size: clamp(12px, 1.7vh, 14px); font-weight: 900; text-transform: uppercase;
+    letter-spacing: 0.03em; line-height: 1.15; margin-bottom: 2px;
+  }
+  .pg-group-chip {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    border: 2px solid var(--pg-ink); background: var(--pg-mustard);
+    font-size: clamp(11.5px, 1.65vh, 13.5px); font-weight: 900; margin-bottom: 3px;
+  }
+  .pg-focus-body {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Full-height big-font grids */
+  .pg-grid-5x2 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pg-grid-6x2 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pg-grid-5x1 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: 12px;
+  }
+  .pg-grid-5x3 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pg-grid-6x3 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pg-grid-2x2 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pg-grid-2col {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pg-grid-4x1 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: stretch;
+  }
+  .pg-grid-words-2x2 {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* Big-font Word Card — 3-Layer Visual Hierarchy (网课大字版) */
+  .pg-word-chip {
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+    border: 2px solid var(--pg-ink);
+    border-radius: 14px;
+    background: #FFFFFF;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+  }
+  .pg-word-chip:hover {
+    border-color: var(--pg-terra);
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 var(--pg-ink);
+  }
+  .pg-chip-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 4px; flex: 0 0 auto; min-width: 0;
+    padding: 6px 9px 0;
+  }
+  .pg-chip-top-left {
+    display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1 1 auto;
+  }
+  /* Layer 1: Pinyin — Warm red bold upright sans-serif */
+  .pg-chip-py {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(20px, 3.1vh, 26px);
+    font-weight: 800;
+    font-style: normal;
+    color: #C84B31;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pg-chip-py.teal { color: #0F766E; }
+  .pg-chip-pair {
+    font-size: 10.5px; font-weight: 900; background: var(--pg-paper-dark);
+    border: 1.5px solid var(--pg-ink); border-radius: 5px; padding: 0 5px; flex-shrink: 0;
+    color: var(--pg-ink);
+  }
+  /* Layer 2: Hanzi — Dominant deep black bold */
+  .pg-chip-mid {
+    flex: 1 0 auto; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 9px;
+  }
+  .pg-chip-zh {
+    font-size: clamp(36px, 7vh, 62px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: #0F172A;
+  }
+  /* Layer 3: English — Cool slate gray italic on subtle full-width #F1F5F9 strip */
+  .pg-chip-en {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 10px;
+    background: #F1F5F9;
+    border-top: 1.5px dashed #CBD5E1;
+    font-size: clamp(16px, 2.5vh, 21px);
+    font-weight: 600;
+    font-style: italic;
+    color: #334155;
+    line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* Compact lightweight micro corner badges */
+  .pg-chip-actions {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: flex-end; gap: 3px;
+    opacity: 0.72;
+    transition: opacity 0.12s ease;
+  }
+  .pg-word-chip:hover .pg-chip-actions { opacity: 1; }
+  .pg-act-btn {
+    border: 1px solid rgba(15, 23, 42, 0.24);
+    border-radius: 5px;
+    background: rgba(248, 250, 252, 0.9);
+    color: #475569;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 4px;
+    line-height: 1.2;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pg-act-btn:hover { border-color: var(--pg-blue); color: var(--pg-blue); background: #EFF6FF; }
+
+  /* Extra-large cards (5x1 single tone-pair & zoomed single tone) */
+  .pg-word-chip.sz-xl .pg-chip-top { padding: 10px 14px 0; }
+  .pg-word-chip.sz-xl .pg-chip-py { font-size: clamp(24px, 3.7vh, 33px); }
+  .pg-word-chip.sz-xl .pg-chip-mid { padding: 0 14px; }
+  .pg-word-chip.sz-xl .pg-chip-zh { font-size: clamp(46px, 10vh, 88px); }
+  .pg-word-chip.sz-xl .pg-chip-en { padding: 7px 14px; font-size: clamp(19px, 3vh, 24px); }
+  .pg-word-chip.sz-xl .pg-act-btn { font-size: 11px; padding: 2px 6px; }
+
+  /* Compact non-clipping 3-layer card for Four Tones 2x2 */
+  .pg-word-chip.sz-tone {
+    border-radius: 11px;
+    height: 100%;
+    min-height: 76px;
+  }
+  .pg-word-chip.sz-tone .pg-chip-top { padding: 4px 6px 0; gap: 2px; }
+  .pg-word-chip.sz-tone .pg-chip-py {
+    font-size: clamp(15.5px, 2.45vh, 19.5px);
+    line-height: 1.1;
+  }
+  .pg-word-chip.sz-tone .pg-chip-mid {
+    flex: 1 0 auto;
+    padding: 0 6px;
+    align-items: flex-start;
+  }
+  .pg-word-chip.sz-tone .pg-chip-zh {
+    font-size: clamp(26px, 4.5vh, 36px);
+    line-height: 1.06;
+  }
+  .pg-word-chip.sz-tone .pg-chip-en {
+    padding: 3px 6px;
+    font-size: clamp(12.5px, 1.95vh, 15px);
+    line-height: 1.18;
+  }
+  .pg-word-chip.sz-tone .pg-act-btn {
+    font-size: 9px;
+    padding: 0 3px;
+    line-height: 1.2;
+  }
+
+  /* Dense 3-layer card (Neutral Tone 2x2 examples & Vocab 15/page) */
+  .pg-word-chip.sz-sm {
+    border-radius: 11px;
+    height: 100%;
+    min-height: 68px;
+  }
+  .pg-word-chip.sz-sm .pg-chip-top { padding: 4px 7px 0; gap: 2px; }
+  .pg-word-chip.sz-sm .pg-chip-py {
+    font-size: clamp(14.5px, 2.25vh, 18.5px);
+    line-height: 1.1;
+  }
+  .pg-word-chip.sz-sm .pg-chip-mid {
+    flex: 1 0 auto;
+    padding: 0 7px;
+    align-items: flex-start;
+  }
+  .pg-word-chip.sz-sm .pg-chip-zh {
+    font-size: clamp(24px, 4.1vh, 34px);
+    line-height: 1.06;
+  }
+  .pg-word-chip.sz-sm .pg-chip-en {
+    padding: 3px 7px;
+    font-size: clamp(12.5px, 1.85vh, 14.5px);
+    line-height: 1.18;
+  }
+  .pg-word-chip.sz-sm .pg-act-btn {
+    font-size: 9px;
+    padding: 0 3px;
+    line-height: 1.2;
+  }
+
+  /* Neutral Tone 18 particles */
+  .pg-word-chip.sz-particle { text-align: center; }
+  .pg-word-chip.sz-particle .pg-chip-top { padding: 5px 6px 0; }
+  .pg-word-chip.sz-particle .pg-chip-top-left { justify-content: center; }
+  .pg-word-chip.sz-particle .pg-chip-py { font-size: clamp(16px, 2.5vh, 21px); }
+  .pg-word-chip.sz-particle .pg-chip-mid { align-items: center; padding-bottom: 6px; }
+  .pg-word-chip.sz-particle .pg-chip-zh { font-size: clamp(32px, 6vh, 52px); }
+
+    /* Bottom Pager Bar */
+  .pg-pager {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+    background: var(--pg-paper-dark);
+    border: 2.5px solid var(--pg-ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--pg-ink);
+  }
+  .pg-pager-btn {
+    border: 2px solid var(--pg-ink);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--pg-ink);
+    font-size: 14px;
+    font-weight: 900;
+    padding: 6px 18px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--pg-ink);
+    transition: transform 0.08s ease, background 0.1s ease;
+    white-space: nowrap;
+  }
+  .pg-pager-btn:hover:not(:disabled) { background: var(--pg-ink); color: #fff; transform: translateY(-1px); }
+  .pg-pager-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+  .pg-pager-info {
+    font-size: 13.5px; font-weight: 900; color: var(--pg-ink); text-align: center;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .pg-kbd-hint { font-size: 11px; font-weight: 700; color: #57534e; }
+
+  /* Overview compact */
+  .pg-ov-banner {
+    flex: 0 0 auto;
+    background-color: var(--pg-terra);
+    background-image: radial-gradient(rgba(26,26,26,0.2) 1.4px, transparent 1.4px);
+    background-size: 8px 8px; color: #fff;
+    padding: 14px 18px; border: 2.5px solid var(--pg-ink); border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--pg-ink);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .pg-ov-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pg-ov-stat {
+    background: #fff; color: var(--pg-ink); border: 2px solid var(--pg-ink);
+    border-radius: 11px; padding: 6px 12px; min-width: 92px; text-align: center;
+  }
+  .pg-ov-stat b { display: block; font-size: 17px; font-weight: 900; line-height: 1.1; }
+  .pg-ov-stat span { font-size: 10.5px; font-weight: 700; color: #57534e; }
+  .pg-grid-overview {
+    flex: 1 1 0; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pg-ov-btn {
+    border: 2.5px solid var(--pg-ink); border-radius: 14px; background: #fff;
+    padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: left;
+    cursor: pointer; box-shadow: 3px 3px 0 var(--pg-ink); min-height: 0;
+    transition: transform 0.1s ease, background 0.1s ease;
+  }
+  .pg-ov-btn:hover { background: var(--pg-paper); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pg-ink); }
+  .pg-ov-icon {
+    width: 44px; height: 44px; border-radius: 11px; border: 2px solid var(--pg-ink);
+    background: var(--pg-paper-dark); color: var(--pg-terra); display: flex;
+    align-items: center; justify-content: center; font-weight: 900; font-size: 19px; flex-shrink: 0;
+  }
+
+  /* Four Tones compact 2x2 — guaranteed full 3-line example cards */
+  .pg-tone-card {
+    min-height: 0; height: 100%; padding: 6px 9px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+    overflow: hidden;
+  }
+  .pg-tone-head {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer;
+  }
+  .pg-tone-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; border: 2px solid var(--pg-ink);
+    color: #fff; font-size: 11px; font-weight: 900; white-space: nowrap;
+  }
+  .pg-tone-svg-wrap {
+    flex: 1 1 0; min-height: 30px; max-height: 54px;
+    padding: 2px 6px; border-radius: 10px; border: 2px solid var(--pg-ink); background: var(--pg-paper);
+    display: flex; align-items: center;
+  }
+  .pg-tone-svg-wrap.lg { max-height: 180px; min-height: 90px; }
+  .pg-tone-examples { flex: 0 0 auto; }
+
+  /* Rule cards */
+  .pg-rule-col {
+    min-height: 0; height: 100%; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  }
+  .pg-rule-item {
+    padding: 10px 12px; border-radius: 11px; border: 2px solid var(--pg-ink); background: var(--pg-paper);
+    font-size: clamp(15px, 2.3vh, 19px); line-height: 1.45;
+  }
+  .pg-rule-item.teal { background: #F2F7F7; }
+  .pg-rule-item.terra { background: #FCE8E4; }
+  .pg-rule-item code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 1.05em;
+  }
+
+  /* Search input */
+  .pg-search-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .pg-search-input {
+    flex: 1 1 auto; min-width: 0; padding: 6px 12px; border-radius: 10px;
+    border: 2px solid var(--pg-ink); background: var(--pg-paper);
+    font: inherit; font-size: 14px; font-weight: 700;
+  }
+  .pg-search-input:focus { outline: none; background: #fff; border-color: var(--pg-terra); }
+  .pg-search-meta { font-size: 12px; font-weight: 800; color: #57534e; white-space: nowrap; }
+
+  /* Empty state */
+  .pg-empty {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: #57534e;
+    border: 2px dashed rgba(26,26,26,0.28); border-radius: 14px; background: var(--pg-paper);
+  }
+
+  /* Narrow / JWB 50vw Split-Screen Adaptation */
+  body.jwb-docked #guideSection .pg-layout { flex-direction: column; gap: 8px; }
+  body.jwb-docked #guideSection .pg-sidebar {
+    width: 100%; flex: 0 0 auto; height: auto; flex-direction: row; align-items: center;
+    gap: 8px; padding: 6px 8px;
+  }
+  body.jwb-docked #guideSection .pg-side-head { display: none; }
+  body.jwb-docked #guideSection .pg-toc-nav {
+    flex: 1 1 auto; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 5px;
+    justify-content: flex-start; padding-bottom: 2px;
+  }
+  body.jwb-docked #guideSection .pg-nav-btn { width: auto; flex: 0 0 auto; padding: 4px 8px; }
+  body.jwb-docked #guideSection .pg-nav-cn { display: none; }
+  body.jwb-docked #guideSection .pg-rate-box { margin-top: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
+  body.jwb-docked #guideSection .pg-rate-box span { display: none; }
+  body.jwb-docked #guideSection .pg-grid-5x2,
+  body.jwb-docked #guideSection .pg-grid-5x3,
+  body.jwb-docked #guideSection .pg-grid-5x1 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; overflow-y: auto; }
+  body.jwb-docked #guideSection .pg-word-chip .pg-chip-zh { font-size: clamp(22px, 3.8vh, 34px); }
+  body.jwb-docked #guideSection .pg-grid-2col { grid-template-columns: 1fr; overflow-y: auto; }
+  body.jwb-docked #guideSection .pg-grid-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; overflow-y: auto; }
+
+  @media (max-width: 960px) {
+    #guideSection .pg-layout { flex-direction: column; gap: 8px; }
+    #guideSection .pg-sidebar {
+      width: 100%; flex: 0 0 auto; height: auto; flex-direction: row; align-items: center;
+      gap: 8px; padding: 6px 8px;
+    }
+    #guideSection .pg-side-head { display: none; }
+    #guideSection .pg-toc-nav {
+      flex: 1 1 auto; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 5px;
+      justify-content: flex-start; padding-bottom: 2px;
+    }
+    #guideSection .pg-nav-btn { width: auto; flex: 0 0 auto; padding: 4px 8px; }
+    #guideSection .pg-nav-cn { display: none; }
+    #guideSection .pg-rate-box { margin-top: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
+    #guideSection .pg-rate-box span { display: none; }
+    #guideSection .pg-grid-5x2,
+    #guideSection .pg-grid-5x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #guideSection .pg-grid-2col { grid-template-columns: 1fr; overflow-y: auto; }
+  }
+  @media (max-height: 760px) {
+    .pg-tone-card { padding: 5px 9px; gap: 4px; }
+    .pg-tone-svg-wrap { max-height: 44px; min-height: 28px; }
+    .pg-word-chip.sz-tone { min-height: 68px; }
+    .pg-word-chip.sz-tone .pg-chip-zh { font-size: clamp(23px, 4.1vh, 30px); }
+    .pg-word-chip.sz-tone .pg-chip-py { font-size: clamp(13.5px, 2.1vh, 16px); }
+    .pg-word-chip.sz-tone .pg-chip-en { font-size: clamp(11.5px, 1.8vh, 13.5px); padding: 2px 6px; }
+    body.guide-only header { padding: 4px 12px; }
+    #guideSection { margin: 4px auto 6px; }
+    .pg-top-bar { padding: 6px 10px; gap: 4px; }
+    .pg-h2 { font-size: 17px; }
+    .pg-cap-btn { padding: 1px 6px; font-size: 11.5px; min-width: 24px; }
+    .pg-focus-head { padding: 6px 12px; }
+    .pg-sym-badge { height: 48px; min-width: 52px; font-size: 26px; }
+    .pg-focus-tip { font-size: clamp(18px, 2.8vh, 23px); }
+    .pg-chip-en { padding: 4px 9px; font-size: clamp(15px, 2.3vh, 18.5px); }
+    .pg-pager { padding: 4px 10px; }
+    .pg-pager-btn { padding: 4px 14px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -442,6 +1345,10 @@
     <button class="tone-btn" data-tone="3">T3</button>
     <button class="tone-btn" data-tone="4">T4</button>
     <button class="tone-btn" data-tone="0">N</button>
+  </div>
+  <div class="header-tools" role="group" aria-label="Whiteboard and Laser tools">
+    <button id="btnBoard" title="Open Whiteboard (JWB split-screen / Draw overlay)">✏️ <span class="tool-lbl">Whiteboard</span></button>
+    <button id="btnLaser" title="Toggle Laser Pointer">🔴 <span class="tool-lbl">Laser</span></button>
   </div>
   <div class="controls">
     <div class="seg-group" role="group" aria-label="Simplified or Traditional">
@@ -461,6 +1368,7 @@
   <div class="controls">
     <button class="tab-btn active" data-view="studio">Blend Studio (1-Screen)</button>
     <button class="tab-btn" data-view="charts">Initials &amp; Finals Chart (1-Screen)</button>
+    <button class="tab-btn" data-view="guide">Pinyin Guide 拼音手册</button>
   </div>
   <span>Tip: Esc / Backspace returns from Page 2 to Page 1</span>
 </div>
@@ -572,25 +1480,50 @@
   <button id="btnPrev">← Prev</button>
   <button class="primary" id="btnPlayFlow">▶ Play Flow (Steps 1→5)</button>
   <button id="btnCompareTones">🔊 Compare 5 Tones</button>
-  <button id="btnBoard">✏️ Whiteboard</button>
-  <button id="btnLaser">🔴 Laser</button>
   <button id="btnNext">Next →</button>
 </div>
 
-<section class="charts-section" id="chartsSection">
-  <div class="chart-card">
-    <div class="chart-head">
-      <strong>Initials (21 + Zero ∅)</strong>
-      <span class="chart-sub" id="iniHint">Tap a consonant to hear &amp; sync</span>
+<section class="charts-section" id="chartsSection" aria-label="声母 韵母 整体认读音节">
+  <div class="ch-card ch-ini-card">
+    <div class="ch-card-head">
+      <span class="ch-card-title">声母</span>
+      <div class="ch-head-actions">
+        <button type="button" class="ch-pill" id="btnChShowAll">显示全部</button>
+        <button type="button" class="ch-pill studio-btn" id="btnChGoStudio">→ Studio</button>
+      </div>
     </div>
-    <div class="chart-grid" id="initialsChart"></div>
+    <div class="ch-ini-grid" id="initialsChart"></div>
   </div>
-  <div class="chart-card">
-    <div class="chart-head">
-      <strong id="finalsCountTitle">Finals</strong>
-      <span class="chart-sub" id="finHint">Valid finals for current initial</span>
+
+  <div class="ch-card ch-fin-card">
+    <div class="ch-card-head">
+      <span class="ch-card-title">韵母</span>
     </div>
-    <div class="chart-grid" id="finalsChart"></div>
+    <div class="ch-fin-rows" id="finalsChart"></div>
+  </div>
+
+  <div class="ch-card ch-whole-card">
+    <div class="ch-card-head">
+      <span class="ch-card-title">整体认读音节</span>
+    </div>
+    <div class="ch-whole-row" id="wholeChart"></div>
+  </div>
+</section>
+
+<section id="guideSection" aria-label="Pinyin Guide 拼音手册">
+  <div class="pg-layout">
+    <aside class="pg-sidebar">
+      <div class="pg-side-head">
+        <span>Contents 目录</span>
+        <span class="pg-side-badge">10</span>
+      </div>
+      <nav id="pgTocNav" class="pg-toc-nav"></nav>
+      <div class="pg-rate-box">
+        <span>手册语速</span>
+        <button type="button" id="pgRateBtn" class="pg-rate-btn" title="Toggle Pinyin Guide audio speed">🔊 1.0x</button>
+      </div>
+    </aside>
+    <div id="pgContentArea" class="pg-main"></div>
   </div>
 </section>
 
@@ -1473,6 +2406,9 @@ function render() {
     });
   }
   renderCharts();
+  if (document.body.classList.contains('guide-only') && typeof window.pgRenderCurrent === 'function') {
+    window.pgRenderCurrent(true);
+  }
 }
 
 let toneTimers = [];
@@ -2103,6 +3039,21 @@ function initBoardAndLaser() {
     showToast(sent ? 'Sent to JWB & copied' : 'Copied to clipboard — paste once JWB finishes loading');
   }
   window.sendSentenceToJwb = () => sendToJwb('sent');
+  window.sendCustomToJwb = (text, pinyin, en) => {
+    const message = { type: 'HSK_STUDIO_INSERT', text: text || '', pinyin: pinyin || '', en: en || '' };
+    const copyStr = [message.text, message.pinyin, message.en].filter(Boolean).join(' · ');
+    copyToClipboard(copyStr);
+    let sent = false;
+    if (state.jwbOpen && jwbReady) {
+      try {
+        if (iframe.contentWindow && typeof iframe.contentWindow.postMessage === 'function') {
+          iframe.contentWindow.postMessage(message, JWB_ORIGIN);
+          sent = true;
+        }
+      } catch (e) {}
+    }
+    showToast(sent ? 'Sent to JWB & copied' : 'Copied to clipboard — paste once JWB finishes loading');
+  };
 
   syncModeButtons();
 
@@ -2184,51 +3135,223 @@ function speakStandalone(type, sym) {
   speak(type === 'ini' ? (INI_CALL[sym] || sym) : (FIN_CALL[sym] || sym));
 }
 
+const CH_INITIALS = [
+  'b','p','m','f','d','t','n','l','g','k','h','j',
+  'q','x','zh','ch','sh','r','z','c','s','y','w'
+];
+
+const CH_FIN_ROWS = [
+  ['a','o','e','i','u','ü'],
+  ['ai','ei','ui','ao','ou','iu','ie','üe','er'],
+  ['an','en','in','un','ün'],
+  ['ang','eng','ing','ong'],
+  ['ia','ian','iang','iao','iong','ua','uai','uan','uang','uo','üan']
+];
+
+const CH_WHOLE_SYLLABLES = [
+  { s: 'zhi', zh: '知' }, { s: 'chi', zh: '吃' }, { s: 'shi', zh: '诗' }, { s: 'ri', zh: '日' },
+  { s: 'zi', zh: '资' },  { s: 'ci', zh: '次' },  { s: 'si', zh: '思' },  { s: 'yi', zh: '衣' },
+  { s: 'wu', zh: '乌' },  { s: 'yu', zh: '迂' },  { s: 'ye', zh: '耶' },  { s: 'yue', zh: '约' },
+  { s: 'yuan', zh: '冤' },{ s: 'yin', zh: '因' }, { s: 'yun', zh: '晕' }, { s: 'ying', zh: '英' }
+];
+
+const CH_INI_CALL = {
+  b:'播', p:'坡', m:'摸', f:'佛', d:'得', t:'特', n:'讷', l:'勒',
+  g:'哥', k:'科', h:'喝', j:'基', q:'欺', x:'希',
+  zh:'知', ch:'吃', sh:'诗', r:'日', z:'资', c:'雌', s:'思',
+  y:'衣', w:'乌'
+};
+
+const CH_FIN_CALL = {
+  a:'啊', o:'哦', e:'鹅', i:'衣', u:'乌', 'ü':'迂',
+  ai:'哀', ei:'诶', ui:'威', ao:'熬', ou:'欧', iu:'优', ie:'耶', 'üe':'约', er:'儿',
+  an:'安', en:'恩', in:'因', un:'温', 'ün':'晕',
+  ang:'昂', eng:'亨', ing:'英', ong:'轰',
+  ia:'呀', ian:'烟', iang:'央', iao:'腰', iong:'雍',
+  ua:'蛙', uai:'歪', uan:'弯', uang:'汪', uo:'窝', 'üan':'冤'
+};
+
+let chHighlightMode = true;
+let chSelectedType = 'ini';
+let chSelectedVal = null;
+let chBound = false;
+
+function chGetValidFinals(ini) {
+  if (!ini) return null;
+  if (ini === 'y') return ['a','e','i','o','u','ao','an','ang','in','ing','ong','ou','uan','ue','un','ü','üe','üan','ün'];
+  if (ini === 'w') return ['a','o','ai','ei','an','en','ang','eng','u'];
+  return getValidFinalsForInitial(ini);
+}
+
+function chSpeakItem(type, val) {
+  clearPlaybackTimers();
+  if (type === 'ini') speak(CH_INI_CALL[val] || '啊');
+  else if (type === 'fin') speak(CH_FIN_CALL[val] || '啊');
+  else if (type === 'whole') {
+    const found = CH_WHOLE_SYLLABLES.find(x => x.s === val);
+    speak(found ? found.zh : '知');
+  }
+}
+
+function chJumpToStudio() {
+  clearPlaybackTimers();
+  const selI = document.getElementById('selInitial');
+  const selF = document.getElementById('selFinal');
+  const vf = getValidFinalsForInitial(state.initial);
+  if (vf.length && !vf.includes(state.final)) state.final = vf[0];
+  if (selI) selI.value = state.initial;
+  if (selF) {
+    selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+    selF.value = state.final;
+  }
+  setViewMode('studio');
+  goToPage(1);
+  render();
+}
+
+function chApplyWholeToState(sym) {
+  const map = {
+    zhi:['zh','i'], chi:['ch','i'], shi:['sh','i'], ri:['r','i'],
+    zi:['z','i'], ci:['c','i'], si:['s','i'],
+    yi:[ZERO_INI,'i'], wu:[ZERO_INI,'u'], yu:[ZERO_INI,'ü'],
+    ye:[ZERO_INI,'ie'], yue:[ZERO_INI,'üe'], yuan:[ZERO_INI,'üan'],
+    yin:[ZERO_INI,'in'], yun:[ZERO_INI,'ün'], ying:[ZERO_INI,'ing']
+  };
+  const pair = map[sym];
+  if (pair && isValidPinyinCombo(pair[0], pair[1])) {
+    state.initial = pair[0];
+    state.final = pair[1];
+  }
+}
+
 function renderCharts() {
   const iniBox = document.getElementById('initialsChart');
   const finBox = document.getElementById('finalsChart');
-  if (!iniBox || !finBox) return;
+  const wholeBox = document.getElementById('wholeChart');
+  if (!iniBox || !finBox || !wholeBox) return;
 
-  const validFinals = getValidFinalsForInitial(state.initial);
-  iniBox.innerHTML = INITIALS.map(i =>
-    `<button class="chart-btn ${i === state.initial ? 'active' : ''}" data-ini="${escapeHtml(i)}">${escapeHtml(i)}</button>`
-  ).join('');
-  document.getElementById('finalsCountTitle').textContent = `Finals (${validFinals.length})`;
-  document.getElementById('iniHint').textContent = `${state.initial === ZERO_INI ? '∅ (Zero)' : state.initial} · ${INI_EN_HINT[state.initial] || ''}`;
-  document.getElementById('finHint').textContent = `${state.final} · ${FIN_EN_HINT[state.final] || ''}`;
-  finBox.innerHTML = validFinals.map(f =>
-    `<button class="chart-btn ${f === state.final ? 'active' : ''}" data-fin="${escapeHtml(f)}">${escapeHtml(f)}</button>`
-  ).join('');
+  const activeIni = chSelectedType === 'ini' && chSelectedVal ? chSelectedVal : state.initial;
+  const validFinals = chHighlightMode ? (chGetValidFinals(activeIni) || []) : null;
 
-  iniBox.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      clearPlaybackTimers();
-      state.initial = btn.dataset.ini;
-      const vf = getValidFinalsForInitial(state.initial);
-      if (vf.length && !vf.includes(state.final)) state.final = vf[0];
-      const selF = document.getElementById('selFinal');
-      selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
-      selF.value = state.final;
-      if (state.initial === ZERO_INI) speakStandalone('fin', state.final);
-      else speakStandalone('ini', state.initial);
-      render();
+  iniBox.innerHTML = CH_INITIALS.map(i => {
+    const isAct = chSelectedType === 'ini' ? (chSelectedVal || state.initial) === i : state.initial === i;
+    return `<button type="button" class="ch-btn${isAct ? ' active' : ''}" data-ini="${escapeHtml(i)}">${escapeHtml(i)}</button>`;
+  }).join('');
+
+  finBox.innerHTML = CH_FIN_ROWS.map(row => `
+    <div class="ch-fin-row">
+      ${row.map(f => {
+        const isAct = chSelectedType === 'fin' ? chSelectedVal === f : state.final === f;
+        const isValid = validFinals ? validFinals.includes(f) : false;
+        const isDim = validFinals ? !isValid : false;
+        return `<button type="button" class="ch-btn fin${isValid ? ' valid' : ''}${isDim ? ' dim' : ''}${isAct ? ' active' : ''}" data-fin="${escapeHtml(f)}">${escapeHtml(f)}</button>`;
+      }).join('')}
+    </div>
+  `).join('');
+
+  wholeBox.innerHTML = CH_WHOLE_SYLLABLES.map(w => {
+    const isAct = chSelectedType === 'whole' && chSelectedVal === w.s;
+    return `<button type="button" class="ch-btn whole${isAct ? ' active' : ''}" data-whole="${escapeHtml(w.s)}">${escapeHtml(w.s)}</button>`;
+  }).join('');
+
+  const btnAll = document.getElementById('btnChShowAll');
+  if (btnAll) {
+    btnAll.textContent = chHighlightMode ? '显示全部' : '高亮可拼';
+    btnAll.classList.toggle('active', !chHighlightMode);
+  }
+
+  if (!chBound) {
+    chBound = true;
+    iniBox.addEventListener('click', e => {
+      const btn = e.target.closest('[data-ini]');
+      if (!btn) return;
+      const ini = btn.dataset.ini;
+      chSelectedType = 'ini';
+      chSelectedVal = ini;
+      if (INITIALS.includes(ini)) {
+        state.initial = ini;
+        const vf = getValidFinalsForInitial(state.initial);
+        if (vf.length && !vf.includes(state.final)) state.final = vf[0];
+        const selF = document.getElementById('selFinal');
+        if (selF) {
+          selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+          selF.value = state.final;
+        }
+      }
+      chSpeakItem('ini', ini);
+      renderCharts();
     });
-  });
-  finBox.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.final = btn.dataset.fin;
-      speakStandalone('fin', state.final);
-      render();
+    iniBox.addEventListener('dblclick', e => {
+      const btn = e.target.closest('[data-ini]');
+      if (!btn) return;
+      if (INITIALS.includes(btn.dataset.ini)) chJumpToStudio();
     });
-  });
+
+    finBox.addEventListener('click', e => {
+      const btn = e.target.closest('[data-fin]');
+      if (!btn) return;
+      const fin = btn.dataset.fin;
+      chSelectedType = 'fin';
+      chSelectedVal = fin;
+      if (isValidPinyinCombo(state.initial, fin)) {
+        state.final = fin;
+      } else if (isValidPinyinCombo(ZERO_INI, fin)) {
+        state.initial = ZERO_INI;
+        state.final = fin;
+      }
+      chSpeakItem('fin', fin);
+      renderCharts();
+    });
+    finBox.addEventListener('dblclick', e => {
+      const btn = e.target.closest('[data-fin]');
+      if (!btn) return;
+      chJumpToStudio();
+    });
+
+    wholeBox.addEventListener('click', e => {
+      const btn = e.target.closest('[data-whole]');
+      if (!btn) return;
+      const sym = btn.dataset.whole;
+      chSelectedType = 'whole';
+      chSelectedVal = sym;
+      chApplyWholeToState(sym);
+      chSpeakItem('whole', sym);
+      renderCharts();
+    });
+    wholeBox.addEventListener('dblclick', e => {
+      const btn = e.target.closest('[data-whole]');
+      if (!btn) return;
+      chApplyWholeToState(btn.dataset.whole);
+      chJumpToStudio();
+    });
+
+    const btnAllEl = document.getElementById('btnChShowAll');
+    if (btnAllEl) {
+      btnAllEl.addEventListener('click', () => {
+        chHighlightMode = !chHighlightMode;
+        renderCharts();
+      });
+    }
+    const btnStudio = document.getElementById('btnChGoStudio');
+    if (btnStudio) {
+      btnStudio.addEventListener('click', () => chJumpToStudio());
+    }
+  }
 }
 
 function setViewMode(mode) {
-  const safeMode = mode === 'charts' ? 'charts' : 'studio';
+  const safeMode = (mode === 'charts' || mode === 'guide') ? mode : 'studio';
   localStorage.setItem('py_view_mode', safeMode);
-  document.body.classList.remove('one-screen', 'charts-only');
+  document.body.classList.remove('one-screen', 'charts-only', 'guide-only');
   if (safeMode === 'studio') document.body.classList.add('one-screen');
-  else document.body.classList.add('charts-only');
+  else if (safeMode === 'charts') {
+    document.body.classList.add('charts-only');
+    renderCharts();
+  }
+  else {
+    document.body.classList.add('guide-only');
+    if (typeof window.pgRenderCurrent === 'function') window.pgRenderCurrent();
+  }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.view === safeMode);
   });
@@ -2899,6 +4022,1164 @@ function initSelectors() {
     }
   });
 }
+
+
+/* ===== Pinyin Guide Module (10 Modules + Bidirectional Integration) ===== */
+const PG_SECTIONS = [
+      { id: 'overview', title: 'Overview', cn: '汉语拼音简介', icon: '📖' },
+      { id: 'tones', title: 'The Four Tones', cn: '四个声调', icon: '🎵' },
+      { id: 'simple-vowels', title: 'Simple Vowels', cn: '单韵母 (6)', icon: 'a' },
+      { id: 'compound-vowels', title: 'Compound Vowels', cn: '复韵母 (15)', icon: 'ai' },
+      { id: 'consonants', title: 'Consonants', cn: '声母 (7 组)', icon: 'b' },
+      { id: 'neutral-tone', title: 'Neutral Tone', cn: '轻声', icon: '○' },
+      { id: 'tone-sandhi', title: 'Tone Sandhi', cn: '变调', icon: '↗' },
+      { id: 'tone-marks', title: 'Tone Marks & ü', cn: '标调与拼写规则', icon: 'ü' },
+      { id: 'two-syllable', title: 'Two-Syllable Words', cn: '双音节词 (100)', icon: '词' },
+      { id: 'vocabulary', title: 'Vocabulary Search', cn: '词汇表总览', icon: '🔍' }
+    ];
+
+    const PG_FOUR_TONES = [
+      {
+        num: 1, name: '1st Tone (高平调)', mark: 'ā', desc: 'High continuous level tone, like reciting "A B C D".',
+        cue: '♪ High & Level', color: '#2D6A6A',
+        path: 'M 20 35 L 260 35',
+        examples: [
+          { p: 'mā', c: '妈', m: 'mother' },
+          { p: 'yā', c: '鸭', m: 'duck' },
+          { p: 'gē', c: '歌', m: 'song' },
+          { p: 'shū', c: '书', m: 'book' }
+        ]
+      },
+      {
+        num: 2, name: '2nd Tone (阳平调)', mark: 'á', desc: 'Rising questioning tone, like a surprised "Huh?"',
+        cue: '??? Rising', color: '#D9A05B',
+        path: 'M 20 95 L 260 25',
+        examples: [
+          { p: 'yá', c: '牙', m: 'tooth' },
+          { p: 'é', c: '鹅', m: 'swan' },
+          { p: 'hé', c: '河', m: 'river' },
+          { p: 'tú', c: '图', m: 'picture' }
+        ]
+      },
+      {
+        num: 3, name: '3rd Tone (上声调)', mark: 'ǎ', desc: 'Drawling tone, first falling then rising, like an indecisive "Well..."',
+        cue: '~~~ Falling & Rising', color: '#1A1A1A',
+        path: 'M 20 65 Q 115 118 260 40',
+        examples: [
+          { p: 'dǎ', c: '打', m: 'beat' },
+          { p: 'mǐ', c: '米', m: 'rice' },
+          { p: 'hǔ', c: '虎', m: 'tiger' },
+          { p: 'mǎ', c: '马', m: 'horse' }
+        ]
+      },
+      {
+        num: 4, name: '4th Tone (去声调)', mark: 'à', desc: 'Sharp falling tone, like a purposeful "Yes!"',
+        cue: '!!! Sharp Falling', color: '#C84B31',
+        path: 'M 20 22 L 260 105',
+        examples: [
+          { p: 'pà', c: '怕', m: 'fear' },
+          { p: 'bà', c: '爸', m: 'father' },
+          { p: 'rè', c: '热', m: 'hot' },
+          { p: 'tù', c: '兔', m: 'rabbit' }
+        ]
+      }
+    ];
+
+    const PG_SIMPLE_VOWELS = [
+      {
+        letter: 'a', tip: 'As in mama, papa',
+        words: [
+          {p:'pà',c:'怕',m:'fear'},{p:'mā',c:'妈',m:'mother'},{p:'ná',c:'拿',m:'carry'},{p:'yā',c:'鸭',m:'duck'},{p:'hā',c:'哈',m:'ha!'},
+          {p:'yá',c:'牙',m:'tooth'},{p:'fà',c:'发',m:'hair'},{p:'wā',c:'蛙',m:'frog'},{p:'bà',c:'爸',m:'father'},{p:'dǎ',c:'打',m:'beat'}
+        ],
+        special: {
+          rule: 'When placed between i and n, "a" sounds like cash, rash.',
+          words: [
+            {p:'tiān',c:'天',m:'sky'},{p:'qiān',c:'千',m:'1000'},{p:'jiàn',c:'见',m:'see'},{p:'xiān',c:'先',m:'first'},
+            {p:'diàn',c:'店',m:'shop'},{p:'piàn',c:'骗',m:'cheat'},{p:'diǎn',c:'点',m:'spot'},{p:'qián',c:'钱',m:'money'},
+            {p:'jiǎn',c:'减',m:'reduce'},{p:'miàn',c:'面',m:'noodles'}
+          ]
+        }
+      },
+      {
+        letter: 'e', tip: 'As in earn, learn',
+        words: [
+          {p:'é',c:'鹅',m:'swan'},{p:'hé',c:'河',m:'river'},{p:'gē',c:'歌',m:'song'},{p:'kè',c:'课',m:'lesson'},{p:'hé',c:'合',m:'join'},
+          {p:'dé',c:'得',m:'obtain'},{p:'gè',c:'个',m:'individual'},{p:'rè',c:'热',m:'hot'},{p:'shé',c:'舌',m:'tongue'},{p:'hē',c:'喝',m:'drink'}
+        ],
+        special: {
+          rule: 'When preceded by i or u (except for the letter y in some cases), "e" sounds like get, wet.',
+          words: [
+            {p:'yè',c:'夜',m:'night'},{p:'jiě',c:'姐',m:'elder sister'},{p:'jiē',c:'接',m:'receive'},{p:'diē',c:'跌',m:'fall'},
+            {p:'bié',c:'别',m:"don't"},{p:'xié',c:'斜',m:'slanting'},{p:'liè',c:'裂',m:'crack'},{p:'què',c:'确',m:'really'},
+            {p:'yè',c:'叶',m:'leaf'},{p:'yuè',c:'月',m:'moon'}
+          ]
+        }
+      },
+      {
+        letter: 'i', tip: 'As in sit, wit',
+        words: [
+          {p:'dì',c:'弟',m:'younger brother'},{p:'lì',c:'粒',m:'grain'},{p:'bǐ',c:'笔',m:'pen'},{p:'jī',c:'鸡',m:'chicken'},{p:'mǐ',c:'米',m:'rice'},
+          {p:'tǐ',c:'体',m:'body'},{p:'qī',c:'七',m:'seven'},{p:'jì',c:'记',m:'remember'},{p:'yī',c:'衣',m:'garment'},{p:'xī',c:'西',m:'west'}
+        ],
+        special: {
+          rule: 'Like a vocalized r after zh, ch, sh, r; like a buzzing z after z, c, s.',
+          words: [
+            {p:'zhǐ',c:'指',m:'point'},{p:'chī',c:'吃',m:'eat'},{p:'chí',c:'匙',m:'spoon'},{p:'chí',c:'迟',m:'late'},
+            {p:'shì',c:'事',m:'matter'},{p:'rì',c:'日',m:'day'},{p:'zǐ',c:'紫',m:'purple'},{p:'cì',c:'赐',m:'bestow'},
+            {p:'zì',c:'字',m:'word'},{p:'cí',c:'词',m:'phrase'},{p:'sī',c:'丝',m:'silk'},{p:'sì',c:'四',m:'four'}
+          ]
+        }
+      },
+      {
+        letter: 'o', tip: 'As in drop, prop',
+        words: [
+          {p:'wō',c:'窝',m:'nest'},{p:'mò',c:'默',m:'silent'},{p:'bó',c:'伯',m:'uncle'},{p:'pó',c:'婆',m:'old lady'},{p:'bǒ',c:'跛',m:'limp'},
+          {p:'pō',c:'坡',m:'slope'},{p:'wò',c:'握',m:'grasp'},{p:'bō',c:'波',m:'waves'},{p:'mō',c:'摸',m:'touch'},{p:'pō',c:'泼',m:'splash'}
+        ],
+        special: {
+          rule: 'As in sow, grow if followed by ng.',
+          words: [
+            {p:'dōng',c:'东',m:'east'},{p:'hóng',c:'虹',m:'rainbow'},{p:'nòng',c:'弄',m:'make'},{p:'zhòng',c:'种',m:'plant'},
+            {p:'yòng',c:'用',m:'use'},{p:'tóng',c:'同',m:'together'},{p:'dòng',c:'动',m:'move'},{p:'dǒng',c:'懂',m:'understand'},
+            {p:'tōng',c:'通',m:'go through'},{p:'chóng',c:'虫',m:'worm'}
+          ]
+        }
+      },
+      {
+        letter: 'u', tip: 'Like the "oo" in look, book',
+        words: [
+          {p:'gǔ',c:'古',m:'ancient'},{p:'lù',c:'录',m:'record'},{p:'lù',c:'露',m:'show'},{p:'dú',c:'读',m:'read'},{p:'shū',c:'书',m:'book'},
+          {p:'tú',c:'图',m:'picture'},{p:'hǔ',c:'虎',m:'tiger'},{p:'shǔ',c:'鼠',m:'mouse'},{p:'tù',c:'兔',m:'rabbit'},{p:'wū',c:'乌',m:'crow'}
+        ]
+      },
+      {
+        letter: 'ü', tip: 'Like the French u in rue (dots omitted after j, q, x, y)',
+        words: [
+          {p:'yú',c:'鱼',m:'fish'},{p:'yǔ',c:'雨',m:'rain'},{p:'nǚ',c:'女',m:'girl'},{p:'yù',c:'遇',m:'meet'},{p:'yù',c:'玉',m:'jade'},
+          {p:'jù',c:'句',m:'sentence'},{p:'qǔ',c:'曲',m:'tune'},{p:'qǔ',c:'娶',m:'marry'},{p:'qū',c:'区',m:'district'},{p:'lǜ',c:'绿',m:'green'}
+        ]
+      }
+    ];
+
+    const PG_COMPOUND_VOWELS = [
+      { letter: 'ai', tip: 'Like "ie" in lie', words: [{p:'mǎi',c:'买',m:'buy'},{p:'mài',c:'卖',m:'sell'},{p:'ài',c:'爱',m:'love'},{p:'bǎi',c:'百',m:'100'},{p:'pái',c:'牌',m:'sign plate'},{p:'gài',c:'盖',m:'cover'},{p:'hái',c:'孩',m:'child'},{p:'nǎi',c:'奶',m:'milk'},{p:'ǎi',c:'矮',m:'short'},{p:'dài',c:'袋',m:'bag'}] },
+      { letter: 'ao', tip: 'Like "ow" in how', words: [{p:'bǎo',c:'饱',m:'be full'},{p:'cǎo',c:'草',m:'grass'},{p:'mào',c:'帽',m:'cap'},{p:'māo',c:'猫',m:'cat'},{p:'kào',c:'靠',m:'lean on'},{p:'yǎo',c:'咬',m:'bite'},{p:'táo',c:'逃',m:'flee'},{p:'nào',c:'闹',m:'noisy'},{p:'pǎo',c:'跑',m:'run'},{p:'pāo',c:'抛',m:'throw'}] },
+      { letter: 'ei', tip: 'Like "ay" in gay', words: [{p:'měi',c:'美',m:'beautiful'},{p:'péi',c:'陪',m:'accompany'},{p:'mèi',c:'妹',m:'younger sister'},{p:'wěi',c:'尾',m:'tail'},{p:'fèi',c:'吠',m:'bark'},{p:'féi',c:'肥',m:'fat'},{p:'wèi',c:'胃',m:'stomach'},{p:'méi',c:'梅',m:'plum'},{p:'bēi',c:'杯',m:'cup'},{p:'gěi',c:'给',m:'give'}] },
+      { letter: 'ia', tip: 'Combination of "i" and "a"', words: [{p:'jiā',c:'家',m:'family'},{p:'xià',c:'下',m:'below'},{p:'jià',c:'嫁',m:'marry'},{p:'jià',c:'架',m:'shelf'},{p:'xià',c:'夏',m:'summer'},{p:'jiā',c:'夹',m:'press'},{p:'jiǎ',c:'假',m:'false'},{p:'jiā',c:'加',m:'add'},{p:'jià',c:'价',m:'price'},{p:'xiā',c:'虾',m:'prawn'}] },
+      { letter: 'ie', tip: 'Combination of "i" and "e"', words: [{p:'tiě',c:'铁',m:'iron'},{p:'jiè',c:'借',m:'borrow'},{p:'xié',c:'鞋',m:'shoes'},{p:'tiē',c:'贴',m:'paste'},{p:'qiē',c:'切',m:'slice'},{p:'xiè',c:'蟹',m:'crab'},{p:'dié',c:'碟',m:'dish'},{p:'jiě',c:'解',m:'separate'},{p:'xiè',c:'谢',m:'thank'},{p:'piě',c:'撇',m:'fling'}] },
+      { letter: 'iu', tip: 'Combination of "i" and "u"', words: [{p:'xiū',c:'休',m:'rest'},{p:'jiǔ',c:'酒',m:'wine'},{p:'liú',c:'留',m:'remain'},{p:'niú',c:'牛',m:'cow'},{p:'diū',c:'丢',m:'throw'},{p:'xiù',c:'袖',m:'sleeve'},{p:'qiū',c:'秋',m:'autumn'},{p:'liú',c:'流',m:'flow'},{p:'jiǔ',c:'九',m:'nine'},{p:'liù',c:'六',m:'six'}] },
+      { letter: 'ou', tip: 'Like "ow" in low', words: [{p:'gōu',c:'沟',m:'drain'},{p:'chòu',c:'臭',m:'smelly'},{p:'dòu',c:'豆',m:'beans'},{p:'gòu',c:'够',m:'enough'},{p:'hóu',c:'猴',m:'monkey'},{p:'hòu',c:'后',m:'behind'},{p:'tōu',c:'偷',m:'steal'},{p:'shǒu',c:'手',m:'hand'},{p:'kǒu',c:'口',m:'mouth'},{p:'tóu',c:'头',m:'head'}] },
+      { letter: 'ua', tip: 'Combination of "u" and "a"', words: [{p:'huà',c:'画',m:'paint'},{p:'shuā',c:'刷',m:'brush'},{p:'guà',c:'挂',m:'hang'},{p:'huá',c:'划',m:'paddle'},{p:'kuā',c:'夸',m:'boast'},{p:'huà',c:'话',m:'word'},{p:'huá',c:'滑',m:'smooth'},{p:'zhuā',c:'抓',m:'scratch'},{p:'huā',c:'花',m:'flower'},{p:'guā',c:'瓜',m:'melon'}] },
+      { letter: 'ui', tip: 'Sounds like "way"', words: [{p:'chuī',c:'吹',m:'blow'},{p:'zuǐ',c:'嘴',m:'mouth'},{p:'guī',c:'龟',m:'turtle'},{p:'duì',c:'对',m:'correct'},{p:'tuī',c:'推',m:'push'},{p:'suì',c:'岁',m:'age'},{p:'zhuī',c:'追',m:'chase'},{p:'tuì',c:'退',m:'retreat'},{p:'suí',c:'随',m:'follow'},{p:'shuí',c:'谁',m:'who?'}] },
+      { letter: 'un', tip: 'Combination of "u" and "n"', words: [{p:'cūn',c:'村',m:'village'},{p:'hūn',c:'昏',m:'dizzy'},{p:'sūn',c:'孙',m:'grandson'},{p:'rùn',c:'润',m:'lubricate'},{p:'lún',c:'轮',m:'wheel'},{p:'gǔn',c:'滚',m:'trundle'},{p:'dùn',c:'顿',m:'pause'},{p:'kùn',c:'困',m:'tired'},{p:'chún',c:'唇',m:'lips'},{p:'tūn',c:'吞',m:'swallow'}] },
+      { letter: 'uo', tip: 'Combination of "u" and "o"', words: [{p:'duǒ',c:'躲',m:'hide'},{p:'tuō',c:'脱',m:'come off'},{p:'zuò',c:'坐',m:'sit'},{p:'suǒ',c:'锁',m:'lock'},{p:'zuò',c:'做',m:'make'},{p:'luó',c:'罗',m:'net'},{p:'huó',c:'活',m:'live'},{p:'luò',c:'落',m:'drop'},{p:'duō',c:'多',m:'many'},{p:'guò',c:'过',m:'pass'}] },
+      { letter: 'üa', tip: 'Combination of "ü" and "a" (dots omitted)', words: [{p:'juān',c:'捐',m:'contribute'},{p:'yuán',c:'园',m:'garden'},{p:'xuǎn',c:'选',m:'choose'},{p:'quán',c:'泉',m:'spring'},{p:'quán',c:'全',m:'complete'},{p:'juàn',c:'倦',m:'weary'},{p:'quān',c:'圈',m:'circle'},{p:'juǎn',c:'卷',m:'roll up'},{p:'yuǎn',c:'远',m:'far'},{p:'yuán',c:'源',m:'source'}] },
+      { letter: 'üe', tip: 'Combination of "ü" and "e" (dots appear after l and n)', words: [{p:'lüè',c:'掠',m:'brush past'},{p:'nüè',c:'疟',m:'malaria'},{p:'xuè',c:'血',m:'blood'},{p:'jué',c:'觉',m:'feel'},{p:'xuě',c:'雪',m:'snow'},{p:'yuē',c:'约',m:'arrange'},{p:'yuè',c:'跃',m:'leap'},{p:'quē',c:'缺',m:'lack'},{p:'xué',c:'学',m:'learn'},{p:'què',c:'雀',m:'sparrow'}] },
+      { letter: 'iao', tip: 'Like "eow" in meow', words: [{p:'liào',c:'料',m:'expect'},{p:'qiǎo',c:'巧',m:'coincidental'},{p:'diào',c:'钓',m:'fish'},{p:'tiāo',c:'挑',m:'select'},{p:'xiào',c:'笑',m:'laugh'},{p:'jiào',c:'叫',m:'shout'},{p:'miào',c:'妙',m:'wonderful'},{p:'qiáo',c:'瞧',m:'look'},{p:'piāo',c:'漂',m:'drift'},{p:'niǎo',c:'鸟',m:'bird'}] },
+      { letter: 'uai', tip: 'Combination of "u", "a" and "i"', words: [{p:'huái',c:'怀',m:'bosom'},{p:'guāi',c:'乖',m:'well-behaved'},{p:'huài',c:'坏',m:'naughty'},{p:'shuāi',c:'摔',m:'fall'},{p:'zhuài',c:'拽',m:'drag'},{p:'guāi',c:'掴',m:'slap'},{p:'kuài',c:'筷',m:'chopsticks'},{p:'kuài',c:'快',m:'fast'},{p:'kuài',c:'块',m:'piece'},{p:'guài',c:'怪',m:'strange'}] }
+    ];
+
+    const PG_CONSONANT_GROUPS = [
+      {
+        group: 'Group 1 — Labials (唇音)',
+        items: [
+          { letter: 'b', tip: 'Like "p" (voiceless) in help', words: [{p:'bāng',c:'帮',m:'help'},{p:'bìng',c:'病',m:'sick'},{p:'bí',c:'鼻',m:'nose'},{p:'bǔ',c:'补',m:'mend'},{p:'bǎi',c:'摆',m:'place'},{p:'bù',c:'布',m:'cloth'},{p:'bèi',c:'被',m:'blanket'},{p:'biǎn',c:'扁',m:'flat'},{p:'bǐng',c:'饼',m:'biscuit'},{p:'bīng',c:'冰',m:'ice'}] },
+          { letter: 'p', tip: 'Strongly aspirated as in pineapple', words: [{p:'píng',c:'平',m:'level'},{p:'pèng',c:'碰',m:'bump'},{p:'pén',c:'盆',m:'basin'},{p:'pò',c:'破',m:'broken'},{p:'pū',c:'仆',m:'fall forward'},{p:'pái',c:'排',m:'arrange'},{p:'pǐn',c:'品',m:'goods'},{p:'pí',c:'皮',m:'skin'},{p:'piàn',c:'片',m:'slice'},{p:'pàng',c:'胖',m:'fat'}] },
+          { letter: 'm', tip: 'As in more', words: [{p:'mù',c:'木',m:'wood'},{p:'mìng',c:'命',m:'life'},{p:'mèn',c:'闷',m:'bored'},{p:'mái',c:'埋',m:'bury'},{p:'mǒ',c:'抹',m:'wipe'},{p:'méi',c:'眉',m:'eyebrow'},{p:'mèng',c:'梦',m:'dream'},{p:'màn',c:'慢',m:'slow'},{p:'mǎ',c:'马',m:'horse'},{p:'mà',c:'骂',m:'scold'}] },
+          { letter: 'f', tip: 'As in food', words: [{p:'fēi',c:'飞',m:'fly'},{p:'fēng',c:'蜂',m:'bee'},{p:'fāng',c:'方',m:'square'},{p:'fēn',c:'分',m:'divide'},{p:'fú',c:'福',m:'good fortune'},{p:'fèn',c:'份',m:'portion'},{p:'fáng',c:'房',m:'room'},{p:'fàn',c:'饭',m:'rice'},{p:'fā',c:'发',m:'distribute'},{p:'fān',c:'翻',m:'overturn'}] }
+        ]
+      },
+      {
+        group: 'Group 2 — Alveolars (舌尖中音)',
+        items: [
+          { letter: 'd', tip: 'Like "t" (voiceless) in nitwit', words: [{p:'dà',c:'大',m:'big'},{p:'dāi',c:'呆',m:'dumbstruck'},{p:'dān',c:'单',m:'single'},{p:'diàn',c:'电',m:'electricity'},{p:'dēng',c:'灯',m:'lamp'},{p:'diào',c:'吊',m:'hang'},{p:'dīng',c:'钉',m:'nail'},{p:'dòng',c:'洞',m:'hole'},{p:'duī',c:'堆',m:'pile'},{p:'duǎn',c:'短',m:'short'}] },
+          { letter: 't', tip: 'Strongly aspirated as in talk', words: [{p:'tián',c:'田',m:'field'},{p:'tíng',c:'停',m:'stop'},{p:'tán',c:'谈',m:'chat'},{p:'tǔ',c:'土',m:'soil'},{p:'tóng',c:'童',m:'child'},{p:'tǒng',c:'桶',m:'bucket'},{p:'tīng',c:'听',m:'hear'},{p:'tòu',c:'透',m:'penetrate'},{p:'tuō',c:'拖',m:'drag'},{p:'tiào',c:'跳',m:'leap'}] },
+          { letter: 'n', tip: 'As in nimble', words: [{p:'nóng',c:'农',m:'farming'},{p:'ní',c:'泥',m:'mud'},{p:'nián',c:'年',m:'year'},{p:'nài',c:'耐',m:'lasting'},{p:'nán',c:'男',m:'male'},{p:'nán',c:'难',m:'difficult'},{p:'néng',c:'能',m:'able'},{p:'nán',c:'南',m:'south'},{p:'nèn',c:'嫩',m:'tender'},{p:'nuǎn',c:'暖',m:'warm'}] },
+          { letter: 'l', tip: 'As in loud', words: [{p:'lǎo',c:'老',m:'old'},{p:'lóng',c:'聋',m:'deaf'},{p:'lì',c:'力',m:'strength'},{p:'léi',c:'雷',m:'thunder'},{p:'liǎn',c:'脸',m:'face'},{p:'lán',c:'篮',m:'basket'},{p:'liáng',c:'凉',m:'cool'},{p:'lěng',c:'冷',m:'cold'},{p:'líng',c:'灵',m:'alert'},{p:'lù',c:'路',m:'road'}] }
+        ]
+      },
+      {
+        group: 'Group 3 — Velars (舌根音)',
+        items: [
+          { letter: 'g', tip: 'Like "k" (voiceless) in skill', words: [{p:'gǎn',c:'敢',m:'dare'},{p:'gān',c:'竿',m:'pole'},{p:'gān',c:'柑',m:'mandarin orange'},{p:'guǎn',c:'管',m:'manage'},{p:'gāo',c:'高',m:'high'},{p:'gēn',c:'根',m:'root'},{p:'guǐ',c:'鬼',m:'devil'},{p:'gù',c:'顾',m:'look after'},{p:'guǒ',c:'果',m:'fruit'},{p:'gǎi',c:'改',m:'change'}] },
+          { letter: 'k', tip: 'Strongly aspirated as in kid', words: [{p:'kāi',c:'开',m:'open'},{p:'kàn',c:'看',m:'look'},{p:'kōng',c:'空',m:'empty'},{p:'ké',c:'壳',m:'shell'},{p:'kū',c:'哭',m:'cry'},{p:'kǔ',c:'苦',m:'bitter'},{p:'kuà',c:'跨',m:'step'},{p:'kuī',c:'亏',m:'lose'},{p:'kù',c:'裤',m:'trousers'},{p:'kòu',c:'扣',m:'deduct'}] },
+          { letter: 'ng', tip: 'As in song (ending nasal)', words: [{p:'liǎng',c:'两',m:'two'},{p:'yìng',c:'硬',m:'hard'},{p:'qīng',c:'轻',m:'light'},{p:'máng',c:'忙',m:'busy'},{p:'sòng',c:'送',m:'deliver'},{p:'gōng',c:'工',m:'work'},{p:'chàng',c:'唱',m:'sing'},{p:'háng',c:'行',m:'row'},{p:'fēng',c:'风',m:'wind'},{p:'shuāng',c:'双',m:'both'}] },
+          { letter: 'h', tip: 'As in hot', words: [{p:'hǎi',c:'海',m:'sea'},{p:'huǒ',c:'火',m:'fire'},{p:'hōng',c:'烘',m:'roast'},{p:'huáng',c:'黄',m:'yellow'},{p:'hēi',c:'黑',m:'black'},{p:'hóng',c:'红',m:'red'},{p:'huī',c:'灰',m:'ash'},{p:'hú',c:'壶',m:'kettle'},{p:'hàn',c:'汗',m:'sweat'},{p:'hǎo',c:'好',m:'good'}] }
+        ]
+      },
+      {
+        group: 'Group 4 — Palatals (舌面音)',
+        items: [
+          { letter: 'j', tip: 'Like "ch" (voiceless) in mischief', words: [{p:'jiù',c:'救',m:'rescue'},{p:'jiǔ',c:'久',m:'long'},{p:'jí',c:'急',m:'anxious'},{p:'jǐng',c:'井',m:'well'},{p:'jiāo',c:'交',m:'hand over'},{p:'jǐn',c:'紧',m:'taut'},{p:'jié',c:'结',m:'knot'},{p:'jiǎng',c:'讲',m:'speak'},{p:'jǔ',c:'举',m:'lift'},{p:'jiān',c:'肩',m:'shoulder'}] },
+          { letter: 'q', tip: 'Like "ch" (strongly aspirated) in cheat', words: [{p:'qī',c:'妻',m:'wife'},{p:'qì',c:'气',m:'angry'},{p:'qiāo',c:'敲',m:'knock'},{p:'qiáng',c:'强',m:'strong'},{p:'qián',c:'前',m:'front'},{p:'qún',c:'裙',m:'skirt'},{p:'qíng',c:'情',m:'feelings'},{p:'qù',c:'去',m:'leave'},{p:'quàn',c:'劝',m:'persuade'},{p:'qiú',c:'求',m:'beseech'}] },
+          { letter: 'x', tip: 'Between "s" in see and "sh" in she', words: [{p:'xiào',c:'校',m:'school'},{p:'xiě',c:'写',m:'write'},{p:'xún',c:'寻',m:'seek'},{p:'xǐng',c:'醒',m:'awake'},{p:'xiǎo',c:'小',m:'small'},{p:'xiàn',c:'线',m:'line'},{p:'xīn',c:'心',m:'heart'},{p:'xíng',c:'形',m:'shape'},{p:'xiǎng',c:'想',m:'think'},{p:'xiàng',c:'象',m:'elephant'}] }
+        ]
+      },
+      {
+        group: 'Group 5 — Retroflexes (翘舌音)',
+        items: [
+          { letter: 'zh', tip: 'Like the "dg" (voiceless) in sludge', words: [{p:'zhào',c:'照',m:'shine'},{p:'zhē',c:'遮',m:'cover'},{p:'zhǎi',c:'窄',m:'narrow'},{p:'zhú',c:'竹',m:'bamboo'},{p:'zhǎng',c:'长',m:'grow'},{p:'zhí',c:'直',m:'straight'},{p:'zhī',c:'枝',m:'branch'},{p:'zhēn',c:'真',m:'real'},{p:'zhuō',c:'捉',m:'catch'},{p:'zhū',c:'猪',m:'pig'}] },
+          { letter: 'ch', tip: 'As in children', words: [{p:'chú',c:'厨',m:'kitchen'},{p:'chǎo',c:'炒',m:'stir-fry'},{p:'chái',c:'柴',m:'firewood'},{p:'chōu',c:'抽',m:'take out'},{p:'cháng',c:'尝',m:'taste'},{p:'chā',c:'叉',m:'fork'},{p:'chōng',c:'冲',m:'rinse'},{p:'chá',c:'茶',m:'tea'},{p:'chén',c:'尘',m:'dust'},{p:'chuáng',c:'床',m:'bed'}] },
+          { letter: 'sh', tip: 'As in sheaf', words: [{p:'shān',c:'山',m:'mountain'},{p:'shàng',c:'上',m:'up, above'},{p:'shí',c:'石',m:'stone'},{p:'shuǐ',c:'水',m:'water'},{p:'shēng',c:'生',m:'grow'},{p:'shuō',c:'说',m:'say'},{p:'shù',c:'树',m:'tree'},{p:'shēn',c:'身',m:'body'},{p:'shù',c:'束',m:'bind'},{p:'shōu',c:'收',m:'collect'}] },
+          { letter: 'r', tip: 'As in raw, tongue curled back without trill', words: [{p:'rào',c:'绕',m:'go round'},{p:'ruǎn',c:'软',m:'soft'},{p:'rén',c:'人',m:'person'},{p:'róng',c:'融',m:'melt'},{p:'rěn',c:'忍',m:'endure'},{p:'ruò',c:'弱',m:'feeble'},{p:'róng',c:'容',m:'appearance'},{p:'rù',c:'入',m:'enter'},{p:'rèn',c:'认',m:'recognize'},{p:'ròu',c:'肉',m:'meat'}] }
+        ]
+      },
+      {
+        group: 'Group 6 — Dental Sibilants (平舌音)',
+        items: [
+          { letter: 'z', tip: 'Like "ts" in plants (without aspiration)', words: [{p:'zǎo',c:'早',m:'early'},{p:'zāi',c:'栽',m:'plant'},{p:'zá',c:'杂',m:'assorted'},{p:'zào',c:'造',m:'make'},{p:'zuān',c:'钻',m:'go through'},{p:'zā',c:'扎',m:'plait'},{p:'zǔ',c:'阻',m:'hinder'},{p:'zǒu',c:'走',m:'walk, go'},{p:'zuǒ',c:'左',m:'left'},{p:'zú',c:'足',m:'foot, leg'}] },
+          { letter: 'c', tip: 'Like "ts" in eats, strongly aspirated', words: [{p:'cā',c:'擦',m:'rub'},{p:'cǎi',c:'踩',m:'trample'},{p:'cuò',c:'错',m:'wrong'},{p:'cōng',c:'匆',m:'hastily'},{p:'cū',c:'粗',m:'rough'},{p:'cān',c:'餐',m:'meal'},{p:'cuì',c:'脆',m:'crisp'},{p:'cài',c:'菜',m:'vegetable'},{p:'cāi',c:'猜',m:'guess'},{p:'céng',c:'层',m:'layer'}] },
+          { letter: 's', tip: 'As in sum, sweep', words: [{p:'sōng',c:'松',m:'loose'},{p:'suàn',c:'算',m:'calculate'},{p:'sān',c:'三',m:'three'},{p:'sī',c:'撕',m:'tear'},{p:'sǎn',c:'伞',m:'umbrella'},{p:'sè',c:'色',m:'colour'},{p:'sàn',c:'散',m:'disperse'},{p:'suì',c:'碎',m:'smash'},{p:'sǎo',c:'扫',m:'sweep'},{p:'sǐ',c:'死',m:'dead'}] }
+        ]
+      },
+      {
+        group: 'Group 7 — Semi-vowels (半元音)',
+        items: [
+          { letter: 'y', tip: 'As in you', words: [{p:'yī',c:'医',m:'treat'},{p:'yàn',c:'验',m:'examine'},{p:'yùn',c:'孕',m:'pregnant'},{p:'yàng',c:'样',m:'shape'},{p:'yāo',c:'腰',m:'waist'},{p:'yōu',c:'忧',m:'worry'},{p:'yǒu',c:'有',m:'have'},{p:'yūn',c:'晕',m:'giddy'},{p:'yòu',c:'又',m:'again'},{p:'yào',c:'药',m:'medicine'}] },
+          { letter: 'w', tip: 'As in we', words: [{p:'wǎn',c:'晚',m:'late'},{p:'wǔ',c:'五',m:'five'},{p:'wàng',c:'望',m:'gaze'},{p:'wèi',c:'喂',m:'hello!'},{p:'wèn',c:'问',m:'ask'},{p:'wǒ',c:'我',m:'I'},{p:'wà',c:'袜',m:'socks'},{p:'wáng',c:'王',m:'king'},{p:'wán',c:'玩',m:'play'},{p:'wāi',c:'歪',m:'crooked'}] }
+        ]
+      }
+    ];
+
+    const PG_NEUTRAL_PARTICLES = [
+      {p:'ma',c:'吗'},{p:'ne',c:'呢'},{p:'ba',c:'吧'},{p:'la',c:'啦'},{p:'le',c:'了'},{p:'zi',c:'子'},
+      {p:'men',c:'们'},{p:'me',c:'么'},{p:'de',c:'的'},{p:'li',c:'哩'},{p:'na',c:'哪'},{p:'ma',c:'嘛'},
+      {p:'zhe',c:'着'},{p:'de',c:'得'},{p:'lie',c:'咧'},{p:'luo',c:'罗'},{p:'de',c:'地'},{p:'a',c:'啊'}
+    ];
+
+    const PG_NEUTRAL_EXAMPLES = [
+      { tone: '1st tone', words: [{p:'gē ge',c:'哥哥',m:'elder brother'},{p:'mā ma',c:'妈妈',m:'mother'},{p:'zhī dao',c:'知道',m:'know'},{p:'jī qi',c:'机器',m:'machine'}] },
+      { tone: '2nd tone', words: [{p:'péng you',c:'朋友',m:'friend'},{p:'shé tou',c:'舌头',m:'tongue'},{p:'míng bai',c:'明白',m:'understand'},{p:'róng yi',c:'容易',m:'easy'}] },
+      { tone: '3rd tone', words: [{p:'jiě jie',c:'姐姐',m:'elder sister'},{p:'yǎn jing',c:'眼睛',m:'eye'},{p:'ěr duo',c:'耳朵',m:'ear'},{p:'zǎo shang',c:'早上',m:'morning'}] },
+      { tone: '4th tone', words: [{p:'bà ba',c:'爸爸',m:'father'},{p:'dì di',c:'弟弟',m:'younger brother'},{p:'mèi mei',c:'妹妹',m:'younger sister'},{p:'tài yang',c:'太阳',m:'sun'}] }
+    ];
+
+    const PG_TWO_SYLLABLE_WORDS = [
+      // 1-1
+      {pair:'1-1',p:'fēi jī',c:'飞机',m:'aeroplane'},{pair:'1-1',p:'qiān xū',c:'谦虚',m:'humble'},{pair:'1-1',p:'xīn xiān',c:'新鲜',m:'fresh'},{pair:'1-1',p:'gū dān',c:'孤单',m:'alone'},{pair:'1-1',p:'zhōng xīn',c:'中心',m:'centre'},
+      // 1-2
+      {pair:'1-2',p:'huī chén',c:'灰尘',m:'dust'},{pair:'1-2',p:'cōng máng',c:'匆忙',m:'hastily'},{pair:'1-2',p:'huān yíng',c:'欢迎',m:'welcome'},{pair:'1-2',p:'zhī chí',c:'支持',m:'support'},{pair:'1-2',p:'zhuān mén',c:'专门',m:'special'},
+      // 1-3
+      {pair:'1-3',p:'gōng xǐ',c:'恭喜',m:'congratulate'},{pair:'1-3',p:'shēn tǐ',c:'身体',m:'body'},{pair:'1-3',p:'shāng kǒu',c:'伤口',m:'wound'},{pair:'1-3',p:'xīn kǔ',c:'辛苦',m:'hard'},{pair:'1-3',p:'qīng shuǎng',c:'清爽',m:'cool'},
+      // 1-4
+      {pair:'1-4',p:'qī piàn',c:'欺骗',m:'deceive'},{pair:'1-4',p:'fēng fù',c:'丰富',m:'prosperous'},{pair:'1-4',p:'gāo guì',c:'高贵',m:'noble'},{pair:'1-4',p:'hēi àn',c:'黑暗',m:'darkness'},{pair:'1-4',p:'jīng yàn',c:'经验',m:'experience'},
+      // 1-5
+      {pair:'1-5',p:'tā men',c:'他们',m:'they'},{pair:'1-5',p:'yī fu',c:'衣服',m:'clothes'},{pair:'1-5',p:'xiū xi',c:'休息',m:'rest'},{pair:'1-5',p:'xiān sheng',c:'先生',m:'teacher'},{pair:'1-5',p:'guān xi',c:'关系',m:'relations'},
+      // 2-1
+      {pair:'2-1',p:'guó jiā',c:'国家',m:'country'},{pair:'2-1',p:'qiú hūn',c:'求婚',m:'propose'},{pair:'2-1',p:'dú shū',c:'读书',m:'study'},{pair:'2-1',p:'shí jiān',c:'时间',m:'time'},{pair:'2-1',p:'píng ān',c:'平安',m:'safe'},
+      // 2-2
+      {pair:'2-2',p:'huí dá',c:'回答',m:'reply'},{pair:'2-2',p:'huái yí',c:'怀疑',m:'suspect'},{pair:'2-2',p:'tóng qíng',c:'同情',m:'sympathise'},{pair:'2-2',p:'rén mín',c:'人民',m:'people'},{pair:'2-2',p:'qián tú',c:'前途',m:'future'},
+      // 2-3
+      {pair:'2-3',p:'péi yǎng',c:'培养',m:'nurture'},{pair:'2-3',p:'yóu yǒng',c:'游泳',m:'swim'},{pair:'2-3',p:'wéi xiǎo',c:'微小',m:'little'},{pair:'2-3',p:'huí xiǎng',c:'回想',m:'recall'},{pair:'2-3',p:'rén kǒu',c:'人口',m:'population'},
+      // 2-4
+      {pair:'2-4',p:'suí biàn',c:'随便',m:'careless'},{pair:'2-4',p:'xí guàn',c:'习惯',m:'habit'},{pair:'2-4',p:'cái gàn',c:'才干',m:'ability'},{pair:'2-4',p:'xué wèn',c:'学问',m:'knowledge'},{pair:'2-4',p:'zé rèn',c:'责任',m:'responsibility'},
+      // 2-5
+      {pair:'2-5',p:'míng zi',c:'名字',m:'name'},{pair:'2-5',p:'má fan',c:'麻烦',m:'trouble'},{pair:'2-5',p:'fáng zi',c:'房子',m:'house'},{pair:'2-5',p:'shén me',c:'什么',m:'what?'},{pair:'2-5',p:'hái zi',c:'孩子',m:'child'},
+      // 3-1
+      {pair:'3-1',p:'jiě kāi',c:'解开',m:'untie'},{pair:'3-1',p:'pǔ tōng',c:'普通',m:'common'},{pair:'3-1',p:'jǐn zhāng',c:'紧张',m:'tense'},{pair:'3-1',p:'miàn bāo',c:'面包',m:'bread'},{pair:'3-1',p:'huǒ chē',c:'火车',m:'train'},
+      // 3-2
+      {pair:'3-2',p:'kě lián',c:'可怜',m:'pitiful'},{pair:'3-2',p:'lǚ xíng',c:'旅行',m:'travel'},{pair:'3-2',p:'mǎn zú',c:'满足',m:'satisfied'},{pair:'3-2',p:'yǔ yán',c:'语言',m:'language'},{pair:'3-2',p:'yǎn yuán',c:'演员',m:'actor'},
+      // 3-3
+      {pair:'3-3',p:'zhǎn lǎn',c:'展览',m:'exhibition'},{pair:'3-3',p:'shuǐ guǒ',c:'水果',m:'fruit'},{pair:'3-3',p:'yǒng gǎn',c:'勇敢',m:'brave'},{pair:'3-3',p:'zì diǎn',c:'字典',m:'dictionary'},{pair:'3-3',p:'wǔ dǎo',c:'舞蹈',m:'dance'},
+      // 3-4
+      {pair:'3-4',p:'kǎo shì',c:'考试',m:'examination'},{pair:'3-4',p:'rěn nài',c:'忍耐',m:'endure'},{pair:'3-4',p:'xiǎng shòu',c:'享受',m:'enjoy'},{pair:'3-4',p:'nǔ lì',c:'努力',m:'hardworking'},{pair:'3-4',p:'jiě shì',c:'解释',m:'explain'},
+      // 3-5
+      {pair:'3-5',p:'yǐ zi',c:'椅子',m:'chair'},{pair:'3-5',p:'zhěn tou',c:'枕头',m:'pillow'},{pair:'3-5',p:'nǐ men',c:'你们',m:'you (plural)'},{pair:'3-5',p:'wǒ men',c:'我们',m:'we; us'},{pair:'3-5',p:'wěi ba',c:'尾巴',m:'tail'},
+      // 4-1
+      {pair:'4-1',p:'cài dān',c:'菜单',m:'menu'},{pair:'4-1',p:'wǎn cān',c:'晚餐',m:'dinner'},{pair:'4-1',p:'qì chē',c:'汽车',m:'car'},{pair:'4-1',p:'diàn dēng',c:'电灯',m:'electric light'},{pair:'4-1',p:'jiàn kāng',c:'健康',m:'healthy'},
+      // 4-2
+      {pair:'4-2',p:'wèn tí',c:'问题',m:'question'},{pair:'4-2',p:'fù zá',c:'复杂',m:'complex'},{pair:'4-2',p:'tè bié',c:'特别',m:'special'},{pair:'4-2',p:'liàn xí',c:'练习',m:'exercise'},{pair:'4-2',p:'nèi róng',c:'内容',m:'content'},
+      // 4-3
+      {pair:'4-3',p:'bào zhǐ',c:'报纸',m:'newspaper'},{pair:'4-3',p:'liǎo jiě',c:'了解',m:'understand'},{pair:'4-3',p:'diàn yǐng',c:'电影',m:'film'},{pair:'4-3',p:'hòu guǒ',c:'后果',m:'results'},{pair:'4-3',p:'hòu huǐ',c:'后悔',m:'regret'},
+      // 4-4
+      {pair:'4-4',p:'diàn huà',c:'电话',m:'telephone'},{pair:'4-4',p:'bào gào',c:'报告',m:'report'},{pair:'4-4',p:'mìng yùn',c:'命运',m:'destiny'},{pair:'4-4',p:'qù wèi',c:'趣味',m:'interest'},{pair:'4-4',p:'xiàng piàn',c:'相片',m:'photograph'},
+      // 4-5
+      {pair:'4-5',p:'kè qi',c:'客气',m:'polite'},{pair:'4-5',p:'gù shi',c:'故事',m:'story'},{pair:'4-5',p:'xià mian',c:'下面',m:'below'},{pair:'4-5',p:'yì si',c:'意思',m:'meaning'},{pair:'4-5',p:'bèi zi',c:'辈子',m:'lifetime'}
+    ];
+
+    // Build master vocabulary list from all sections
+    const PG_ALL_VOCAB = [];
+    const pgSeen = new Set();
+    function pgAddVocab(p, c, m, cat) {
+      const key = `${p}-${c}`;
+      if (!pgSeen.has(key)) {
+        pgSeen.add(key);
+        PG_ALL_VOCAB.push({ p, c, m, cat });
+      }
+    }
+    PG_SIMPLE_VOWELS.forEach(v => {
+      v.words.forEach(w => pgAddVocab(w.p, w.c, w.m, `Vowel: ${v.letter}`));
+      if (v.special) v.special.words.forEach(w => pgAddVocab(w.p, w.c, w.m, `Vowel: ${v.letter} (rule)`));
+    });
+    PG_COMPOUND_VOWELS.forEach(v => v.words.forEach(w => pgAddVocab(w.p, w.c, w.m, `Compound: ${v.letter}`)));
+    PG_CONSONANT_GROUPS.forEach(g => g.items.forEach(i => i.words.forEach(w => pgAddVocab(w.p, w.c, w.m, `Consonant: ${i.letter}`))));
+    PG_ALL_VOCAB.sort((a, b) => a.p.localeCompare(b.p));
+
+(function initPinyinGuide() {
+  const rateOptions = [0.65, 0.9, 1.1];
+  const rateLabels = ['0.65x', '1.0x', '1.2x'];
+  let rateIdx = 1;
+  let currentSection = 'overview';
+
+  // Pagination state per module
+  let toneView = 0;          // 0 = 2x2 overview, 1..4 = zoomed T1..T4
+  let svIdx = 0;             // 0..5 simple vowel index
+  let svMode = 'base';       // 'base' | 'rule'
+  let cvIdx = 0;             // 0..14 compound vowel index
+  let conIdx = 0;            // 0..23 flat consonant index
+  let neutralPage = 0;       // 0 = 18 particles, 1 = 4 tone-group examples
+  let currentToneFilter = 'ALL';
+  let twoSylPage = 0;        // 0..9 when ALL
+  let vocabQuery = '';
+  let vocabPage = 0;
+  let vocabPageSize = 10;    // 10 (5x2) or 15 (5x3)
+
+  // Flatten consonants with group index for colored quick-switch capsules
+  const FLAT_CONSONANTS = [];
+  PG_CONSONANT_GROUPS.forEach((g, gi) => {
+    g.items.forEach(item => {
+      FLAT_CONSONANTS.push({ ...item, group: g.group, groupIdx: gi });
+    });
+  });
+
+  const TONE_MAP = {
+    'ā':['a',1],'á':['a',2],'ǎ':['a',3],'à':['a',4],
+    'ē':['e',1],'é':['e',2],'ě':['e',3],'è':['e',4],
+    'ī':['i',1],'í':['i',2],'ǐ':['i',3],'ì':['i',4],
+    'ō':['o',1],'ó':['o',2],'ǒ':['o',3],'ò':['o',4],
+    'ū':['u',1],'ú':['u',2],'ǔ':['u',3],'ù':['u',4],
+    'ǖ':['ü',1],'ǘ':['ü',2],'ǚ':['ü',3],'ǜ':['ü',4]
+  };
+
+  function pgDisplayText(zh) {
+    if (state.scriptMode === 'trad') return toTrad(zh, state.scriptStd);
+    return zh;
+  }
+
+  function pgSpeak(text, label) {
+    clearPlaybackTimers();
+    const disp = pgDisplayText(text);
+    speak(disp, { rate: rateOptions[rateIdx] });
+    if (window.showToast) window.showToast(`♪ ${disp}${label ? ' (' + label + ')' : ''}`);
+  }
+
+  function parseSinglePinyin(pyRaw) {
+    const s = String(pyRaw || '').trim().toLowerCase();
+    let tone = 0;
+    let plain = '';
+    for (const ch of s) {
+      if (TONE_MAP[ch]) {
+        plain += TONE_MAP[ch][0];
+        tone = TONE_MAP[ch][1];
+      } else {
+        plain += ch;
+      }
+    }
+    if (ZERO_INITIAL_SET.has(plain)) {
+      return { initial: ZERO_INI, final: plain, tone };
+    }
+    let ini = '';
+    let fin = plain;
+    for (const dig of ['zh', 'ch', 'sh']) {
+      if (plain.startsWith(dig)) { ini = dig; fin = plain.slice(2); break; }
+    }
+    if (!ini) {
+      const first = plain[0];
+      if (INITIALS.includes(first) && first !== ZERO_INI) {
+        ini = first; fin = plain.slice(1);
+      }
+    }
+    if (['j','q','x'].includes(ini) && fin.startsWith('u')) {
+      const uAsUml = 'ü' + fin.slice(1);
+      if (isValidPinyinCombo(ini, uAsUml)) fin = uAsUml;
+    }
+    if (ini && fin && isValidPinyinCombo(ini, fin)) {
+      return { initial: ini, final: fin, tone };
+    }
+    return null;
+  }
+
+  function jumpToStudio(py) {
+    const parsed = parseSinglePinyin(py);
+    if (!parsed) {
+      if (window.showToast) window.showToast(`Cannot locate "${py}" in Blend Studio`);
+      return;
+    }
+    clearPlaybackTimers();
+    state.initial = parsed.initial;
+    state.final = parsed.final;
+    state.tone = parsed.tone;
+    const selF = document.getElementById('selFinal');
+    if (selF) {
+      const vf = getValidFinalsForInitial(state.initial);
+      selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+      selF.value = state.final;
+    }
+    setViewMode('studio');
+    goToPage(1);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function wordCardHTML(w, opts = {}) {
+    const isSingle = opts.single !== false && [...String(w.c || '')].length === 1;
+    const dispC = pgDisplayText(w.c || '');
+    const pairHtml = opts.pair ? `<span class="pg-chip-pair">${escapeHtml(opts.pair)}</span>` : '';
+    const jumpBtn = isSingle
+      ? `<button type="button" class="pg-act-btn pg-jump-btn" data-py="${escapeHtml(w.p || '')}" title="Open in Blend Studio">→</button>`
+      : '';
+    const jwbBtn = `<button type="button" class="pg-act-btn pg-jwb-btn" data-zh="${escapeHtml(dispC)}" data-py="${escapeHtml(w.p || '')}" data-en="${escapeHtml(w.m || '')}" title="Send to JWB Whiteboard">白板</button>`;
+    const sizeCls = opts.size ? ` ${opts.size}` : '';
+    return `
+      <div class="pg-word-chip${sizeCls}" role="button" tabindex="0" data-speak-zh="${escapeHtml(dispC)}" data-speak-py="${escapeHtml(w.p || '')}">
+        <div class="pg-chip-top">
+          <div class="pg-chip-top-left">
+            <span class="pg-chip-py${opts.teal ? ' teal' : ''}">${escapeHtml(w.p || '')}</span>
+            ${pairHtml}
+          </div>
+          <div class="pg-chip-actions">${jumpBtn}${jwbBtn}</div>
+        </div>
+        <div class="pg-chip-mid">
+          <div class="pg-chip-zh">${escapeHtml(dispC)}</div>
+        </div>
+        ${w.m ? `<div class="pg-chip-en">${escapeHtml(w.m)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function pagerHTML(infoText, prevDisabled, nextDisabled, extraHint) {
+    return `
+      <div class="pg-pager">
+        <button type="button" class="pg-pager-btn" data-pg-step="-1" ${prevDisabled ? 'disabled' : ''}>← 上一页</button>
+        <div class="pg-pager-info">
+          <span>${escapeHtml(infoText)}</span>
+          ${extraHint ? `<span class="pg-kbd-hint">${escapeHtml(extraHint)}</span>` : ''}
+        </div>
+        <button type="button" class="pg-pager-btn" data-pg-step="1" ${nextDisabled ? 'disabled' : ''}>下一页 →</button>
+      </div>
+    `;
+  }
+
+  function stepSection(delta) {
+    const idx = PG_SECTIONS.findIndex(s => s.id === currentSection);
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < PG_SECTIONS.length) {
+      currentSection = PG_SECTIONS[nextIdx].id;
+      renderCurrent();
+    }
+  }
+
+  function handlePageStep(delta) {
+    switch (currentSection) {
+      case 'tones': {
+        const next = toneView + delta;
+        if (next >= 0 && next <= 4) { toneView = next; renderCurrent(); }
+        else stepSection(delta);
+        break;
+      }
+      case 'simple-vowels': {
+        const cur = PG_SIMPLE_VOWELS[svIdx];
+        if (delta > 0) {
+          if (svMode === 'base' && cur.special) { svMode = 'rule'; renderCurrent(); }
+          else if (svIdx < PG_SIMPLE_VOWELS.length - 1) { svIdx++; svMode = 'base'; renderCurrent(); }
+          else stepSection(1);
+        } else {
+          if (svMode === 'rule') { svMode = 'base'; renderCurrent(); }
+          else if (svIdx > 0) {
+            svIdx--;
+            svMode = PG_SIMPLE_VOWELS[svIdx].special ? 'rule' : 'base';
+            renderCurrent();
+          } else stepSection(-1);
+        }
+        break;
+      }
+      case 'compound-vowels': {
+        const next = cvIdx + delta;
+        if (next >= 0 && next < PG_COMPOUND_VOWELS.length) { cvIdx = next; renderCurrent(); }
+        else stepSection(delta);
+        break;
+      }
+      case 'consonants': {
+        const next = conIdx + delta;
+        if (next >= 0 && next < FLAT_CONSONANTS.length) { conIdx = next; renderCurrent(); }
+        else stepSection(delta);
+        break;
+      }
+      case 'neutral-tone': {
+        const next = neutralPage + delta;
+        if (next >= 0 && next <= 1) { neutralPage = next; renderCurrent(); }
+        else stepSection(delta);
+        break;
+      }
+      case 'two-syllable': {
+        const pairs = ['ALL', ...new Set(PG_TWO_SYLLABLE_WORDS.map(w => w.pair))];
+        if (currentToneFilter === 'ALL') {
+          const totalPages = Math.ceil(PG_TWO_SYLLABLE_WORDS.length / 10);
+          const next = twoSylPage + delta;
+          if (next >= 0 && next < totalPages) { twoSylPage = next; renderCurrent(); }
+          else stepSection(delta);
+        } else {
+          const pIdx = pairs.indexOf(currentToneFilter);
+          const nextIdx = pIdx + delta;
+          if (nextIdx >= 1 && nextIdx < pairs.length) {
+            currentToneFilter = pairs[nextIdx];
+            renderCurrent();
+          } else stepSection(delta);
+        }
+        break;
+      }
+      case 'vocabulary': {
+        const filtered = filterVocab(vocabQuery);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / vocabPageSize));
+        const next = vocabPage + delta;
+        if (next >= 0 && next < totalPages) { vocabPage = next; renderCurrent(); }
+        break;
+      }
+      default:
+        stepSection(delta);
+    }
+  }
+
+  // ---- 1. Overview ----
+  function renderOverview() {
+    const idx = PG_SECTIONS.findIndex(s => s.id === 'overview');
+    return `
+      <div class="pg-ov-banner">
+        <div>
+          <h2 class="pg-h2" style="color:#fff;font-size:clamp(22px,3.2vh,30px);">Hanyu Pinyin <span style="margin-left:6px;">汉语拼音</span></h2>
+          <div style="font-size:12.5px;color:rgba(255,255,255,0.92);margin-top:3px;">一屏大字翻页教学版 · 点击卡片朗读 · → 看笔顺 · 白板发送至 JWB</div>
+        </div>
+        <div class="pg-ov-stats">
+          <div class="pg-ov-stat"><b style="color:var(--pg-terra)">6 + 15</b><span>韵母 Vowels</span></div>
+          <div class="pg-ov-stat"><b style="color:var(--pg-teal)">7 组</b><span>声母 Consonants</span></div>
+          <div class="pg-ov-stat"><b>${PG_ALL_VOCAB.length}</b><span>词库 Words</span></div>
+        </div>
+      </div>
+      <div class="pg-grid-overview">
+        ${PG_SECTIONS.slice(1).map(s => `
+          <button type="button" class="pg-ov-btn" data-nav="${escapeHtml(s.id)}">
+            <div class="pg-ov-icon">${escapeHtml(s.icon)}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:900;font-size:clamp(16px,2.3vh,20px);color:#0F172A;">${escapeHtml(s.title)}</div>
+              <div style="font-size:clamp(13px,1.9vh,16px);color:#475569;margin-top:2px;">${escapeHtml(s.cn)}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+      ${pagerHTML(`Overview · 模块 ${idx + 1} / ${PG_SECTIONS.length}`, true, false, '支持键盘 ← / → 翻页')}
+    `;
+  }
+
+  // ---- 2. Four Tones ----
+  function renderTones() {
+    const toggleRow = `
+      <div class="pg-subtoggle">
+        <button type="button" class="pg-pill-btn ${toneView === 0 ? 'active' : ''}" data-tone-view="0">2×2 总览</button>
+        ${PG_FOUR_TONES.map(t => `<button type="button" class="pg-pill-btn terra ${toneView === t.num ? 'active' : ''}" data-tone-view="${t.num}">T${t.num} ${escapeHtml(t.mark)}</button>`).join('')}
+      </div>
+    `;
+    let bodyHtml = '';
+    if (toneView === 0) {
+      bodyHtml = `
+        <div class="pg-grid-2x2">
+          ${PG_FOUR_TONES.map(t => `
+            <div class="pg-card pg-tone-card">
+              <div class="pg-tone-head" data-tone-view="${t.num}" title="点击放大查看 T${t.num}">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span class="pg-tone-pill" style="background:${escapeHtml(t.color)}">${escapeHtml(t.cue)}</span>
+                  <span style="font-size:clamp(14px,2vh,17px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.name)}</span>
+                </div>
+                <span style="font-size:clamp(22px,3.4vh,30px);font-weight:900;color:${escapeHtml(t.color)};line-height:1;">${escapeHtml(t.mark)}</span>
+              </div>
+              <div class="pg-tone-svg-wrap">
+                <svg viewBox="0 0 280 125" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid meet">
+                  <line x1="15" y1="25" x2="265" y2="25" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                  <line x1="15" y1="65" x2="265" y2="65" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                  <line x1="15" y1="105" x2="265" y2="105" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                  <path d="${escapeHtml(t.path)}" fill="none" stroke="${escapeHtml(t.color)}" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="20" cy="${t.num===1?35:t.num===2?95:t.num===3?65:22}" r="6" fill="#1A1A1A" />
+                </svg>
+              </div>
+              <div class="pg-tone-examples pg-grid-4x1">
+                ${t.examples.map(w => wordCardHTML(w, { single: true, size: 'sz-tone' })).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      const t = PG_FOUR_TONES[toneView - 1];
+      bodyHtml = `
+        <div class="pg-card pg-focus-card">
+          <div class="pg-focus-head">
+            <div class="pg-focus-left">
+              <span class="pg-sym-badge" style="background:${escapeHtml(t.color)}">${escapeHtml(t.mark)}</span>
+              <div>
+                <div class="pg-group-chip" style="background:${escapeHtml(t.color)};color:#fff;">${escapeHtml(t.cue)}</div>
+                <div class="pg-focus-tip">${escapeHtml(t.name)} — ${escapeHtml(t.desc)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg-focus-body" style="gap:12px;">
+            <div class="pg-tone-svg-wrap lg" style="flex:0 0 38%;">
+              <svg viewBox="0 0 280 125" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid meet">
+                <line x1="15" y1="25" x2="265" y2="25" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <line x1="15" y1="65" x2="265" y2="65" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <line x1="15" y1="105" x2="265" y2="105" stroke="#1A1A1A" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <path d="${escapeHtml(t.path)}" fill="none" stroke="${escapeHtml(t.color)}" stroke-width="9" stroke-linecap="round" />
+                <circle cx="20" cy="${t.num===1?35:t.num===2?95:t.num===3?65:22}" r="7" fill="#1A1A1A" />
+              </svg>
+            </div>
+            <div class="pg-grid-5x1" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+              ${t.examples.map(w => wordCardHTML(w, { single: true, size: 'sz-xl' })).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    const label = toneView === 0 ? '四个声调 · 2×2 总览（点击声调可放大）' : `四个声调 · 第 ${toneView} 声 (${toneView} / 4)`;
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <div class="pg-title-group">
+            <h2 class="pg-h2">The Four Tones <span class="pg-h2-cn">四个声调</span></h2>
+            <span class="pg-sub-inline">点击声调标题可放大单调教学</span>
+          </div>
+          ${toggleRow}
+        </div>
+      </div>
+      <div class="pg-stage">${bodyHtml}</div>
+      ${pagerHTML(label, false, false, '← / → 切换')}
+    `;
+  }
+
+  // ---- 3. Simple Vowels (1 vowel per screen + base/rule toggle) ----
+  function renderSimpleVowels() {
+    const v = PG_SIMPLE_VOWELS[svIdx];
+    const hasRule = Boolean(v.special);
+    if (!hasRule) svMode = 'base';
+    const words = svMode === 'rule' && hasRule ? v.special.words : v.words;
+    const gridCls = words.length > 10 ? 'pg-grid-6x2' : 'pg-grid-5x2';
+    const tipText = svMode === 'rule' && hasRule ? `📌 Contextual Rule: ${v.special.rule}` : v.tip;
+    const pageTag = `${v.letter} · ${svMode === 'rule' ? '变音规则词' : '基础词'} (${svIdx + 1} / ${PG_SIMPLE_VOWELS.length})`;
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <div class="pg-title-group">
+            <h2 class="pg-h2">Simple Vowels <span class="pg-h2-cn">单韵母</span></h2>
+            <div class="pg-cap-row">
+              ${PG_SIMPLE_VOWELS.map((item, i) => `<button type="button" class="pg-cap-btn ${i === svIdx ? 'active' : ''}" data-sv-idx="${i}">${escapeHtml(item.letter)}</button>`).join('')}
+            </div>
+          </div>
+          ${hasRule ? `
+            <div class="pg-subtoggle">
+              <button type="button" class="pg-pill-btn terra ${svMode === 'base' ? 'active' : ''}" data-sv-mode="base">基础词 (${v.words.length})</button>
+              <button type="button" class="pg-pill-btn ${svMode === 'rule' ? 'active' : ''}" data-sv-mode="rule">变音规则词 (${v.special.words.length})</button>
+            </div>
+          ` : `<span class="pg-sub-inline">无特殊变音规则</span>`}
+        </div>
+      </div>
+      <div class="pg-stage">
+        <div class="pg-card pg-focus-card">
+          <div class="pg-focus-head">
+            <div class="pg-focus-left">
+              <span class="pg-sym-badge ${svMode === 'rule' ? 'teal' : ''}">${escapeHtml(v.letter)}</span>
+              <div>
+                <div class="pg-focus-kicker" style="color:${svMode === 'rule' ? 'var(--pg-teal)' : 'var(--pg-terra)'};">
+                  ${svMode === 'rule' ? 'Contextual Rule 变音规则' : `Vowel "${escapeHtml(v.letter)}" 基础发音`}
+                </div>
+                <div class="pg-focus-tip">${escapeHtml(tipText)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg-focus-body">
+            <div class="${gridCls}">
+              ${words.map(w => wordCardHTML(w, { single: true, teal: svMode === 'rule' })).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      ${pagerHTML(pageTag, false, false, '← / → 切换韵母与规则')}
+    `;
+  }
+
+  // ---- 4. Compound Vowels (1 per screen, 15 pages) ----
+  function renderCompoundVowels() {
+    const v = PG_COMPOUND_VOWELS[cvIdx];
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Compound Vowels <span class="pg-h2-cn">复韵母 (15)</span></h2>
+          <span class="pg-sub-inline">${cvIdx + 1} / ${PG_COMPOUND_VOWELS.length}</span>
+        </div>
+        <div class="pg-cap-row">
+          ${PG_COMPOUND_VOWELS.map((item, i) => `<button type="button" class="pg-cap-btn ${i === cvIdx ? 'active' : ''}" data-cv-idx="${i}">${escapeHtml(item.letter)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="pg-stage">
+        <div class="pg-card pg-focus-card">
+          <div class="pg-focus-head">
+            <div class="pg-focus-left">
+              <span class="pg-sym-badge teal">${escapeHtml(v.letter)}</span>
+              <div>
+                <div class="pg-focus-kicker" style="color:var(--pg-teal);">Compound Vowel 复韵母</div>
+                <div class="pg-focus-tip">${escapeHtml(v.tip)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg-focus-body">
+            <div class="pg-grid-5x2">
+              ${v.words.map(w => wordCardHTML(w, { single: true, teal: true })).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      ${pagerHTML(`${v.letter} · ${cvIdx + 1} / ${PG_COMPOUND_VOWELS.length}`, false, false, '← / → 切换复韵母')}
+    `;
+  }
+
+  // ---- 5. Consonants (1 per screen, 24 items, 7 colored groups) ----
+  function renderConsonants() {
+    const item = FLAT_CONSONANTS[conIdx];
+    let caps = '';
+    let prevG = -1;
+    FLAT_CONSONANTS.forEach((c, i) => {
+      if (prevG !== -1 && c.groupIdx !== prevG) caps += '<span class="pg-cap-sep"></span>';
+      caps += `<button type="button" class="pg-cap-btn g${c.groupIdx} ${i === conIdx ? 'active' : ''}" data-con-idx="${i}">${escapeHtml(c.letter)}</button>`;
+      prevG = c.groupIdx;
+    });
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Consonants <span class="pg-h2-cn">声母 (7 Groups)</span></h2>
+          <span class="pg-sub-inline">${escapeHtml(item.group)} · ${conIdx + 1} / ${FLAT_CONSONANTS.length}</span>
+        </div>
+        <div class="pg-cap-row">${caps}</div>
+      </div>
+      <div class="pg-stage">
+        <div class="pg-card pg-focus-card">
+          <div class="pg-focus-head">
+            <div class="pg-focus-left">
+              <span class="pg-sym-badge dark">${escapeHtml(item.letter)}</span>
+              <div>
+                <div class="pg-group-chip">${escapeHtml(item.group)}</div>
+                <div class="pg-focus-tip">${escapeHtml(item.tip)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg-focus-body">
+            <div class="pg-grid-5x2">
+              ${item.words.map(w => wordCardHTML(w, { single: true })).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      ${pagerHTML(`${item.letter} · ${conIdx + 1} / ${FLAT_CONSONANTS.length}`, false, false, '← / → 切换声母')}
+    `;
+  }
+
+  // ---- 6. Neutral Tone (2 sub-pages) ----
+  function renderNeutralTone() {
+    let bodyHtml = '';
+    if (neutralPage === 0) {
+      bodyHtml = `
+        <div class="pg-card pg-focus-card">
+          <div class="pg-focus-head">
+            <div class="pg-focus-left">
+              <span class="pg-sym-badge teal">○</span>
+              <div>
+                <div class="pg-focus-kicker" style="color:var(--pg-teal);">Definite Neutral-Tone Particles &amp; Suffixes</div>
+                <div class="pg-focus-tip">18 个固定轻声助词 / 后缀（点击朗读、→ 看笔顺、白板插入）</div>
+              </div>
+            </div>
+          </div>
+          <div class="pg-focus-body">
+            <div class="pg-grid-6x3">
+              ${PG_NEUTRAL_PARTICLES.map(w => wordCardHTML({ p: w.p, c: w.c, m: '' }, { single: true, teal: true, size: 'sz-particle' })).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="pg-grid-2x2">
+          ${PG_NEUTRAL_EXAMPLES.map(grp => `
+            <div class="pg-card pg-tone-card">
+              <div style="font-size:12.5px;font-weight:900;color:var(--pg-terra);text-transform:uppercase;">Following ${escapeHtml(grp.tone)}</div>
+              <div class="pg-grid-words-2x2">
+                ${grp.words.map(w => wordCardHTML(w, { single: false, size: 'sz-sm' })).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <div class="pg-title-group">
+            <h2 class="pg-h2">Neutral Tone <span class="pg-h2-cn">轻声</span></h2>
+            <span class="pg-sub-inline">轻、短、弱，音高随前字声调变化</span>
+          </div>
+          <div class="pg-subtoggle">
+            <button type="button" class="pg-pill-btn ${neutralPage === 0 ? 'active' : ''}" data-nt-page="0">轻声助词 (18)</button>
+            <button type="button" class="pg-pill-btn terra ${neutralPage === 1 ? 'active' : ''}" data-nt-page="1">声调例词 (4 组)</button>
+          </div>
+        </div>
+      </div>
+      <div class="pg-stage">${bodyHtml}</div>
+      ${pagerHTML(`轻声 · ${neutralPage + 1} / 2`, false, false, '← / → 切换小页')}
+    `;
+  }
+
+  // ---- 7. Tone Sandhi ----
+  function renderToneSandhi() {
+    const half3 = [
+      {p:'huǒ chē',c:'火车',m:'train'},
+      {p:'měi rén',c:'美人',m:'beauty'},
+      {p:'kǎo shì',c:'考试',m:'examination'},
+      {p:'yǐ zi',c:'椅子',m:'chair'}
+    ];
+    const sandhi33 = [
+      {p:'lǎo bǎn → láo bǎn',c:'老板',m:'boss'},
+      {p:'mǐ fěn → mí fěn',c:'米粉',m:'rice flour'},
+      {p:'měi hǎo → méi hǎo',c:'美好',m:'fine'},
+      {p:'shuǐ guǒ → shuí guǒ',c:'水果',m:'fruit'}
+    ];
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Tone Sandhi <span class="pg-h2-cn">变调</span></h2>
+          <span class="pg-sub-inline">自然语流中第三声的两种核心变化</span>
+        </div>
+      </div>
+      <div class="pg-stage">
+        <div class="pg-grid-2col">
+          <div class="pg-card pg-rule-col">
+            <div>
+              <span class="pg-tone-pill" style="background:var(--pg-teal);">Rule 1: Half 3rd Tone</span>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">3rd + (1st / 2nd / 4th / 5th)</div>
+              <div style="font-size:12.5px;color:#57534e;margin-top:2px;">半三声：后面跟非三声时，只降不升。</div>
+            </div>
+            <div class="pg-grid-words-2x2">
+              ${half3.map(w => wordCardHTML(w, { single: false, teal: true })).join('')}
+            </div>
+          </div>
+          <div class="pg-card pg-rule-col">
+            <div>
+              <span class="pg-tone-pill" style="background:var(--pg-terra);">Rule 2: 3rd + 3rd → 2nd + 3rd</span>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">Two Consecutive 3rd Tones</div>
+              <div style="font-size:12.5px;color:#57534e;margin-top:2px;">三三变调：两个三声相连，前字读如二声。</div>
+            </div>
+            <div class="pg-grid-words-2x2">
+              ${sandhi33.map(w => wordCardHTML(w, { single: false })).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      ${pagerHTML('Tone Sandhi 变调 · 1 / 1', false, false, '← / → 切换模块')}
+    `;
+  }
+
+  // ---- 8. Tone Marks & ü ----
+  function renderToneMarks() {
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Tone Marks &amp; Umlaut Rules <span class="pg-h2-cn">标调与拼写规则</span></h2>
+          <span class="pg-sub-inline">标调口诀：有 a 不放过，没 a 找 o e，i u 并列标在后</span>
+        </div>
+      </div>
+      <div class="pg-stage">
+        <div class="pg-grid-2col">
+          <div class="pg-card pg-rule-col" style="justify-content:center;">
+            <div style="font-size:18px;font-weight:900;border-bottom:2.5px solid var(--pg-ink);padding-bottom:6px;">Tone Mark Placement 标调规则</div>
+            <div class="pg-rule-item"><strong>1. Simple Vowel:</strong> Place directly over the vowel. On <code>i</code>, omit the dot: <code>ī  í  ǐ  ì</code></div>
+            <div class="pg-rule-item"><strong>2. "a" always wins:</strong> <code>āi  áo  iǎ  uà  iáo  uài</code></div>
+            <div class="pg-rule-item"><strong>3. No "a"? Use "o" or "e":</strong> <code>ōu  uó  ěi  iè  üè</code></div>
+            <div class="pg-rule-item"><strong>4. Both "i" and "u":</strong> Mark goes on the 2nd vowel: <code>iū  uí</code></div>
+          </div>
+          <div class="pg-card pg-rule-col" style="justify-content:center;">
+            <div style="font-size:18px;font-weight:900;border-bottom:2.5px solid var(--pg-ink);padding-bottom:6px;">The Umlaut Mark (ü) 拼写规则</div>
+            <div class="pg-rule-item teal" style="padding:14px;">
+              <strong>Keep the two dots after n and l (保留两点):</strong>
+              <div style="font-size:clamp(18px,3vh,26px);font-weight:900;margin-top:8px;color:var(--pg-teal);"><code>nǚ  nüè  lǘ  lǚ  lǜ  lüè</code></div>
+            </div>
+            <div class="pg-rule-item terra" style="padding:14px;">
+              <strong>Omit the dots after j, q, x, and y (省略两点):</strong>
+              <div style="font-size:clamp(18px,3vh,26px);font-weight:900;margin-top:8px;color:var(--pg-terra);"><code>jū  qǔ  xū  yú  jué  quē  xué  yuè</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${pagerHTML('Tone Marks & ü · 1 / 1', false, false, '← / → 切换模块')}
+    `;
+  }
+
+  // ---- 9. Two-Syllable Words (5 cards when single pair, 10/page 5x2 when ALL) ----
+  function renderTwoSyllable() {
+    const pairs = ['ALL', ...new Set(PG_TWO_SYLLABLE_WORDS.map(w => w.pair))];
+    const isAll = currentToneFilter === 'ALL';
+    const filtered = isAll
+      ? PG_TWO_SYLLABLE_WORDS
+      : PG_TWO_SYLLABLE_WORDS.filter(w => w.pair === currentToneFilter);
+
+    const totalPages = isAll ? Math.ceil(filtered.length / 10) : 1;
+    if (twoSylPage >= totalPages) twoSylPage = Math.max(0, totalPages - 1);
+    const pageItems = isAll ? filtered.slice(twoSylPage * 10, twoSylPage * 10 + 10) : filtered;
+    const gridCls = isAll ? 'pg-grid-5x2' : 'pg-grid-5x1';
+    const cardSize = isAll ? '' : 'sz-xl';
+    const info = isAll
+      ? `ALL 全部双音节词 · ${twoSylPage + 1} / ${totalPages}（共 ${filtered.length} 词）`
+      : `调型 ${currentToneFilter} · ${filtered.length} 词`;
+
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Two-Syllable Words <span class="pg-h2-cn">双音节词 (100)</span></h2>
+          <span class="pg-sub-inline">${isAll ? `第 ${twoSylPage + 1} / ${totalPages} 页` : `调型 ${escapeHtml(currentToneFilter)}`}</span>
+        </div>
+        <div class="pg-cap-row">
+          ${pairs.map(p => `<button type="button" class="pg-cap-btn ${currentToneFilter === p ? 'active' : ''}" data-pair="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="pg-stage">
+        <div class="${gridCls}">
+          ${pageItems.map(w => wordCardHTML(w, { single: false, pair: w.pair, size: cardSize })).join('')}
+        </div>
+      </div>
+      ${pagerHTML(info, false, false, '← / → 翻页或切换调型')}
+    `;
+  }
+
+  // ---- 10. Vocabulary Search (paginated 10 or 15 per screen) ----
+  function filterVocab(val) {
+    const q = String(val || '').trim().toLowerCase();
+    if (!q) return PG_ALL_VOCAB;
+    return PG_ALL_VOCAB.filter(w =>
+      w.p.toLowerCase().includes(q) ||
+      w.c.includes(q) ||
+      pgDisplayText(w.c).includes(q) ||
+      w.m.toLowerCase().includes(q) ||
+      w.cat.toLowerCase().includes(q)
+    );
+  }
+
+  function renderVocabBodyHtml(filtered) {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / vocabPageSize));
+    if (vocabPage >= totalPages) vocabPage = totalPages - 1;
+    if (vocabPage < 0) vocabPage = 0;
+    const pageItems = filtered.slice(vocabPage * vocabPageSize, vocabPage * vocabPageSize + vocabPageSize);
+    if (!pageItems.length) {
+      return { gridHtml: `<div class="pg-empty">没有找到匹配的词条（试试拼音、汉字或英文释义）</div>`, pageInfo: `0 条结果` , totalPages: 1 };
+    }
+    const gridCls = vocabPageSize === 15 ? 'pg-grid-5x3' : 'pg-grid-5x2';
+    const sizeCls = vocabPageSize === 15 ? 'sz-sm' : '';
+    const gridHtml = `<div class="${gridCls}">${pageItems.map(w => wordCardHTML(w, { single: true, size: sizeCls })).join('')}</div>`;
+    return {
+      gridHtml,
+      pageInfo: `第 ${vocabPage + 1} / ${totalPages} 页 · 匹配 ${filtered.length} / ${PG_ALL_VOCAB.length} 词`,
+      totalPages
+    };
+  }
+
+  function renderVocabulary() {
+    const filtered = filterVocab(vocabQuery);
+    const { gridHtml, pageInfo, totalPages } = renderVocabBodyHtml(filtered);
+    return `
+      <div class="pg-card pg-top-bar">
+        <div class="pg-top-row">
+          <h2 class="pg-h2">Vocabulary Search <span class="pg-h2-cn">词汇表 (${PG_ALL_VOCAB.length})</span></h2>
+          <div class="pg-subtoggle">
+            <button type="button" class="pg-pill-btn ${vocabPageSize === 10 ? 'active' : ''}" data-vp-size="10">10 / 页</button>
+            <button type="button" class="pg-pill-btn ${vocabPageSize === 15 ? 'active' : ''}" data-vp-size="15">15 / 页</button>
+          </div>
+        </div>
+        <div class="pg-search-row">
+          <input id="pgVocabSearch" type="text" class="pg-search-input" value="${escapeHtml(vocabQuery)}" placeholder="Search e.g. mā, 猫, cat, Vowel..." />
+          <span id="pgVocabCount" class="pg-search-meta">${filtered.length} / ${PG_ALL_VOCAB.length}</span>
+        </div>
+      </div>
+      <div id="pgVocabStage" class="pg-stage">${gridHtml}</div>
+      <div id="pgVocabPager">${pagerHTML(pageInfo, vocabPage <= 0, vocabPage >= totalPages - 1, '← / → 翻页')}</div>
+    `;
+  }
+
+  function updateVocabDynamic() {
+    const filtered = filterVocab(vocabQuery);
+    const { gridHtml, pageInfo, totalPages } = renderVocabBodyHtml(filtered);
+    const stage = document.getElementById('pgVocabStage');
+    const pager = document.getElementById('pgVocabPager');
+    const cnt = document.getElementById('pgVocabCount');
+    if (stage) stage.innerHTML = gridHtml;
+    if (pager) pager.innerHTML = pagerHTML(pageInfo, vocabPage <= 0, vocabPage >= totalPages - 1, '← / → 翻页');
+    if (cnt) cnt.textContent = `${filtered.length} / ${PG_ALL_VOCAB.length}`;
+  }
+
+  function renderNav() {
+    const nav = document.getElementById('pgTocNav');
+    if (!nav) return;
+    nav.innerHTML = PG_SECTIONS.map(s => `
+      <button type="button" class="pg-nav-btn ${currentSection === s.id ? 'active' : ''}" data-nav="${escapeHtml(s.id)}">
+        <span class="pg-nav-icon">${escapeHtml(s.icon)}</span>
+        <span class="pg-nav-text">
+          <span class="pg-nav-title">${escapeHtml(s.title)}</span>
+          <span class="pg-nav-cn">${escapeHtml(s.cn)}</span>
+        </span>
+      </button>
+    `).join('');
+  }
+
+  function renderCurrent() {
+    const area = document.getElementById('pgContentArea');
+    if (!area) return;
+    renderNav();
+    switch (currentSection) {
+      case 'overview': area.innerHTML = renderOverview(); break;
+      case 'tones': area.innerHTML = renderTones(); break;
+      case 'simple-vowels': area.innerHTML = renderSimpleVowels(); break;
+      case 'compound-vowels': area.innerHTML = renderCompoundVowels(); break;
+      case 'consonants': area.innerHTML = renderConsonants(); break;
+      case 'neutral-tone': area.innerHTML = renderNeutralTone(); break;
+      case 'tone-sandhi': area.innerHTML = renderToneSandhi(); break;
+      case 'tone-marks': area.innerHTML = renderToneMarks(); break;
+      case 'two-syllable': area.innerHTML = renderTwoSyllable(); break;
+      case 'vocabulary':
+        area.innerHTML = renderVocabulary();
+        const inp = document.getElementById('pgVocabSearch');
+        if (inp) {
+          inp.addEventListener('input', e => {
+            vocabQuery = e.target.value;
+            vocabPage = 0;
+            updateVocabDynamic();
+          });
+        }
+        break;
+    }
+  }
+
+  // Event delegation for TOC & content area (zero inline onclick)
+  const navEl = document.getElementById('pgTocNav');
+  if (navEl) {
+    navEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-nav]');
+      if (!btn) return;
+      currentSection = btn.dataset.nav;
+      renderCurrent();
+    });
+  }
+
+  const contentEl = document.getElementById('pgContentArea');
+  if (contentEl) {
+    contentEl.addEventListener('click', e => {
+      const stepBtn = e.target.closest('[data-pg-step]');
+      if (stepBtn && !stepBtn.disabled) {
+        handlePageStep(Number(stepBtn.dataset.pgStep));
+        return;
+      }
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        currentSection = navBtn.dataset.nav;
+        renderCurrent();
+        return;
+      }
+      const tvBtn = e.target.closest('[data-tone-view]');
+      if (tvBtn) {
+        toneView = Number(tvBtn.dataset.toneView);
+        renderCurrent();
+        return;
+      }
+      const svIdxBtn = e.target.closest('[data-sv-idx]');
+      if (svIdxBtn) {
+        svIdx = Number(svIdxBtn.dataset.svIdx);
+        svMode = 'base';
+        renderCurrent();
+        return;
+      }
+      const svModeBtn = e.target.closest('[data-sv-mode]');
+      if (svModeBtn) {
+        svMode = svModeBtn.dataset.svMode;
+        renderCurrent();
+        return;
+      }
+      const cvBtn = e.target.closest('[data-cv-idx]');
+      if (cvBtn) {
+        cvIdx = Number(cvBtn.dataset.cvIdx);
+        renderCurrent();
+        return;
+      }
+      const conBtn = e.target.closest('[data-con-idx]');
+      if (conBtn) {
+        conIdx = Number(conBtn.dataset.conIdx);
+        renderCurrent();
+        return;
+      }
+      const ntBtn = e.target.closest('[data-nt-page]');
+      if (ntBtn) {
+        neutralPage = Number(ntBtn.dataset.ntPage);
+        renderCurrent();
+        return;
+      }
+      const pairBtn = e.target.closest('[data-pair]');
+      if (pairBtn) {
+        currentToneFilter = pairBtn.dataset.pair;
+        twoSylPage = 0;
+        renderCurrent();
+        return;
+      }
+      const vpSizeBtn = e.target.closest('[data-vp-size]');
+      if (vpSizeBtn) {
+        vocabPageSize = Number(vpSizeBtn.dataset.vpSize);
+        vocabPage = 0;
+        renderCurrent();
+        return;
+      }
+      const jumpBtn = e.target.closest('.pg-jump-btn');
+      if (jumpBtn) {
+        e.stopPropagation();
+        jumpToStudio(jumpBtn.dataset.py);
+        return;
+      }
+      const jwbBtn = e.target.closest('.pg-jwb-btn');
+      if (jwbBtn) {
+        e.stopPropagation();
+        if (window.sendCustomToJwb) {
+          window.sendCustomToJwb(jwbBtn.dataset.zh, jwbBtn.dataset.py, jwbBtn.dataset.en);
+        }
+        return;
+      }
+      const chip = e.target.closest('.pg-word-chip');
+      if (chip) {
+        pgSpeak(chip.dataset.speakZh, chip.dataset.speakPy);
+      }
+    });
+  }
+
+  // Keyboard ArrowLeft / ArrowRight when in Guide mode (never hijack inputs or modals)
+  document.addEventListener('keydown', e => {
+    if (!document.body.classList.contains('guide-only')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable)) return;
+    const openModal = document.querySelector('.modal.open, .modal-backdrop.open, dialog[open]');
+    if (openModal) return;
+    e.preventDefault();
+    handlePageStep(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  const rateBtn = document.getElementById('pgRateBtn');
+  if (rateBtn) {
+    rateBtn.addEventListener('click', () => {
+      rateIdx = (rateIdx + 1) % rateOptions.length;
+      rateBtn.textContent = `🔊 ${rateLabels[rateIdx]}`;
+      if (window.showToast) window.showToast(`Guide audio speed: ${rateLabels[rateIdx]}`);
+    });
+  }
+
+  window.pgRenderCurrent = renderCurrent;
+  renderNav();
+})();
 
 initBoardAndLaser();
 initSelectors();
