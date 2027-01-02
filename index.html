@@ -289,6 +289,30 @@
   .edit-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
   .edit-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr auto; gap: 6px; align-items: center; }
   .edit-part-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 6px; align-items: center; }
+  .sent-edit-card {
+    border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; background: #f8fafc;
+  }
+  .sent-edit-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .sent-edit-idx { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .sents-list-p2 { display: flex; flex-direction: column; gap: 14px; }
+  .sent-card-p2 {
+    border: 2px solid #bfdbfe; border-radius: 18px; padding: 14px 16px; background: #f8fafc;
+    cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .sent-card-p2.active { border-color: var(--blue); background: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.10); }
+  .sent-card-p2.single { border: 0; padding: 0; background: transparent; cursor: default; box-shadow: none; }
+  .sent-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .sent-card-tag {
+    font-size: 12.5px; font-weight: 800; color: var(--blue);
+    background: var(--blue-soft); border: 1px solid #93c5fd; padding: 2px 10px; border-radius: 999px;
+  }
+  .sent-card-actions { display: inline-flex; gap: 6px; }
+
   @media (max-width: 720px) {
     .edit-grid-2, .edit-grid-3, .edit-grid-4 { grid-template-columns: 1fr; }
   }
@@ -536,13 +560,10 @@
     </div>
     <div class="card-box">
       <div class="page2-head">
-        <strong>RIGHT · Sentence (句)</strong>
+        <strong id="sentHeaderTitle">RIGHT · Sentence (句)</strong>
         <button id="btnSpeakSent">🔊 Listen</button>
       </div>
-      <div class="sent-strip" id="sentStrip"></div>
-      <div class="sent-zh" id="sentZh"></div>
-      <div class="sent-en" id="sentEn"></div>
-      <div class="sent-tip-box" id="sentTipBox" style="display:none;"></div>
+      <div class="sents-list-p2" id="sentsListP2"></div>
     </div>
   </div>
 </section>
@@ -676,35 +697,11 @@
       <div class="edit-sec-head">
         <strong>3. 句子 · Sentence</strong>
         <div class="edit-sec-actions">
-          <button type="button" class="mini-btn" id="btnAutoSentTrad">简→繁</button>
-          <button type="button" class="mini-btn" id="btnAutoSentPy">↺ 拼音</button>
-          <button type="button" class="mini-btn" id="btnAutoSentEn">↺ 英文</button>
+          <button type="button" class="mini-btn" id="btnAddSent">+ 新增句子</button>
         </div>
       </div>
-      <div class="edit-grid-2">
-        <div class="edit-field">
-          <label for="edSentZhS">简体整句 (Simplified)</label>
-          <input id="edSentZhS" placeholder="e.g. 我喜欢学习中文。" />
-        </div>
-        <div class="edit-field">
-          <label for="edSentZhT">繁體整句 (Traditional)</label>
-          <input id="edSentZhT" placeholder="Auto or manual" />
-        </div>
-      </div>
-      <div class="edit-field" style="margin-top:6px;">
-        <label for="edSentPy">整句/逐字拼音 (Space-separated, aligned by character)</label>
-        <input id="edSentPy" placeholder="e.g. wǒ xǐ huān xué xí zhōng wén" />
-      </div>
-      <div class="edit-grid-2" style="margin-top:6px;">
-        <div class="edit-field">
-          <label for="edSentEn">英文翻译 (English Translation)</label>
-          <input id="edSentEn" placeholder="Auto-translated or manual" />
-        </div>
-        <div class="edit-field">
-          <label for="edSentTip">句子提示 (Sentence Tip)</label>
-          <input id="edSentTip" placeholder="Sandhi / pause / usage tip" />
-        </div>
-      </div>
+      <div class="edit-list" id="edSentencesList"></div>
+      <div class="auto-hint" style="margin-top:4px;">支持新增、修改、删除多条句子；输入简体整句后将自动生成该句繁体、拼音与英文翻译。保存时第 1 条会同步兼容旧版单句字段。</div>
     </section>
   </div>
   <div class="dlg-foot">
@@ -1025,7 +1022,9 @@ const state = {
   jwbLoaded: false,
   wbMode: (localStorage.getItem('py_wb_mode_v1') === 'draw' ? 'draw' : 'jwb'),
   laserActive: false,
-  penSize: 4
+  penSize: 4,
+  activeSentIdx: 0,
+  activeSentKey: ''
 };
 
 function addToneMark(syl, tone) {
@@ -1085,6 +1084,45 @@ function buildAlignedSentenceTokens(card, sentText) {
     if (/[。！？，、；：]/.test(ch)) return [ch, ''];
     return [ch, charToPy.get(ch) || charToPy.get(toSimp(ch)) || ''];
   });
+}
+
+function getCardSentences(card) {
+  if (!card || card.isInvalid) return [];
+  if (Array.isArray(card.sentences) && card.sentences.length) {
+    return card.sentences.map(s => ({
+      sent: Array.isArray(s.sent) ? s.sent : [],
+      sentZhS: String(s.sentZhS || ''),
+      sentZhT: String(s.sentZhT || ''),
+      sentEn: String(s.sentEn || ''),
+      sentTip: String(s.sentTip || '')
+    }));
+  }
+  const hasLegacy = !!(card.sentZhS || card.sentZhT || card.sentEn || (Array.isArray(card.sent) && card.sent.length));
+  if (!hasLegacy) return [];
+  return [{
+    sent: Array.isArray(card.sent) ? card.sent : [],
+    sentZhS: String(card.sentZhS || ''),
+    sentZhT: String(card.sentZhT || ''),
+    sentEn: String(card.sentEn || ''),
+    sentTip: String(card.sentTip || '')
+  }];
+}
+
+function getSentenceDisplayText(sentObj) {
+  const isTrad = state.scriptMode === 'trad';
+  const rawSent = isTrad
+    ? (sentObj.sentZhT || toTrad(sentObj.sentZhS || '', state.scriptStd))
+    : (sentObj.sentZhS || toSimp(sentObj.sentZhT || ''));
+  return isTrad && state.scriptStd === 'hk'
+    ? [...rawSent].map(ch => TW_TO_HK[ch] || ch).join('')
+    : rawSent;
+}
+
+function getActiveSentenceObj(card) {
+  const sents = getCardSentences(card);
+  if (!sents.length) return null;
+  const idx = Math.max(0, Math.min(state.activeSentIdx || 0, sents.length - 1));
+  return sents[idx];
 }
 
 function getCurrentCard() {
@@ -1337,42 +1375,102 @@ function render() {
     el.addEventListener('click', () => speak(el.dataset.speak));
   });
 
-  // 右侧：句
-  const rawSent = isTrad
-    ? (card.sentZhT || toTrad(card.sentZhS || '', state.scriptStd))
-    : (card.sentZhS || toSimp(card.sentZhT || ''));
-  const sentText = isTrad && state.scriptStd === 'hk'
-    ? [...rawSent].map(ch => TW_TO_HK[ch] || ch).join('')
-    : rawSent;
-  const alignedTokens = buildAlignedSentenceTokens(card, sentText);
+  // 右侧：句（兼容单句与多句）
+  const curKey = cardKey();
+  if (state.activeSentKey !== curKey) {
+    state.activeSentKey = curKey;
+    state.activeSentIdx = 0;
+  }
+  const sents = getCardSentences(card);
+  if (state.activeSentIdx >= sents.length) state.activeSentIdx = 0;
 
-  const strip = document.getElementById('sentStrip');
-  strip.innerHTML = alignedTokens.map(t => {
-    const ch = t[0] || '';
-    if (/[。！？，、；：]/.test(ch)) {
-      return `<span class="sent-punct">${escapeHtml(ch)}</span>`;
-    }
-    const dispCh = isTrad ? toTrad(ch, state.scriptStd) : toSimp(ch);
-    return `
-      <div class="sent-tok" data-speak="${escapeHtml(dispCh)}">
-        <div class="py">${escapeHtml(t[1] || '')}</div>
-        <div class="ch">${escapeHtml(dispCh)}</div>
-      </div>
-    `;
-  }).join('');
-  strip.querySelectorAll('.sent-tok').forEach(el => {
-    el.addEventListener('click', () => speak(el.dataset.speak));
-  });
+  const sentHeaderTitle = document.getElementById('sentHeaderTitle');
+  if (sentHeaderTitle) {
+    sentHeaderTitle.textContent = sents.length > 1
+      ? `RIGHT · Sentences (${sents.length})`
+      : 'RIGHT · Sentence (句)';
+  }
 
-  document.getElementById('sentZh').textContent = sentText;
-  document.getElementById('sentEn').textContent = card.sentEn || '';
-  const tipBox = document.getElementById('sentTipBox');
-  if (card.sentTip) {
-    tipBox.style.display = 'block';
-    tipBox.textContent = `💡 Tip: ${card.sentTip}`;
+  const sentsBox = document.getElementById('sentsListP2');
+  if (!sents.length) {
+    sentsBox.innerHTML = `<div class="sent-en" style="margin-top:0;">No sentence yet. Click Edit to add one.</div>`;
   } else {
-    tipBox.style.display = 'none';
-    tipBox.textContent = '';
+    const isMulti = sents.length > 1;
+    sentsBox.innerHTML = sents.map((sObj, idx) => {
+      const sentText = getSentenceDisplayText(sObj);
+      const fakeCard = { ...card, sent: sObj.sent, sentZhS: sObj.sentZhS, sentZhT: sObj.sentZhT };
+      const alignedTokens = buildAlignedSentenceTokens(fakeCard, sentText);
+      const tokensHtml = alignedTokens.map(t => {
+        const ch = t[0] || '';
+        if (/[。！？，、；：]/.test(ch)) {
+          return `<span class="sent-punct">${escapeHtml(ch)}</span>`;
+        }
+        const dispCh = isTrad ? toTrad(ch, state.scriptStd) : toSimp(ch);
+        return `
+          <div class="sent-tok" data-speak="${escapeHtml(dispCh)}">
+            <div class="py">${escapeHtml(t[1] || '')}</div>
+            <div class="ch">${escapeHtml(dispCh)}</div>
+          </div>
+        `;
+      }).join('');
+      const headHtml = isMulti ? `
+        <div class="sent-card-head">
+          <span class="sent-card-tag">句子 ${idx + 1}</span>
+          <div class="sent-card-actions">
+            <button type="button" class="mini-btn sent-play-btn" data-idx="${idx}" title="朗读此句">🔊 朗读</button>
+            <button type="button" class="mini-btn sent-jwb-btn" data-idx="${idx}" title="发送此句到 JWB 白板">↗ 白板</button>
+          </div>
+        </div>
+      ` : '';
+      const tipHtml = sObj.sentTip
+        ? `<div class="sent-tip-box">💡 Tip: ${escapeHtml(sObj.sentTip)}</div>`
+        : '';
+      return `
+        <div class="sent-card-p2 ${isMulti ? '' : 'single'} ${idx === state.activeSentIdx ? 'active' : ''}" data-sent-idx="${idx}">
+          ${headHtml}
+          <div class="sent-strip" style="${isMulti ? 'margin:6px 0 12px;' : ''}">${tokensHtml}</div>
+          <div class="sent-zh" style="${isMulti ? 'font-size:32px;' : ''}">${escapeHtml(sentText)}</div>
+          <div class="sent-en" style="${isMulti ? 'font-size:19px;' : ''}">${escapeHtml(sObj.sentEn || '')}</div>
+          ${tipHtml}
+        </div>
+      `;
+    }).join('');
+
+    sentsBox.querySelectorAll('.sent-tok').forEach(el => {
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        speak(el.dataset.speak);
+      });
+    });
+    sentsBox.querySelectorAll('.sent-card-p2').forEach(cardEl => {
+      if (isMulti) {
+        cardEl.addEventListener('click', () => {
+          state.activeSentIdx = Number(cardEl.dataset.sentIdx) || 0;
+          sentsBox.querySelectorAll('.sent-card-p2').forEach((el, i) => {
+            el.classList.toggle('active', i === state.activeSentIdx);
+          });
+        });
+      }
+    });
+    sentsBox.querySelectorAll('.sent-play-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.idx) || 0;
+        state.activeSentIdx = idx;
+        clearPlaybackTimers();
+        speak(getSentenceDisplayText(sents[idx]));
+      });
+    });
+    sentsBox.querySelectorAll('.sent-jwb-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        state.activeSentIdx = Number(btn.dataset.idx) || 0;
+        sentsBox.querySelectorAll('.sent-card-p2').forEach((el, i) => {
+          el.classList.toggle('active', i === state.activeSentIdx);
+        });
+        if (window.sendSentenceToJwb) window.sendSentenceToJwb();
+      });
+    });
   }
   renderCharts();
 }
@@ -1962,19 +2060,19 @@ function initBoardAndLaser() {
       return { text: activeChar, pinyin: card.py, en: card.meaning || '' };
     }
     if (kind === 'sent') {
-      const rawSent = isTrad
-        ? (card.sentZhT || toTrad(card.sentZhS || '', state.scriptStd))
-        : (card.sentZhS || toSimp(card.sentZhT || ''));
-      const sentText = isTrad && state.scriptStd === 'hk'
-        ? [...rawSent].map(ch => TW_TO_HK[ch] || ch).join('')
-        : rawSent;
-      const aligned = buildAlignedSentenceTokens(card, sentText);
-      const sentPy = aligned
-        .map(t => (t && (t[1] || t[0])) || '')
-        .join(' ')
-        .replace(/\s+([。！？，、；：])/g, '$1')
-        .trim();
-      return { text: sentText || activeChar, pinyin: sentPy || card.py, en: card.sentEn || card.meaning || '' };
+      const sObj = getActiveSentenceObj(card);
+      if (sObj) {
+        const sentText = getSentenceDisplayText(sObj);
+        const fakeCard = { ...card, sent: sObj.sent, sentZhS: sObj.sentZhS, sentZhT: sObj.sentZhT };
+        const aligned = buildAlignedSentenceTokens(fakeCard, sentText);
+        const sentPy = aligned
+          .map(t => (t && (t[1] || t[0])) || '')
+          .join(' ')
+          .replace(/\s+([。！？，、；：])/g, '$1')
+          .trim();
+        return { text: sentText || activeChar, pinyin: sentPy || card.py, en: sObj.sentEn || card.meaning || '' };
+      }
+      return { text: activeChar, pinyin: card.py, en: card.meaning || '' };
     }
     return { text: activeChar, pinyin: card.py, en: card.meaning || '' };
   }
@@ -2004,6 +2102,7 @@ function initBoardAndLaser() {
     }
     showToast(sent ? 'Sent to JWB & copied' : 'Copied to clipboard — paste once JWB finishes loading');
   }
+  window.sendSentenceToJwb = () => sendToJwb('sent');
 
   syncModeButtons();
 
@@ -2202,8 +2301,8 @@ function initSelectors() {
   });
   document.getElementById('btnSpeakSent').addEventListener('click', () => {
     clearPlaybackTimers();
-    const c = getCurrentCard();
-    speak(state.scriptMode === 'trad' ? (c.sentZhT || c.sentZhS || '') : (c.sentZhS || c.sentZhT || ''));
+    const sObj = getActiveSentenceObj(getCurrentCard());
+    if (sObj) speak(getSentenceDisplayText(sObj));
   });
 
   document.getElementById('btnPlayFlow').addEventListener('click', () => {
@@ -2372,17 +2471,127 @@ function initSelectors() {
   const edTradHKEl = document.getElementById('edTradHK');
   const edMeaningEl = document.getElementById('edMeaning');
   const edTipEl = document.getElementById('edTip');
-  const edSentZhSEl = document.getElementById('edSentZhS');
-  const edSentZhTEl = document.getElementById('edSentZhT');
-  const edSentPyEl = document.getElementById('edSentPy');
-  const edSentEnEl = document.getElementById('edSentEn');
-  const edSentTipEl = document.getElementById('edSentTip');
+  function reindexSentenceCards() {
+    document.querySelectorAll('#edSentencesList .sent-edit-card').forEach((cardEl, idx) => {
+      const tag = cardEl.querySelector('.sent-edit-idx');
+      if (tag) tag.textContent = `句子 #${idx + 1}`;
+    });
+  }
+
+  function addSentenceCard(sObj = {}) {
+    const list = document.getElementById('edSentencesList');
+    const cardEl = document.createElement('div');
+    cardEl.className = 'sent-edit-card';
+    const sentArr = Array.isArray(sObj.sent) ? sObj.sent : [];
+    const sentPyStr = typeof sObj.sentPy === 'string'
+      ? sObj.sentPy
+      : sentArr
+          .filter(t => Array.isArray(t) && t[0] && !/[。！？，、；：]/.test(t[0]))
+          .map(t => (t[1] || '').trim())
+          .filter(Boolean)
+          .join(' ');
+    cardEl.innerHTML = `
+      <div class="sent-edit-head">
+        <span class="sent-edit-idx">句子</span>
+        <div class="edit-sec-actions">
+          <button type="button" class="mini-btn s-btn-trad">简→繁</button>
+          <button type="button" class="mini-btn s-btn-py">↺ 拼音</button>
+          <button type="button" class="mini-btn s-btn-en">↺ 英文</button>
+          <button type="button" class="mini-btn danger s-btn-del">删除</button>
+        </div>
+      </div>
+      <div class="edit-grid-2">
+        <div class="edit-field">
+          <label>简体整句 (Simplified)</label>
+          <input class="s-zh-s" placeholder="e.g. 我喜欢学习中文。" value="${escapeHtml(sObj.sentZhS || '')}" />
+        </div>
+        <div class="edit-field">
+          <label>繁體整句 (Traditional)</label>
+          <input class="s-zh-t" placeholder="Auto or manual" value="${escapeHtml(sObj.sentZhT || '')}" />
+        </div>
+      </div>
+      <div class="edit-field" style="margin-top:6px;">
+        <label>整句/逐字拼音 (Space-separated, aligned by character)</label>
+        <input class="s-py" placeholder="e.g. wǒ xǐ huān xué xí zhōng wén" value="${escapeHtml(sentPyStr)}" />
+      </div>
+      <div class="edit-grid-2" style="margin-top:6px;">
+        <div class="edit-field">
+          <label>英文翻译 (English Translation)</label>
+          <input class="s-en" placeholder="Auto-translated or manual" value="${escapeHtml(sObj.sentEn || '')}" />
+        </div>
+        <div class="edit-field">
+          <label>句子提示 (Sentence Tip)</label>
+          <input class="s-tip" placeholder="Sandhi / pause / usage tip" value="${escapeHtml(sObj.sentTip || '')}" />
+        </div>
+      </div>
+    `;
+
+    const zhSEl = cardEl.querySelector('.s-zh-s');
+    const zhTEl = cardEl.querySelector('.s-zh-t');
+    const pyEl = cardEl.querySelector('.s-py');
+    const enEl = cardEl.querySelector('.s-en');
+
+    zhTEl.addEventListener('input', () => { zhTEl.dataset.manual = '1'; });
+    pyEl.addEventListener('input', () => { pyEl.dataset.manual = '1'; });
+    enEl.addEventListener('input', () => { enEl.dataset.manual = '1'; });
+
+    const autoPy = async force => {
+      const val = zhSEl.value.trim();
+      if (!val) return;
+      if (!force && pyEl.dataset.manual && pyEl.value.trim()) return;
+      const tokens = await computePinyinTokens(val);
+      const nonPunct = tokens.filter(Boolean);
+      if (nonPunct.length) {
+        pyEl.value = nonPunct.join(' ');
+        if (force) delete pyEl.dataset.manual;
+        setAutoHint('Auto-filled sentence pinyin');
+      }
+    };
+
+    const autoEn = async force => {
+      const val = zhSEl.value.trim();
+      if (!val) return;
+      if (!force && enEl.dataset.manual && enEl.value.trim()) return;
+      setAutoHint('Translating sentence...');
+      const en = await translateZhToEn(val);
+      if (en) {
+        enEl.value = en;
+        if (force) delete enEl.dataset.manual;
+        setAutoHint('Auto-translated sentence');
+      } else {
+        setAutoHint('Auto-translate unavailable (edit manually)');
+      }
+    };
+
+    zhSEl.addEventListener('input', () => {
+      const val = zhSEl.value.trim();
+      if (!val) return;
+      if (!zhTEl.dataset.manual || !zhTEl.value.trim()) {
+        zhTEl.value = toTrad(val, state.scriptStd);
+      }
+      if (cardEl._pyTimer) clearTimeout(cardEl._pyTimer);
+      cardEl._pyTimer = setTimeout(() => autoPy(false), 350);
+      if (cardEl._enTimer) clearTimeout(cardEl._enTimer);
+      cardEl._enTimer = setTimeout(() => autoEn(false), 500);
+    });
+
+    cardEl.querySelector('.s-btn-trad').addEventListener('click', () => {
+      zhTEl.value = toTrad(zhSEl.value.trim(), state.scriptStd);
+      delete zhTEl.dataset.manual;
+    });
+    cardEl.querySelector('.s-btn-py').addEventListener('click', () => autoPy(true));
+    cardEl.querySelector('.s-btn-en').addEventListener('click', () => autoEn(true));
+    cardEl.querySelector('.s-btn-del').addEventListener('click', () => {
+      cardEl.remove();
+      reindexSentenceCards();
+    });
+
+    list.appendChild(cardEl);
+    reindexSentenceCards();
+  }
 
   edTradEl.addEventListener('input', () => { edTradEl.dataset.manual = '1'; });
   edMeaningEl.addEventListener('input', () => { edMeaningEl.dataset.manual = '1'; });
-  edSentZhTEl.addEventListener('input', () => { edSentZhTEl.dataset.manual = '1'; });
-  edSentPyEl.addEventListener('input', () => { edSentPyEl.dataset.manual = '1'; });
-  edSentEnEl.addEventListener('input', () => { edSentEnEl.dataset.manual = '1'; });
 
   async function autoFillCharEn(force) {
     const val = edSimpEl.value.trim();
@@ -2399,34 +2608,6 @@ function initSelectors() {
     }
   }
 
-  async function autoFillSentPy(force) {
-    const val = edSentZhSEl.value.trim();
-    if (!val) return;
-    if (!force && edSentPyEl.dataset.manual && edSentPyEl.value.trim()) return;
-    const tokens = await computePinyinTokens(val);
-    const nonPunct = tokens.filter(Boolean);
-    if (nonPunct.length) {
-      edSentPyEl.value = nonPunct.join(' ');
-      if (force) delete edSentPyEl.dataset.manual;
-      setAutoHint('Auto-filled sentence pinyin');
-    }
-  }
-
-  async function autoFillSentEn(force) {
-    const val = edSentZhSEl.value.trim();
-    if (!val) return;
-    if (!force && edSentEnEl.dataset.manual && edSentEnEl.value.trim()) return;
-    setAutoHint('Translating sentence...');
-    const en = await translateZhToEn(val);
-    if (en) {
-      edSentEnEl.value = en;
-      if (force) delete edSentEnEl.dataset.manual;
-      setAutoHint('Auto-translated sentence');
-    } else {
-      setAutoHint('Auto-translate unavailable (edit manually)');
-    }
-  }
-
   edSimpEl.addEventListener('input', () => {
     const val = edSimpEl.value.trim();
     if (!val) return;
@@ -2436,29 +2617,14 @@ function initSelectors() {
     debounce('char_en', () => autoFillCharEn(false), 500);
   });
 
-  edSentZhSEl.addEventListener('input', () => {
-    const val = edSentZhSEl.value.trim();
-    if (!val) return;
-    if (!edSentZhTEl.dataset.manual || !edSentZhTEl.value.trim()) {
-      edSentZhTEl.value = toTrad(val, state.scriptStd);
-    }
-    debounce('sent_py', () => autoFillSentPy(false), 350);
-    debounce('sent_en', () => autoFillSentEn(false), 500);
-  });
-
   document.getElementById('btnAutoCharTrad').addEventListener('click', () => {
     edTradEl.value = toTrad(edSimpEl.value.trim(), state.scriptStd);
     delete edTradEl.dataset.manual;
   });
   document.getElementById('btnAutoCharEn').addEventListener('click', () => autoFillCharEn(true));
-  document.getElementById('btnAutoSentTrad').addEventListener('click', () => {
-    edSentZhTEl.value = toTrad(edSentZhSEl.value.trim(), state.scriptStd);
-    delete edSentZhTEl.dataset.manual;
-  });
-  document.getElementById('btnAutoSentPy').addEventListener('click', () => autoFillSentPy(true));
-  document.getElementById('btnAutoSentEn').addEventListener('click', () => autoFillSentEn(true));
   document.getElementById('btnAddPart').addEventListener('click', () => addPartRow('', ''));
   document.getElementById('btnAddWord').addEventListener('click', () => addWordRow('', '', '', ''));
+  document.getElementById('btnAddSent').addEventListener('click', () => addSentenceCard({}));
 
   document.getElementById('btnEdit').addEventListener('click', () => {
     const card = getCurrentCard();
@@ -2475,7 +2641,7 @@ function initSelectors() {
     }
 
     // Clear manual flags on open
-    [edTradEl, edMeaningEl, edSentZhTEl, edSentPyEl, edSentEnEl].forEach(el => delete el.dataset.manual);
+    [edTradEl, edMeaningEl].forEach(el => delete el.dataset.manual);
 
     edSimpEl.value = card.isInvalid ? '' : (card.simp || '');
     edTradEl.value = card.isInvalid ? '' : (card.trad || '');
@@ -2494,17 +2660,11 @@ function initSelectors() {
     existingWords.forEach(w => { if (Array.isArray(w)) addWordRow(w[0] || '', w[1] || '', w[2] || '', w[3] || ''); });
     if (!existingWords.length && !card.isInvalid) addWordRow('', '', '', '');
 
-    edSentZhSEl.value = card.isInvalid ? '' : (card.sentZhS || '');
-    edSentZhTEl.value = card.isInvalid ? '' : (card.sentZhT || '');
-    const sentArr = Array.isArray(card.sent) ? card.sent : [];
-    const sentPyStr = sentArr
-      .filter(t => Array.isArray(t) && t[0] && !/[。！？，、；：]/.test(t[0]))
-      .map(t => (t[1] || '').trim())
-      .filter(Boolean)
-      .join(' ');
-    edSentPyEl.value = sentPyStr;
-    edSentEnEl.value = card.isInvalid ? '' : (card.sentEn || '');
-    edSentTipEl.value = card.isInvalid ? '' : (card.sentTip || '');
+    const sentsList = document.getElementById('edSentencesList');
+    sentsList.innerHTML = '';
+    const existingSents = card.isInvalid ? [] : getCardSentences(card);
+    existingSents.forEach(s => addSentenceCard(s));
+    if (!existingSents.length && !card.isInvalid) addSentenceCard({});
 
     loadPinyinPro();
     document.getElementById('dlgEdit').showModal();
@@ -2538,17 +2698,24 @@ function initSelectors() {
       })
       .filter(w => w[1]);
 
-    const sentZhS = edSentZhSEl.value.trim();
-    const sentZhT = edSentZhTEl.value.trim() || (sentZhS ? toTrad(sentZhS, state.scriptStd) : '');
-    const sentPyTokens = edSentPyEl.value.trim().split(/\s+/).filter(Boolean);
-    const sentEn = edSentEnEl.value.trim();
-    const sentTip = edSentTipEl.value.trim();
+    const sentences = Array.from(document.querySelectorAll('#edSentencesList .sent-edit-card'))
+      .map(cardEl => {
+        const sZhS = cardEl.querySelector('.s-zh-s').value.trim();
+        const sZhT = cardEl.querySelector('.s-zh-t').value.trim() || (sZhS ? toTrad(sZhS, state.scriptStd) : '');
+        const sPyTokens = cardEl.querySelector('.s-py').value.trim().split(/\s+/).filter(Boolean);
+        const sEn = cardEl.querySelector('.s-en').value.trim();
+        const sTip = cardEl.querySelector('.s-tip').value.trim();
+        let pyIdx = 0;
+        const sArr = sZhS ? [...sZhS].map(ch => {
+          if (/[。！？，、；：]/.test(ch)) return [ch, '', ''];
+          return [ch, sPyTokens[pyIdx++] || '', ''];
+        }) : [];
+        return { sent: sArr, sentZhS: sZhS, sentZhT: sZhT, sentEn: sEn, sentTip: sTip };
+      })
+      .filter(s => s.sentZhS || s.sentZhT || s.sentEn);
 
-    let pyIdx = 0;
-    const sent = sentZhS ? [...sentZhS].map(ch => {
-      if (/[。！？，、；：]/.test(ch)) return [ch, '', ''];
-      return [ch, sentPyTokens[pyIdx++] || '', ''];
-    }) : (Array.isArray(card.sent) ? card.sent : []);
+    const firstSent = sentences[0] || { sent: [], sentZhS: '', sentZhT: '', sentEn: '', sentTip: '' };
+    state.activeSentIdx = 0;
 
     const existing = state.customMap[key] || {};
     const updated = {
@@ -2560,11 +2727,12 @@ function initSelectors() {
       tip,
       parts,
       words,
-      sent,
-      sentZhS,
-      sentZhT,
-      sentEn,
-      sentTip
+      sentences,
+      sent: firstSent.sent,
+      sentZhS: firstSent.sentZhS,
+      sentZhT: firstSent.sentZhT,
+      sentEn: firstSent.sentEn,
+      sentTip: firstSent.sentTip
     };
     if (tradHK) updated.tradHK = tradHK;
     else if (trad !== card.trad) delete updated.tradHK;
