@@ -27,7 +27,7 @@
   header {
     position: sticky; top: 0; z-index: 30;
     background: #fff; border-bottom: 1px solid var(--line);
-    padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 7px 16px; display: flex; flex-wrap: wrap; gap: 8px;
     align-items: center; justify-content: space-between;
   }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -51,29 +51,29 @@
     background: var(--blue-soft); color: var(--blue); border: 1.5px solid #93c5fd;
   }
   .status-bar {
-    max-width: 1380px; margin: 12px auto 0; padding: 0 18px;
+    max-width: 1380px; margin: 6px auto 0; padding: 0 16px;
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     font-size: 14px; color: var(--muted);
   }
   .view-tabs {
-    max-width: 1380px; margin: 10px auto 0; padding: 0 18px;
+    max-width: 1380px; margin: 6px auto 0; padding: 0 16px;
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     font-size: 14px; color: var(--muted);
   }
-  .tab-btn { font-size: 15px; padding: 8px 18px; }
+  .tab-btn { font-size: 13.5px; padding: 5px 14px; }
   .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); font-weight: 700; }
   .grid-3 {
-    max-width: 1380px; margin: 12px auto; padding: 0 18px;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    max-width: 1380px; margin: 8px auto; padding: 0 16px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
   }
   @media (max-width: 1040px) { .grid-3 { grid-template-columns: 1fr; } }
   .panel {
     background: var(--card); border: 2px solid #93c5fd; border-radius: 24px;
-    padding: 22px; display: flex; flex-direction: column; min-height: 540px;
+    padding: 14px 18px; display: flex; flex-direction: column; min-height: 390px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
   .panel-head {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px;
   }
   .step-tag {
     border: 2px solid var(--blue); color: var(--blue); background: #fff;
@@ -81,12 +81,12 @@
   }
   .panel-title-en { font-size: 20px; font-weight: 800; text-align: right; color: var(--ink); }
   .panel-title-sub { font-size: 13px; color: var(--muted); text-align: right; margin-top: 2px; }
-  .blend-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 36px 0 8px; }
+  .blend-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px 0 8px; }
   .tile-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .tile {
-    width: 124px; height: 136px; border-radius: 20px; border: 2.5px solid var(--blue);
+    width: 112px; height: 114px; border-radius: 18px; border: 2.5px solid var(--blue);
     background: #fff; display: flex; align-items: center; justify-content: center;
-    font-size: 68px; font-weight: 800; color: var(--ink);
+    font-size: 58px; font-weight: 800; color: var(--ink);
   }
   .tile-lbl { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); }
   .step1-tip {
@@ -94,19 +94,19 @@
     max-width: 360px; margin: 16px auto 0;
   }
   .py-big {
-    font-size: 84px; font-weight: 800; text-align: center; color: var(--blue);
-    line-height: 1.05; margin: 10px 0 18px;
+    font-size: 68px; font-weight: 800; text-align: center; color: var(--blue);
+    line-height: 1.05; margin: 6px 0 10px;
   }
   .tone-box {
-    border: 1.5px solid var(--line); border-radius: 20px; padding: 18px;
-    text-align: center; background: #f8fafc; margin-bottom: 18px;
+    border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 14px;
+    text-align: center; background: #f8fafc; margin-bottom: 10px;
   }
   .tone-cue {
-    border: 2px solid var(--blue); border-radius: 18px; padding: 16px;
-    text-align: center; font-size: 20px; font-weight: 700; color: var(--ink); background: #fff;
+    border: 2px solid var(--blue); border-radius: 16px; padding: 10px 14px;
+    text-align: center; font-size: 16px; font-weight: 700; color: var(--ink); background: #fff;
   }
   .writer-frame {
-    width: 260px; height: 260px; margin: 0 auto 10px; border: 2.5px solid var(--blue);
+    width: 204px; height: 204px; margin: 0 auto 6px; border: 2.5px solid var(--blue);
     border-radius: 18px; background: #fff; display: flex; align-items: center; justify-content: center;
     position: relative; overflow: hidden;
   }
@@ -115,18 +115,18 @@
   }
   .writer-frame::before { left: 50%; top: 0; bottom: 0; width: 1px; border-left: 1px dashed #94a3b8; }
   .writer-frame::after { top: 50%; left: 0; right: 0; height: 1px; border-top: 1px dashed #94a3b8; }
-  .writer-status { text-align: center; font-size: 16px; font-weight: 700; color: var(--blue); min-height: 24px; }
-  .char-title { font-size: 32px; font-weight: 800; text-align: center; color: var(--blue); margin: 4px 0; }
+  .writer-status { text-align: center; font-size: 14px; font-weight: 700; color: var(--blue); min-height: 20px; }
+  .char-title { font-size: 26px; font-weight: 800; text-align: center; color: var(--blue); margin: 2px 0; }
   .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 6px; }
   .badge {
     font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
     background: #f1f5f9; color: #1e293b; border: 1px solid var(--line);
   }
   .panel-foot {
-    margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center;
+    margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center;
   }
   .icon-btn {
-    width: 52px; height: 52px; border-radius: 999px; border: 1.5px solid var(--line);
+    width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
     background: #f1f5f9; font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
   }
   .icon-btn.next-blue { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 800; }
@@ -177,10 +177,10 @@
   .sent-en { color: var(--muted); font-size: 24px; font-weight: 600; margin-top: 10px; }
 
   .bottom-nav {
-    max-width: 1380px; margin: 14px auto 24px; padding: 0 18px;
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center;
+    max-width: 1380px; margin: 8px auto 12px; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
   }
-  .bottom-nav button { font-size: 16px; padding: 11px 22px; font-weight: 700; }
+  .bottom-nav button { font-size: 14.5px; padding: 8px 16px; font-weight: 700; }
 
   .charts-section {
     max-width: 1380px; margin: 14px auto 36px; padding: 0 18px;
@@ -231,6 +231,84 @@
   dialog { border: 1px solid var(--line); border-radius: 18px; padding: 20px; max-width: 540px; width: 92vw; }
   dialog label { display: block; font-size: 13px; margin: 8px 0 4px; font-weight: 700; }
   dialog input, dialog textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+  .parts-box {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    margin: 6px 0 4px;
+  }
+  .part-chip {
+    font-size: 13px; padding: 4px 10px; border-radius: 10px;
+    background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; font-weight: 600;
+  }
+  .part-chip strong { font-size: 15px; margin-right: 4px; }
+  .sent-tip-box {
+    margin-top: 14px; padding: 10px 14px; border-radius: 12px;
+    background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+    font-size: 15px; font-weight: 600; line-height: 1.45;
+  }
+  .sync-status {
+    margin-top: 10px; font-size: 13px; font-weight: 600; min-height: 18px;
+  }
+  .sync-status.ok { color: #15803d; }
+  .sync-status.err { color: #dc2626; }
+  .sync-status.info { color: #475569; }
+  dialog#dlgEdit {
+    max-width: 820px; width: 95vw; max-height: 90vh; padding: 0; overflow: hidden;
+  }
+  dialog#dlgEdit[open] { display: flex; flex-direction: column; }
+  dialog#dlgSettings {
+    max-width: 620px; width: 94vw; max-height: 90vh; overflow-y: auto;
+  }
+  .dlg-head {
+    padding: 12px 18px; background: #f8fafc; border-bottom: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .dlg-head h3 { margin: 0; font-size: 18px; }
+  .dlg-body {
+    padding: 14px 18px; overflow-y: auto; flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .dlg-foot {
+    padding: 10px 18px; background: #f8fafc; border-top: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .edit-section {
+    border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; background: #fff;
+  }
+  .edit-sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .edit-sec-head strong { font-size: 14px; color: var(--blue); }
+  .edit-sec-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    padding: 3px 9px; font-size: 12px; font-weight: 700; border-radius: 999px;
+    border: 1px solid #93c5fd; background: var(--blue-soft); color: var(--blue);
+  }
+  .mini-btn:hover { background: #dbeafe; }
+  .mini-btn.danger { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+  .edit-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .edit-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+  .edit-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr auto; gap: 6px; align-items: center; }
+  .edit-part-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 6px; align-items: center; }
+  @media (max-width: 720px) {
+    .edit-grid-2, .edit-grid-3, .edit-grid-4 { grid-template-columns: 1fr; }
+  }
+  .edit-list { display: flex; flex-direction: column; gap: 6px; }
+  .edit-field label { display: block; font-size: 12px; margin: 2px 0 3px; font-weight: 700; color: var(--muted); }
+  .edit-field input, .edit-field textarea, .edit-row-input {
+    width: 100%; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px;
+    font: inherit; font-size: 13.5px;
+  }
+  .auto-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .cfg-section {
+    border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; margin-top: 12px; background: #f8fafc;
+  }
+  .cfg-section h4 { margin: 0 0 8px; font-size: 14px; color: var(--blue); }
+  .token-row { display: flex; gap: 6px; align-items: center; }
+  .token-row input { flex: 1 1 auto; }
+  .cfg-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .cfg-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+
+
 
   /* JWB Split-Screen Whiteboard Dock */
   #jwbDock {
@@ -435,6 +513,7 @@
     <div class="writer-status" id="writerStatus">Now trace the character! ✍️</div>
     <div class="char-title" id="meaningText">eight</div>
     <div class="badges" id="badgesBox"></div>
+    <div class="parts-box" id="partsBox" style="display:none;"></div>
     <div class="panel-foot" id="step3Foot">
       <div class="controls">
         <button class="icon-btn" id="btnAnimate" title="Animate strokes">▶</button>
@@ -463,6 +542,7 @@
       <div class="sent-strip" id="sentStrip"></div>
       <div class="sent-zh" id="sentZh"></div>
       <div class="sent-en" id="sentEn"></div>
+      <div class="sent-tip-box" id="sentTipBox" style="display:none;"></div>
     </div>
   </div>
 </section>
@@ -479,7 +559,7 @@
 <section class="charts-section" id="chartsSection">
   <div class="chart-card">
     <div class="chart-head">
-      <strong>Initials (21)</strong>
+      <strong>Initials (21 + Zero ∅)</strong>
       <span class="chart-sub" id="iniHint">Tap a consonant to hear &amp; sync</span>
     </div>
     <div class="chart-grid" id="initialsChart"></div>
@@ -535,36 +615,177 @@
 <div id="jwbToast" role="status" aria-live="polite"></div>
 
 <dialog id="dlgEdit">
-  <h3>Edit Card</h3>
-  <label>Simplified Character</label>
-  <input id="edSimp" />
-  <label>Traditional Character</label>
-  <input id="edTrad" />
-  <label>English Meaning</label>
-  <input id="edMeaning" />
-  <label>Pronunciation Tip (English)</label>
-  <textarea id="edTip" rows="3"></textarea>
-  <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
-    <button id="btnSaveEdit" class="primary">Save Local</button>
-    <button onclick="document.getElementById('dlgEdit').close()">Cancel</button>
+  <div class="dlg-head">
+    <h3 id="editDlgTitle">Edit Card</h3>
+    <span class="auto-hint" id="autoFillStatus">Auto Pinyin + English ready</span>
+  </div>
+  <div class="dlg-body">
+    <section class="edit-section">
+      <div class="edit-sec-head">
+        <strong>1. 字 · Character</strong>
+        <div class="edit-sec-actions">
+          <button type="button" class="mini-btn" id="btnAutoCharTrad">简→繁</button>
+          <button type="button" class="mini-btn" id="btnAutoCharEn">↺ 英文</button>
+        </div>
+      </div>
+      <div class="edit-grid-3">
+        <div class="edit-field">
+          <label for="edSimp">简体字 (Simplified)</label>
+          <input id="edSimp" placeholder="e.g. 八" />
+        </div>
+        <div class="edit-field">
+          <label for="edTrad">繁體字 (TW)</label>
+          <input id="edTrad" placeholder="Auto or manual" />
+        </div>
+        <div class="edit-field">
+          <label for="edTradHK">香港繁體 (HK, optional)</label>
+          <input id="edTradHK" placeholder="Optional override" />
+        </div>
+      </div>
+      <div class="edit-grid-2" style="margin-top:6px;">
+        <div class="edit-field">
+          <label for="edMeaning">英文释义 (Meaning)</label>
+          <input id="edMeaning" placeholder="Auto-translated or manual" />
+        </div>
+        <div class="edit-field">
+          <label for="edTip">发音/记忆提示 (Tip)</label>
+          <input id="edTip" placeholder="Pronunciation / memory cue" />
+        </div>
+      </div>
+      <div class="edit-field" style="margin-top:8px;">
+        <div class="edit-sec-head" style="margin-bottom:4px;">
+          <label style="margin:0;">部件释义 (Parts)</label>
+          <button type="button" class="mini-btn" id="btnAddPart">+ Add Part</button>
+        </div>
+        <div class="edit-list" id="edPartsList"></div>
+      </div>
+    </section>
+
+    <section class="edit-section">
+      <div class="edit-sec-head">
+        <strong>2. 词 · Vocabulary</strong>
+        <div class="edit-sec-actions">
+          <button type="button" class="mini-btn" id="btnAddWord">+ Add Word</button>
+        </div>
+      </div>
+      <div class="edit-list" id="edWordsList"></div>
+      <div class="auto-hint" style="margin-top:4px;">输入简体词组后将自动生成拼音、繁体与英文释义，可随时手动修改。</div>
+    </section>
+
+    <section class="edit-section">
+      <div class="edit-sec-head">
+        <strong>3. 句子 · Sentence</strong>
+        <div class="edit-sec-actions">
+          <button type="button" class="mini-btn" id="btnAutoSentTrad">简→繁</button>
+          <button type="button" class="mini-btn" id="btnAutoSentPy">↺ 拼音</button>
+          <button type="button" class="mini-btn" id="btnAutoSentEn">↺ 英文</button>
+        </div>
+      </div>
+      <div class="edit-grid-2">
+        <div class="edit-field">
+          <label for="edSentZhS">简体整句 (Simplified)</label>
+          <input id="edSentZhS" placeholder="e.g. 我喜欢学习中文。" />
+        </div>
+        <div class="edit-field">
+          <label for="edSentZhT">繁體整句 (Traditional)</label>
+          <input id="edSentZhT" placeholder="Auto or manual" />
+        </div>
+      </div>
+      <div class="edit-field" style="margin-top:6px;">
+        <label for="edSentPy">整句/逐字拼音 (Space-separated, aligned by character)</label>
+        <input id="edSentPy" placeholder="e.g. wǒ xǐ huān xué xí zhōng wén" />
+      </div>
+      <div class="edit-grid-2" style="margin-top:6px;">
+        <div class="edit-field">
+          <label for="edSentEn">英文翻译 (English Translation)</label>
+          <input id="edSentEn" placeholder="Auto-translated or manual" />
+        </div>
+        <div class="edit-field">
+          <label for="edSentTip">句子提示 (Sentence Tip)</label>
+          <input id="edSentTip" placeholder="Sandhi / pause / usage tip" />
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="dlg-foot">
+    <div class="sync-status err" id="editStatus" role="status" aria-live="polite" style="margin-top:0;"></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="btnSaveEdit" class="primary">Save &amp; Sync</button>
+      <button type="button" onclick="document.getElementById('dlgEdit').close()">Cancel</button>
+    </div>
   </div>
 </dialog>
 
 <dialog id="dlgSettings">
-  <h3>Deck Sync Settings (Offline-First · No AI in Class)</h3>
-  <label>Deck JSON URL</label>
-  <input id="cfgDeckUrl" value="./pinyin-flow-deck.json" />
-  <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
-    <button id="btnSyncNow" class="primary">Sync Now</button>
-    <button onclick="document.getElementById('dlgSettings').close()">Close</button>
+  <h3 style="margin:0 0 8px;">Deck &amp; GitHub Cloud Sync Settings</h3>
+  <div class="cfg-section" style="margin-top:6px;">
+    <h4>Local / Static Deck URL</h4>
+    <div class="edit-field">
+      <label for="cfgDeckUrl">Deck JSON URL</label>
+      <input id="cfgDeckUrl" value="./pinyin-flow-deck.json" />
+    </div>
+    <div class="sync-status info" id="syncStatus" role="status" aria-live="polite"></div>
+    <div class="cfg-btns">
+      <button id="btnSyncNow" class="primary" type="button">Sync Now</button>
+    </div>
+  </div>
+
+  <div class="cfg-section">
+    <h4>GitHub Auto-Sync (Increment Edits)</h4>
+    <div class="edit-grid-2">
+      <div class="edit-field">
+        <label for="cfgGhRepo">Repository (owner/repo)</label>
+        <input id="cfgGhRepo" value="chaulede/PY" placeholder="chaulede/PY" />
+      </div>
+      <div class="edit-field">
+        <label for="cfgGhBranch">Branch</label>
+        <input id="cfgGhBranch" value="main" placeholder="main" />
+      </div>
+    </div>
+    <div class="edit-field" style="margin-top:6px;">
+      <label for="cfgGhPath">Edits File Path</label>
+      <input id="cfgGhPath" value="py_edits.json" placeholder="py_edits.json" />
+    </div>
+    <div class="edit-field" style="margin-top:6px;">
+      <label for="cfgGhToken">GitHub PAT (Token · saved only in this browser)</label>
+      <div class="token-row">
+        <input id="cfgGhToken" type="password" autocomplete="off" placeholder="Optional: paste GitHub token for auto-upload" />
+        <button type="button" class="mini-btn" id="btnToggleToken">Show</button>
+      </div>
+    </div>
+    <div class="cfg-note">
+      Token 仅保存在当前浏览器 <code>localStorage</code> 中，代码绝不硬编码密钥。首次上传若仓库中尚无 <code>py_edits.json</code>，点击上传会自动创建。打开页面时自动按 <strong>内置基础词 &lt; 主词库 &lt; GitHub py_edits.json &lt; 本机未同步改动</strong> 顺序合并。
+    </div>
+    <div class="sync-status info" id="ghSyncStatus" role="status" aria-live="polite"></div>
+    <div class="cfg-btns">
+      <button type="button" class="mini-btn" id="btnGhSaveCfg">Save Settings</button>
+      <button type="button" class="mini-btn" id="btnGhPull">立即从云端拉取</button>
+      <button type="button" class="mini-btn" id="btnGhPush">上传全部本地编辑</button>
+      <button type="button" class="mini-btn" id="btnExportJson">导出 JSON</button>
+      <button type="button" class="mini-btn" id="btnImportJson">导入 JSON</button>
+      <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;" />
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+    <button type="button" onclick="document.getElementById('dlgSettings').close()">Close</button>
   </div>
 </dialog>
 
 <script>
+const ZERO_INI = '∅';
 const INITIALS = [
   'b','p','m','f','d','t','n','l','g','k','h',
-  'j','q','x','zh','ch','sh','r','z','c','s'
+  'j','q','x','zh','ch','sh','r','z','c','s',
+  ZERO_INI
 ];
+const ZERO_INITIAL_SYLLABLES = [
+  'a','o','e','er','ai','ei','ao','ou','an','en','ang','eng',
+  'yi','ya','ye','yao','you','yan','yin','yang','ying','yong',
+  'wu','wa','wo','wai','wei','wan','wen','wang','weng',
+  'yu','yue','yuan','yun'
+];
+const ZERO_INITIAL_SET = new Set(ZERO_INITIAL_SYLLABLES);
 const FINALS = [
   'a','o','e','i','u','ü','ai','ei','ao','ou','an','en','ang','eng','ong',
   'ia','ie','iao','iu','ian','in','iang','ing','iong',
@@ -576,13 +797,17 @@ const INI_EN_HINT = {
   g:'like "k" in sky (no puff)', k:'strong puff like "kite"', h:'soft throat "h"',
   j:'like "j" in jeep (flat tongue)', q:'strong "ch" in cheese', x:'soft "sh" in sheep',
   zh:'retroflex "j" (curl tongue)', ch:'retroflex "ch" (curl tongue)', sh:'retroflex "sh" (curl tongue)', r:'voiced retroflex "r"',
-  z:'like "ds" in kids', c:'like "ts" in cats', s:'like "s" in sun'
+  z:'like "ds" in kids', c:'like "ts" in cats', s:'like "s" in sun',
+  '∅':'zero initial (standalone vowel syllable)'
 };
 const FIN_EN_HINT = {
   a:'open "ah"', o:'rounded "aw"', e:'mid "uh/er"', i:'long "ee"', u:'rounded "oo"', 'ü':'rounded "ee" (lips tight)',
   ai:'"eye"', ei:'"ay"', ao:'"ow"', ou:'"oh"', an:'"ahn"', en:'"uhn"', ang:'"ahng"', eng:'"uhng"', ong:'"oong"',
   ia:'"yah"', ie:'"yeh"', iao:'"yow"', iu:'"yoh"', ian:'"yen"', in:'"een"', iang:'"yahng"', ing:'"eeng"', iong:'"yoong"',
-  ua:'"wah"', uo:'"wore"', uai:'"why"', ui:'"way"', uan:'"wahn"', un:'"wuhn"', uang:'"wahng"', 'üe':'"yüeh"', 'üan':'"yüen"', 'ün':'"yün"'
+  ua:'"wah"', uo:'"wore"', uai:'"why"', ui:'"way"', uan:'"wahn"', un:'"wuhn"', uang:'"wahng"', 'üe':'"yüeh"', 'üan':'"yüen"', 'ün':'"yün"',
+  er:'"are" (curled tongue)', yi:'"ee"', ya:'"yah"', ye:'"yeh"', yao:'"yow"', you:'"yoh"', yan:'"yen"', yin:'"een"', yang:'"yahng"', ying:'"eeng"', yong:'"yoong"',
+  wu:'"oo"', wa:'"wah"', wo:'"wore"', wai:'"why"', wei:'"way"', wan:'"wahn"', wen:'"wuhn"', wang:'"wahng"', weng:'"wuhng"',
+  yu:'"yü" (rounded ee)', yue:'"yüeh"', yuan:'"yüen"', yun:'"yün"'
 };
 const VALID_SYLLABLES = [
   'ba','bo','bai','bei','bao','ban','ben','bang','beng','bi','bie','biao','bian','bin','bing','bu',
@@ -654,7 +879,38 @@ const COMMON_CHAR_FALLBACK = {
   'r+u|2': ['如', '如', '如', 'like / as'],
   'z+i|1': ['资', '資', '資', 'resource'],
   'c+i|1': ['疵', '疵', '疵', 'flaw'],
-  's+i|1': ['思', '思', '思', 'think']
+  's+i|1': ['思', '思', '思', 'think'],
+  '∅+a|1': ['啊', '啊', '啊', 'ah (exclamation)'],
+  '∅+o|2': ['哦', '哦', '哦', 'oh'],
+  '∅+e|2': ['鹅', '鵝', '鵝', 'goose'],
+  '∅+er|2': ['儿', '兒', '兒', 'child / son'],
+  '∅+ai|4': ['爱', '愛', '愛', 'love'],
+  '∅+ao|4': ['奥', '奧', '奧', 'deep / mystery'],
+  '∅+ou|1': ['欧', '歐', '歐', 'Europe'],
+  '∅+an|1': ['安', '安', '安', 'safe / peace'],
+  '∅+en|1': ['恩', '恩', '恩', 'kindness / favor'],
+  '∅+yi|1': ['一', '一', '一', 'one'],
+  '∅+ya|1': ['呀', '呀', '呀', 'ah / oh'],
+  '∅+ye|4': ['夜', '夜', '夜', 'night'],
+  '∅+yao|4': ['要', '要', '要', 'want / need'],
+  '∅+you|3': ['有', '有', '有', 'have'],
+  '∅+yan|3': ['眼', '眼', '眼', 'eye'],
+  '∅+yin|1': ['音', '音', '音', 'sound'],
+  '∅+yang|2': ['羊', '羊', '羊', 'sheep'],
+  '∅+ying|1': ['英', '英', '英', 'hero / English'],
+  '∅+yong|4': ['用', '用', '用', 'use'],
+  '∅+wu|3': ['五', '五', '五', 'five'],
+  '∅+wa|1': ['蛙', '蛙', '蛙', 'frog'],
+  '∅+wo|3': ['我', '我', '我', 'I / me'],
+  '∅+wai|4': ['外', '外', '外', 'outside'],
+  '∅+wei|4': ['为', '為', '為', 'for'],
+  '∅+wan|3': ['晚', '晚', '晚', 'evening / late'],
+  '∅+wen|4': ['问', '問', '問', 'ask'],
+  '∅+wang|2': ['王', '王', '王', 'king'],
+  '∅+yu|2': ['鱼', '魚', '魚', 'fish'],
+  '∅+yue|4': ['月', '月', '月', 'moon / month'],
+  '∅+yuan|3': ['远', '遠', '遠', 'far'],
+  '∅+yun|2': ['云', '雲', '雲', 'cloud']
 };
 
 const CHAR_PY_MAP = {
@@ -663,9 +919,18 @@ const CHAR_PY_MAP = {
   '把':'bǎ','手':'shǒu','我':'wǒ','的':'de','爸':'bà','猫':'māo','貓':'māo','趴':'pā','擦':'cā',
   '玻':'bō','璃':'lí','你':'nǐ','好':'hǎo'
 };
-const SIMP_TO_TRAD_TW = { '个':'個','请':'請','紧':'緊','猫':'貓','这':'這','书':'書','学':'學','国':'國','门':'門','车':'車' };
+const SIMP_TO_TRAD_TW = {
+  '个':'個','请':'請','紧':'緊','猫':'貓','这':'這','书':'書','学':'學','国':'國','门':'門','车':'車',
+  '爱':'愛','儿':'兒','鹅':'鵝','为':'為','问':'問','鱼':'魚','远':'遠','云':'雲','说':'說','话':'話',
+  '妈':'媽','爸':'爸','师':'師','词':'詞','语':'語','汉':'漢','写':'寫','读':'讀','听':'聽','开':'開',
+  '关':'關','买':'買','卖':'賣','吃':'吃','喝':'喝','茶':'茶','饭':'飯','面':'麵','点':'點','东':'東',
+  '西':'西','南':'南','北':'北','来':'來','去':'去','回':'回','给':'給','让':'讓','对':'對','错':'錯',
+  '会':'會','能':'能','样':'樣','长':'長','两':'兩','万':'萬','亿':'億','电':'電','脑':'腦','机':'機',
+  '车':'車','飞':'飛','场':'場','店':'店','家':'家','发':'發','现':'現','过':'過','进':'進','出':'出',
+  '时':'時','间':'間','岁':'歲','年':'年','号':'號','钱':'錢','块':'塊','里':'裡','台':'臺','见':'見'
+};
 const TRAD_TO_SIMP = Object.fromEntries(Object.entries(SIMP_TO_TRAD_TW).map(([s,t]) => [t,s]));
-const TW_TO_HK = { '裏': '裏', '裡': '裏', '臺': '台', '麵': '麪', '說': '説' };
+const TW_TO_HK = { '裡': '裏', '臺': '台', '麵': '麪', '說': '説', '為': '爲', '溫': '温' };
 
 function toTrad(text, std) {
   const s = [...String(text || '')].map(ch => SIMP_TO_TRAD_TW[ch] || ch).join('');
@@ -675,7 +940,10 @@ function toSimp(text) {
   return [...String(text || '')].map(ch => TRAD_TO_SIMP[ch] || ch).join('');
 }
 function formatTrad(card, std) {
-  const base = (std === 'hk' && card.tradHK) ? card.tradHK : (card.trad || toTrad(card.simp, std));
+  const hasRealTradHK = !!(card && card.tradHK && (card.tradHK !== '字' || card.simp === '字' || card.trad === '字'));
+  const base = (std === 'hk' && hasRealTradHK)
+    ? card.tradHK
+    : ((card && card.trad) || toTrad((card && card.simp) || '', std));
   return std === 'hk' ? [...base].map(ch => TW_TO_HK[ch] || ch).join('') : base;
 }
 
@@ -705,6 +973,26 @@ const TONE_CUES = {
   0: 'Short, soft, and unstressed 🎵'
 };
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeJsonParse(raw, fallback) {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch (e) {
+    console.warn('Invalid JSON in localStorage, falling back:', e);
+    return fallback;
+  }
+}
+
 const state = {
   initial: 'b',
   final: 'a',
@@ -714,7 +1002,23 @@ const state = {
   scriptStd: localStorage.getItem('py_script_std') || 'tw',
   deckUrl: localStorage.getItem('py_deck_url') || './pinyin-flow-deck.json',
   dbDeck: {},
-  customMap: JSON.parse(localStorage.getItem('py_custom_map') || '{}'),
+  cloudEdits: safeJsonParse(localStorage.getItem('py_cloud_edits'), {}),
+  customMap: (() => {
+    const m = safeJsonParse(localStorage.getItem('py_custom_map'), {});
+    Object.values(m).forEach(v => {
+      if (v && typeof v === 'object' && v.tradHK === '字' && v.simp && v.simp !== '字') {
+        delete v.tradHK;
+      }
+    });
+    return m;
+  })(),
+  ghConfig: {
+    repo: 'chaulede/PY',
+    branch: 'main',
+    path: 'py_edits.json',
+    token: '',
+    ...safeJsonParse(localStorage.getItem('py_gh_config_v1'), {})
+  },
   writer: null,
   boardActive: false,
   jwbOpen: false,
@@ -739,6 +1043,7 @@ function addToneMark(syl, tone) {
 }
 
 function isValidPinyinCombo(ini, fin) {
+  if (ini === ZERO_INI) return ZERO_INITIAL_SET.has(fin);
   let raw = ini + fin;
   if (['j', 'q', 'x'].includes(ini) && fin.startsWith('ü')) {
     raw = ini + fin.replace('ü', 'u');
@@ -747,7 +1052,12 @@ function isValidPinyinCombo(ini, fin) {
 }
 
 function getValidFinalsForInitial(ini) {
+  if (ini === ZERO_INI) return ZERO_INITIAL_SYLLABLES.slice();
   return FINALS.filter(f => isValidPinyinCombo(ini, f));
+}
+
+function rawSyllable(ini, fin) {
+  return ini === ZERO_INI ? fin : (ini + fin);
 }
 
 function cardKey() {
@@ -755,7 +1065,7 @@ function cardKey() {
 }
 
 function getMergedDeck() {
-  return { ...BASE_CARDS, ...state.dbDeck, ...state.customMap };
+  return { ...BASE_CARDS, ...state.dbDeck, ...state.cloudEdits, ...state.customMap };
 }
 
 function buildAlignedSentenceTokens(card, sentText) {
@@ -779,7 +1089,7 @@ function buildAlignedSentenceTokens(card, sentText) {
 
 function getCurrentCard() {
   const key = cardKey();
-  const basePy = addToneMark(state.initial + state.final, state.tone);
+  const basePy = addToneMark(rawSyllable(state.initial, state.final), state.tone);
 
   if (!isValidPinyinCombo(state.initial, state.final)) {
     return {
@@ -795,48 +1105,133 @@ function getCurrentCard() {
   const hit = COMMON_CHAR_FALLBACK[key];
   const defSimp = hit ? hit[0] : '字';
   const defTradTW = hit ? hit[1] : '字';
-  const defTradHK = hit ? hit[2] : '字';
+  const defTradHK = hit ? hit[2] : '';
   const defMeaning = hit ? hit[3] : 'Use Edit to add a character';
 
   const fallback = {
     initial: state.initial, final: state.final, tone: state.tone,
     group: `${state.initial}+${state.final}`,
     tip: `Blend initial "${state.initial}" with final "${state.final}" smoothly.`,
-    py: basePy, simp: defSimp, trad: defTradTW, tradHK: defTradHK,
+    py: basePy, simp: defSimp, trad: defTradTW,
     meaning: defMeaning, struct: hit ? 'Common fallback' : 'Starter slot',
     words: [[basePy, defSimp, defTradTW, defMeaning]],
     sent: [[defSimp, basePy, defMeaning]],
     sentZhS: `${defSimp}。`, sentZhT: `${defTradTW}。`, sentEn: defMeaning, isInvalid: false
   };
+  if (defTradHK) fallback.tradHK = defTradHK;
 
   const merged = getMergedDeck();
-  return merged[key] ? { ...fallback, ...merged[key], isInvalid: false } : fallback;
+  const entry = merged[key];
+  if (entry) {
+    const out = { ...fallback, ...entry, isInvalid: false };
+    // Never let a fallback/stale '字' override tradHK of a real character card
+    if (out.tradHK === '字' && out.simp && out.simp !== '字') {
+      delete out.tradHK;
+    }
+    return out;
+  }
+  return fallback;
+}
+
+const STROKE_DATA_CDNS = [
+  ch => `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`,
+  ch => `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(ch)}.json`,
+  ch => `https://unpkg.com/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`,
+  ch => `https://fastly.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(ch)}.json`
+];
+const strokeDataCache = new Map();
+let writerMountId = 0;
+
+function loadHanziCharDataMultiCdn(ch, onComplete, onError) {
+  if (strokeDataCache.has(ch)) {
+    onComplete(strokeDataCache.get(ch));
+    return;
+  }
+  const tryAt = idx => {
+    if (idx >= STROKE_DATA_CDNS.length) {
+      if (typeof onError === 'function') onError(new Error('All stroke-data CDNs failed'));
+      return;
+    }
+    const url = STROKE_DATA_CDNS[idx](ch);
+    fetch(url, { cache: 'force-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        if (!data || !Array.isArray(data.strokes) || !data.strokes.length) {
+          throw new Error('Invalid stroke JSON');
+        }
+        strokeDataCache.set(ch, data);
+        onComplete(data);
+      })
+      .catch(() => tryAt(idx + 1));
+  };
+  tryAt(0);
 }
 
 function mountHanziWriter(charStr) {
   const frame = document.getElementById('writerFrame');
+  const statusEl = document.getElementById('writerStatus');
+  const cleanChar = [...String(charStr || '').trim()][0] || '';
+  const safeChar = escapeHtml(cleanChar || charStr);
+
+  // Skip redundant remount if the exact same character already has an active HanziWriter SVG
+  if (cleanChar && state.writer && state.mountedChar === cleanChar && frame.querySelector('svg')) {
+    return;
+  }
+
+  const mountId = ++writerMountId;
   frame.innerHTML = '<div id="character-target-div"></div>';
   state.writer = null;
-  const statusEl = document.getElementById('writerStatus');
+  state.mountedChar = '';
 
   if (typeof window.HanziWriter === 'undefined') {
-    frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+    frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${safeChar}</div>`;
     statusEl.textContent = 'Offline mode: static character preview';
     return;
   }
 
+  if (!cleanChar) {
+    statusEl.textContent = 'No character selected';
+    return;
+  }
+
   try {
-    state.writer = HanziWriter.create('character-target-div', charStr, {
-      width: 240, height: 240, padding: 12, showOutline: true,
-      strokeAnimationSpeed: 1, delayBetweenStrokes: 220, radicalColor: '#15803d',
+    state.mountedChar = cleanChar;
+    statusEl.textContent = 'Now trace the character! ✍️';
+    state.writer = HanziWriter.create('character-target-div', cleanChar, {
+      width: 192,
+      height: 192,
+      padding: 10,
+      showOutline: true,
+      strokeAnimationSpeed: 1,
+      delayBetweenStrokes: 220,
+      radicalColor: '#15803d',
+      charDataLoader: (ch, onComplete, onError) => {
+        loadHanziCharDataMultiCdn(
+          ch,
+          data => { if (mountId === writerMountId) onComplete(data); },
+          err => { if (mountId === writerMountId && typeof onError === 'function') onError(err); }
+        );
+      },
+      onLoadCharDataSuccess: () => {
+        if (mountId !== writerMountId) return;
+        statusEl.textContent = 'Now trace the character! ✍️';
+      },
       onLoadCharDataError: () => {
-        frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+        if (mountId !== writerMountId) return;
+        state.writer = null;
+        state.mountedChar = '';
+        frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${safeChar}</div>`;
         statusEl.textContent = 'No stroke data for this character';
       }
     });
-    statusEl.textContent = 'Now trace the character! ✍️';
   } catch (e) {
-    frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${charStr}</div>`;
+    if (mountId !== writerMountId) return;
+    state.writer = null;
+    state.mountedChar = '';
+    frame.innerHTML = `<div style="font-size:120px;font-weight:800;color:#1e293b;">${safeChar}</div>`;
     statusEl.textContent = 'Stroke renderer fallback';
   }
 }
@@ -867,8 +1262,10 @@ function render() {
 
   document.getElementById('pillCombo').textContent = `${state.initial} + ${state.final}`;
   document.getElementById('pillTone').textContent = TONE_LABELS[state.tone];
+  const cloudCnt = Object.keys(state.cloudEdits || {}).length;
+  const localCnt = Object.keys(state.customMap || {}).length;
   document.getElementById('deckStats').textContent =
-    `Built-in: ${Object.keys(BASE_CARDS).length} · Merged: ${Object.keys(getMergedDeck()).length} · No AI`;
+    `Built-in: ${Object.keys(BASE_CARDS).length} · Merged: ${Object.keys(getMergedDeck()).length} · Cloud Edits: ${cloudCnt}` + (localCnt ? ` · Local Pending: ${localCnt}` : '');
 
   document.getElementById('tileIni').textContent = state.initial;
   document.getElementById('tileFin').textContent = state.final;
@@ -885,13 +1282,18 @@ function render() {
 
   const frame = document.getElementById('writerFrame');
   const badges = document.getElementById('badgesBox');
+  const partsBox = document.getElementById('partsBox');
 
   if (card.isInvalid) {
+    writerMountId++;
     state.writer = null;
+    state.mountedChar = '';
     frame.innerHTML = `<div class="invalid-banner"><strong>Pronunciation only</strong><br/>No character for this combo.</div>`;
     document.getElementById('writerStatus').textContent = '';
     document.getElementById('meaningText').textContent = 'Pronunciation only';
     badges.innerHTML = '<span class="badge">Pronunciation Only</span>';
+    partsBox.style.display = 'none';
+    partsBox.innerHTML = '';
     document.querySelectorAll('#btnAnimate, #btnTrace, #btnSpeakChar, #btnToPage2')
       .forEach(el => el.style.display = 'none');
   } else {
@@ -900,9 +1302,21 @@ function render() {
     mountHanziWriter(activeChar);
     document.getElementById('meaningText').textContent = card.meaning;
     badges.innerHTML = `
-      <span class="badge">${card.struct || 'Deck'}</span>
-      <span class="badge">${isTrad ? `${tradDisplay} (${stdLabel})` : card.simp}</span>
+      <span class="badge">${escapeHtml(card.struct || 'Deck')}</span>
+      <span class="badge">${escapeHtml(isTrad ? `${tradDisplay} (${stdLabel})` : card.simp)}</span>
     `;
+    const parts = Array.isArray(card.parts) ? card.parts.filter(p => Array.isArray(p) && p[0]) : [];
+    if (parts.length) {
+      partsBox.style.display = 'flex';
+      partsBox.innerHTML = parts.map(p => {
+        const pChar = isTrad ? toTrad(p[0], state.scriptStd) : toSimp(p[0]);
+        const pMean = p[1] || '';
+        return `<span class="part-chip"><strong>${escapeHtml(pChar)}</strong>${escapeHtml(pMean)}</span>`;
+      }).join('');
+    } else {
+      partsBox.style.display = 'none';
+      partsBox.innerHTML = '';
+    }
   }
 
   // 左侧：词（简体模式下绝不显示繁体对照）
@@ -912,10 +1326,10 @@ function render() {
     const tradWord = toTrad(w[2] || simpWord, state.scriptStd);
     const mainWord = isTrad ? tradWord : simpWord;
     return `
-      <div class="word-item" data-speak="${mainWord}">
-        <div class="word-py">${w[0] || ''}</div>
-        <div class="word-zh">${mainWord}</div>
-        <div class="word-en">${w[3] || ''}</div>
+      <div class="word-item" data-speak="${escapeHtml(mainWord)}">
+        <div class="word-py">${escapeHtml(w[0] || '')}</div>
+        <div class="word-zh">${escapeHtml(mainWord)}</div>
+        <div class="word-en">${escapeHtml(w[3] || '')}</div>
       </div>
     `;
   }).join('');
@@ -936,13 +1350,13 @@ function render() {
   strip.innerHTML = alignedTokens.map(t => {
     const ch = t[0] || '';
     if (/[。！？，、；：]/.test(ch)) {
-      return `<span class="sent-punct">${ch}</span>`;
+      return `<span class="sent-punct">${escapeHtml(ch)}</span>`;
     }
     const dispCh = isTrad ? toTrad(ch, state.scriptStd) : toSimp(ch);
     return `
-      <div class="sent-tok" data-speak="${dispCh}">
-        <div class="py">${t[1] || ''}</div>
-        <div class="ch">${dispCh}</div>
+      <div class="sent-tok" data-speak="${escapeHtml(dispCh)}">
+        <div class="py">${escapeHtml(t[1] || '')}</div>
+        <div class="ch">${escapeHtml(dispCh)}</div>
       </div>
     `;
   }).join('');
@@ -952,28 +1366,392 @@ function render() {
 
   document.getElementById('sentZh').textContent = sentText;
   document.getElementById('sentEn').textContent = card.sentEn || '';
+  const tipBox = document.getElementById('sentTipBox');
+  if (card.sentTip) {
+    tipBox.style.display = 'block';
+    tipBox.textContent = `💡 Tip: ${card.sentTip}`;
+  } else {
+    tipBox.style.display = 'none';
+    tipBox.textContent = '';
+  }
   renderCharts();
 }
 
-function speak(text) {
-  if (!('speechSynthesis' in window) || !text || text === '—') return;
+let toneTimers = [];
+let flowTimer = null;
+
+function clearPlaybackTimers() {
+  toneTimers.forEach(id => clearTimeout(id));
+  toneTimers = [];
+  if (flowTimer) {
+    clearTimeout(flowTimer);
+    flowTimer = null;
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speak(text, opts = {}) {
+  if (!('speechSynthesis' in window) || !text || text === '—') {
+    if (typeof opts.onEnd === 'function') opts.onEnd();
+    return;
+  }
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
-  u.rate = 0.72;
+  u.rate = typeof opts.rate === 'number' ? opts.rate : 0.72;
   const voices = window.speechSynthesis.getVoices().filter(v => /zh/i.test(v.lang) && !/hk|yue|tw/i.test(v.lang));
   if (voices[0]) u.voice = voices[0];
+  if (typeof opts.onEnd === 'function') {
+    let called = false;
+    const done = () => { if (!called) { called = true; opts.onEnd(); } };
+    u.onend = done;
+    u.onerror = done;
+  }
   window.speechSynthesis.speak(u);
+}
+
+function getSpeakTextForCard(card) {
+  if (!card || card.isInvalid) return '';
+  return state.scriptMode === 'trad' ? formatTrad(card, state.scriptStd) : card.simp;
+}
+
+function getSpeakTextForTone(ini, fin, tone) {
+  const key = `${ini}+${fin}|${tone}`;
+  const merged = getMergedDeck();
+  const entry = merged[key];
+  if (entry && entry.simp && entry.simp !== '—' && entry.simp !== '字') {
+    return state.scriptMode === 'trad' ? formatTrad(entry, state.scriptStd) : entry.simp;
+  }
+  const hit = COMMON_CHAR_FALLBACK[key];
+  if (hit && hit[0]) {
+    return state.scriptMode === 'trad' ? (state.scriptStd === 'hk' ? hit[2] : hit[1]) : hit[0];
+  }
+  return addToneMark(rawSyllable(ini, fin), tone);
+}
+
+function speakBlend(ini, fin, tone) {
+  const card = getCurrentCard();
+  if (card && !card.isInvalid && card.simp && card.simp !== '—' && card.simp !== '字') {
+    speak(getSpeakTextForCard(card));
+    return;
+  }
+  const byTone = getSpeakTextForTone(ini, fin, tone);
+  if (/[一-鿿]/.test(byTone)) {
+    speak(byTone);
+    return;
+  }
+  if (ini === ZERO_INI) {
+    speakStandalone('fin', fin);
+    return;
+  }
+  speakStandalone('ini', ini);
+}
+
+function withCacheBust(url) {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}t=${Date.now()}`;
+}
+
+function getLocalEditsUrl() {
+  const path = (state.ghConfig && state.ghConfig.path) ? state.ghConfig.path.trim() : 'py_edits.json';
+  const fileName = path.split('/').pop() || 'py_edits.json';
+  return `./${fileName}`;
+}
+
+async function fetchLocalCloudEdits() {
+  try {
+    const res = await fetch(withCacheBust(getLocalEditsUrl()), { cache: 'no-store' });
+    if (res.status === 404) return { ok: true, missing: true, count: 0 };
+    if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+    const data = await res.json();
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      state.cloudEdits = data;
+      try { localStorage.setItem('py_cloud_edits', JSON.stringify(state.cloudEdits)); } catch (e) {}
+      return { ok: true, count: Object.keys(data).length };
+    }
+    return { ok: false, error: 'Invalid py_edits.json format' };
+  } catch (e) {
+    return { ok: false, error: e && e.message ? e.message : String(e) };
+  }
 }
 
 async function syncDeck() {
   try {
-    const res = await fetch(state.deckUrl, { cache: 'no-store' });
-    if (!res.ok) throw new Error(res.status);
-    state.dbDeck = await res.json();
+    const res = await fetch(withCacheBust(state.deckUrl), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('Deck JSON must be an object map');
+    }
+    state.dbDeck = data;
+    await fetchLocalCloudEdits();
     render();
+    return { ok: true, count: Object.keys(data).length };
   } catch (e) {
-    console.warn('Deck sync skipped:', e);
+    const msg = e && e.message ? e.message : String(e);
+    console.warn('Deck sync failed:', e);
+    await fetchLocalCloudEdits();
+    render();
+    const stats = document.getElementById('deckStats');
+    if (stats && !Object.keys(state.dbDeck).length) {
+      stats.textContent = `Built-in: ${Object.keys(BASE_CARDS).length} · Merged: ${Object.keys(getMergedDeck()).length} · Offline fallback`;
+    }
+    return { ok: false, error: msg };
+  }
+}
+
+/* ===== Lazy pinyin-pro + Dual-source No-Key Translation ===== */
+const PINYIN_PRO_CDN = 'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js';
+let pinyinProPromise = null;
+
+function loadPinyinPro() {
+  if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+    return Promise.resolve(window.pinyinPro);
+  }
+  if (pinyinProPromise) return pinyinProPromise;
+  pinyinProPromise = new Promise(resolve => {
+    const script = document.createElement('script');
+    let settled = false;
+    const finish = val => { if (!settled) { settled = true; resolve(val); } };
+    const timer = setTimeout(() => finish(null), 6000);
+    script.src = PINYIN_PRO_CDN;
+    script.async = true;
+    script.onload = () => {
+      clearTimeout(timer);
+      finish(window.pinyinPro && typeof window.pinyinPro.pinyin === 'function' ? window.pinyinPro : null);
+    };
+    script.onerror = () => {
+      clearTimeout(timer);
+      finish(null);
+    };
+    document.head.appendChild(script);
+  });
+  return pinyinProPromise;
+}
+
+function isPunct(ch) {
+  return /[。！？，、；：.,!?;:\s]/.test(ch);
+}
+
+async function computePinyinTokens(text) {
+  const chars = [...String(text || '')];
+  const lib = await loadPinyinPro();
+  if (lib) {
+    try {
+      const arr = lib.pinyin(String(text || ''), { toneType: 'symbol', type: 'array', nonZh: 'spaced' });
+      if (Array.isArray(arr) && arr.length === chars.length) {
+        return chars.map((ch, i) => isPunct(ch) ? '' : (arr[i] || '').trim());
+      }
+      const joined = lib.pinyin(String(text || ''), { toneType: 'symbol' });
+      if (typeof joined === 'string') return joined.trim().split(/\s+/);
+    } catch (e) {
+      console.warn('pinyin-pro error:', e);
+    }
+  }
+  return chars.map(ch => isPunct(ch) ? '' : (CHAR_PY_MAP[ch] || CHAR_PY_MAP[toSimp(ch)] || ''));
+}
+
+async function computePinyinString(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return '';
+  const lib = await loadPinyinPro();
+  if (lib) {
+    try {
+      return String(lib.pinyin(clean, { toneType: 'symbol' }) || '').trim();
+    } catch (e) {
+      console.warn('pinyin-pro error:', e);
+    }
+  }
+  return [...clean].filter(ch => !isPunct(ch)).map(ch => CHAR_PY_MAP[ch] || CHAR_PY_MAP[toSimp(ch)] || '').filter(Boolean).join(' ');
+}
+
+async function fetchWithTimeout(url, timeoutMs) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: ctrl.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+async function translateZhToEn(text) {
+  const q = String(text || '').trim();
+  if (!q) return '';
+  // Source 1: translate.googleapis.com (no key)
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=en&dt=t&q=${encodeURIComponent(q)}`;
+    const res = await fetchWithTimeout(url, 5000);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        const translated = data[0].map(seg => (seg && seg[0]) || '').join('').trim();
+        if (translated) return translated;
+      }
+    }
+  } catch (e) {
+    // fallback to MyMemory
+  }
+  // Source 2: MyMemory (no key)
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=zh-CN|en`;
+    const res = await fetchWithTimeout(url, 5000);
+    if (res.ok) {
+      const data = await res.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if (translated && !/MYMEMORY WARNING/i.test(translated)) return String(translated).trim();
+    }
+  } catch (e) {}
+  return '';
+}
+
+/* ===== GitHub Cloud Sync (PAT stored only in browser localStorage) ===== */
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const clean = String(b64 || '').replace(/\s+/g, '');
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function saveGhConfig() {
+  try {
+    localStorage.setItem('py_gh_config_v1', JSON.stringify(state.ghConfig));
+  } catch (e) {}
+}
+
+function parseRepo(repoStr) {
+  const parts = String(repoStr || '').trim().split('/').filter(Boolean);
+  if (parts.length !== 2) return null;
+  return { owner: parts[0], repo: parts[1] };
+}
+
+async function pullEditsFromGitHub() {
+  const parsed = parseRepo(state.ghConfig.repo);
+  if (!parsed) return { ok: false, error: 'Repository must be owner/repo' };
+  const branch = (state.ghConfig.branch || 'main').trim();
+  const path = (state.ghConfig.path || 'py_edits.json').trim().replace(/^\/+/, '');
+  const token = (state.ghConfig.token || '').trim();
+
+  // Try GitHub Contents API first if token provided; else try raw.githubusercontent.com
+  const apiUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;
+  try {
+    const headers = { Accept: 'application/vnd.github+json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+    if (res.status === 404) {
+      return { ok: true, missing: true, count: 0 };
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const meta = await res.json();
+    const text = base64ToUtf8(meta.content || '');
+    const data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('Remote edits JSON must be an object map');
+    }
+    state.cloudEdits = data;
+    try { localStorage.setItem('py_cloud_edits', JSON.stringify(state.cloudEdits)); } catch (e) {}
+    render();
+    return { ok: true, count: Object.keys(data).length, sha: meta.sha };
+  } catch (e) {
+    // Fallback to raw URL for public repos without token
+    try {
+      const rawUrl = `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${encodeURIComponent(branch)}/${path}?t=${Date.now()}`;
+      const res2 = await fetch(rawUrl, { cache: 'no-store' });
+      if (res2.status === 404) return { ok: true, missing: true, count: 0 };
+      if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+      const data2 = await res2.json();
+      if (!data2 || typeof data2 !== 'object' || Array.isArray(data2)) {
+        throw new Error('Remote edits JSON must be an object map');
+      }
+      state.cloudEdits = data2;
+      try { localStorage.setItem('py_cloud_edits', JSON.stringify(state.cloudEdits)); } catch (e2) {}
+      render();
+      return { ok: true, count: Object.keys(data2).length };
+    } catch (e2) {
+      return { ok: false, error: (e && e.message) || String(e) };
+    }
+  }
+}
+
+async function pushEditsToGitHub(commitMsg) {
+  const token = (state.ghConfig.token || '').trim();
+  if (!token) return { ok: false, needToken: true, error: 'GitHub PAT not configured' };
+  const parsed = parseRepo(state.ghConfig.repo);
+  if (!parsed) return { ok: false, error: 'Repository must be owner/repo' };
+  const branch = (state.ghConfig.branch || 'main').trim();
+  const path = (state.ghConfig.path || 'py_edits.json').trim().replace(/^\/+/, '');
+  const apiUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  };
+
+  let existingSha = null;
+  let remoteData = {};
+  try {
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    if (getRes.ok) {
+      const meta = await getRes.json();
+      existingSha = meta.sha || null;
+      if (meta.content) {
+        const parsedRemote = safeJsonParse(base64ToUtf8(meta.content), {});
+        if (parsedRemote && typeof parsedRemote === 'object') remoteData = parsedRemote;
+      }
+    } else if (getRes.status !== 404) {
+      return { ok: false, error: `Read remote failed (HTTP ${getRes.status})` };
+    }
+  } catch (e) {
+    return { ok: false, error: `Network error: ${e.message || e}` };
+  }
+
+  const pushedKeys = Object.keys(state.customMap || {});
+  const merged = { ...remoteData, ...state.cloudEdits, ...state.customMap };
+  const bodyJson = JSON.stringify(merged, null, 2) + '\n';
+
+  try {
+    const payload = {
+      message: commitMsg || `Update ${path} via Pinyin Flow (${pushedKeys.length} edits)`,
+      content: utf8ToBase64(bodyJson),
+      branch
+    };
+    if (existingSha) payload.sha = existingSha;
+
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(payload)
+    });
+    if (!putRes.ok) {
+      let detail = `HTTP ${putRes.status}`;
+      try {
+        const errJson = await putRes.json();
+        if (errJson && errJson.message) detail += `: ${errJson.message}`;
+      } catch (e) {}
+      return { ok: false, error: detail };
+    }
+
+    state.cloudEdits = merged;
+    pushedKeys.forEach(k => delete state.customMap[k]);
+    try {
+      localStorage.setItem('py_cloud_edits', JSON.stringify(state.cloudEdits));
+      localStorage.setItem('py_custom_map', JSON.stringify(state.customMap));
+    } catch (e) {}
+    render();
+    return { ok: true, count: Object.keys(merged).length, created: !existingSha };
+  } catch (e) {
+    return { ok: false, error: `Upload failed: ${e.message || e}` };
   }
 }
 
@@ -1001,10 +1779,30 @@ function initBoardAndLaser() {
   let drawing = false;
   let jwbTimer = null;
   let toastTimer = null;
+  let jwbReady = false;
 
   function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let backup = null;
+    if (canvas.width > 0 && canvas.height > 0) {
+      backup = document.createElement('canvas');
+      backup.width = canvas.width;
+      backup.height = canvas.height;
+      backup.getContext('2d').drawImage(canvas, 0, 0);
+    }
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (backup) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(backup, 0, 0, backup.width, backup.height, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
   }
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
@@ -1014,8 +1812,9 @@ function initBoardAndLaser() {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
+  window.showToast = showToast;
 
   function clearJwbTimer() {
     if (jwbTimer) { clearTimeout(jwbTimer); jwbTimer = null; }
@@ -1057,15 +1856,12 @@ function initBoardAndLaser() {
       return;
     }
     if (forceReload || !state.jwbLoaded) {
+      jwbReady = false;
       setBanner(false);
       jwbTimer = setTimeout(() => {
         setBanner(true, 'JWB is taking too long to load (8s timeout).');
       }, JWB_LOAD_TIMEOUT_MS);
-      if (forceReload && state.jwbLoaded && iframe.getAttribute('src')) {
-        iframe.src = JWB_URL;
-      } else if (!iframe.getAttribute('src')) {
-        iframe.src = JWB_URL;
-      } else if (forceReload) {
+      if (forceReload || !iframe.getAttribute('src')) {
         iframe.src = JWB_URL;
       }
       state.jwbLoaded = true;
@@ -1075,11 +1871,13 @@ function initBoardAndLaser() {
   iframe.addEventListener('load', () => {
     clearJwbTimer();
     if (iframe.getAttribute('src')) {
+      jwbReady = true;
       setBanner(false);
     }
   });
   iframe.addEventListener('error', () => {
     clearJwbTimer();
+    jwbReady = false;
     setBanner(true, 'Failed to load JWB whiteboard.');
   });
 
@@ -1190,16 +1988,21 @@ function initBoardAndLaser() {
   function sendToJwb(kind) {
     const payload = getJwbPayload(kind);
     const message = { type: 'HSK_STUDIO_INSERT', text: payload.text, pinyin: payload.pinyin, en: payload.en };
-    try {
-      if (iframe.contentWindow && typeof iframe.contentWindow.postMessage === 'function') {
-        iframe.contentWindow.postMessage(message, JWB_ORIGIN);
-      }
-    } catch (e) {
-      console.warn('JWB postMessage skipped:', e);
-    }
     const copyStr = [payload.text, payload.pinyin, payload.en].filter(Boolean).join(' · ');
     copyToClipboard(copyStr);
-    showToast('Sent to JWB & copied');
+
+    let sent = false;
+    if (state.jwbOpen && jwbReady) {
+      try {
+        if (iframe.contentWindow && typeof iframe.contentWindow.postMessage === 'function') {
+          iframe.contentWindow.postMessage(message, JWB_ORIGIN);
+          sent = true;
+        }
+      } catch (e) {
+        console.warn('JWB postMessage skipped:', e);
+      }
+    }
+    showToast(sent ? 'Sent to JWB & copied' : 'Copied to clipboard — paste once JWB finishes loading');
   }
 
   syncModeButtons();
@@ -1235,7 +2038,7 @@ function initBoardAndLaser() {
     }
   });
   document.getElementById('btnBoardExit').addEventListener('click', closeWhiteboard);
-  document.getElementById('btnBoardClear').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+  document.getElementById('btnBoardClear').addEventListener('click', () => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); });
   document.getElementById('btnPenSize').addEventListener('click', e => {
     const sizes = [2, 4, 8], labels = ['Thin', 'Medium', 'Thick'];
     const idx = (sizes.indexOf(state.penSize) + 1) % sizes.length;
@@ -1289,24 +2092,26 @@ function renderCharts() {
 
   const validFinals = getValidFinalsForInitial(state.initial);
   iniBox.innerHTML = INITIALS.map(i =>
-    `<button class="chart-btn ${i === state.initial ? 'active' : ''}" data-ini="${i}">${i}</button>`
+    `<button class="chart-btn ${i === state.initial ? 'active' : ''}" data-ini="${escapeHtml(i)}">${escapeHtml(i)}</button>`
   ).join('');
   document.getElementById('finalsCountTitle').textContent = `Finals (${validFinals.length})`;
-  document.getElementById('iniHint').textContent = `${state.initial} · ${INI_EN_HINT[state.initial] || ''}`;
+  document.getElementById('iniHint').textContent = `${state.initial === ZERO_INI ? '∅ (Zero)' : state.initial} · ${INI_EN_HINT[state.initial] || ''}`;
   document.getElementById('finHint').textContent = `${state.final} · ${FIN_EN_HINT[state.final] || ''}`;
   finBox.innerHTML = validFinals.map(f =>
-    `<button class="chart-btn ${f === state.final ? 'active' : ''}" data-fin="${f}">${f}</button>`
+    `<button class="chart-btn ${f === state.final ? 'active' : ''}" data-fin="${escapeHtml(f)}">${escapeHtml(f)}</button>`
   ).join('');
 
   iniBox.querySelectorAll('button').forEach(btn => {
     btn.addEventListener('click', () => {
+      clearPlaybackTimers();
       state.initial = btn.dataset.ini;
       const vf = getValidFinalsForInitial(state.initial);
       if (vf.length && !vf.includes(state.final)) state.final = vf[0];
       const selF = document.getElementById('selFinal');
-      selF.innerHTML = vf.map(f => `<option value="${f}">${f}</option>`).join('');
+      selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
       selF.value = state.final;
-      speakStandalone('ini', state.initial);
+      if (state.initial === ZERO_INI) speakStandalone('fin', state.final);
+      else speakStandalone('ini', state.initial);
       render();
     });
   });
@@ -1333,18 +2138,20 @@ function setViewMode(mode) {
 function initSelectors() {
   const selI = document.getElementById('selInitial');
   const selF = document.getElementById('selFinal');
-  selI.innerHTML = INITIALS.map(i => `<option value="${i}">${i}</option>`).join('');
+  selI.innerHTML = INITIALS.map(i =>
+    `<option value="${escapeHtml(i)}">${escapeHtml(i === ZERO_INI ? '∅ (Zero)' : i)}</option>`
+  ).join('');
 
   function syncFinalSelect() {
     const vf = getValidFinalsForInitial(state.initial);
-    selF.innerHTML = vf.map(f => `<option value="${f}">${f}</option>`).join('');
+    selF.innerHTML = vf.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
     if (!vf.includes(state.final)) state.final = vf[0] || FINALS[0];
     selF.value = state.final;
   }
   syncFinalSelect();
 
-  selI.addEventListener('change', e => { state.initial = e.target.value; syncFinalSelect(); render(); });
-  selF.addEventListener('change', e => { state.final = e.target.value; render(); });
+  selI.addEventListener('change', e => { clearPlaybackTimers(); state.initial = e.target.value; syncFinalSelect(); render(); });
+  selF.addEventListener('change', e => { clearPlaybackTimers(); state.final = e.target.value; render(); });
   document.querySelectorAll('.script-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       state.scriptMode = btn.dataset.script;
@@ -1358,7 +2165,7 @@ function initSelectors() {
     render();
   });
   document.querySelectorAll('.tone-btn').forEach(btn => {
-    btn.addEventListener('click', () => { state.tone = Number(btn.dataset.tone); render(); });
+    btn.addEventListener('click', () => { clearPlaybackTimers(); state.tone = Number(btn.dataset.tone); render(); });
   });
 
   document.getElementById('btnAnimate').addEventListener('click', () => {
@@ -1378,28 +2185,65 @@ function initSelectors() {
     });
   });
 
-  document.getElementById('btnToPage2').addEventListener('click', () => goToPage(2));
-  document.getElementById('btnBackPage1').addEventListener('click', () => goToPage(1));
-  document.getElementById('btnSpeakBlend').addEventListener('click', () => speak(state.initial + state.final));
-  document.getElementById('btnSpeakPy').addEventListener('click', () => speak(getCurrentCard().py));
-  document.getElementById('btnSpeakChar').addEventListener('click', () => speak(getCurrentCard().simp));
+  document.getElementById('btnToPage2').addEventListener('click', () => { clearPlaybackTimers(); goToPage(2); });
+  document.getElementById('btnBackPage1').addEventListener('click', () => { clearPlaybackTimers(); goToPage(1); });
+  document.getElementById('btnSpeakBlend').addEventListener('click', () => {
+    clearPlaybackTimers();
+    speakBlend(state.initial, state.final, state.tone);
+  });
+  document.getElementById('btnSpeakPy').addEventListener('click', () => {
+    clearPlaybackTimers();
+    const card = getCurrentCard();
+    speak(card.isInvalid ? card.py : getSpeakTextForCard(card));
+  });
+  document.getElementById('btnSpeakChar').addEventListener('click', () => {
+    clearPlaybackTimers();
+    speak(getSpeakTextForCard(getCurrentCard()));
+  });
   document.getElementById('btnSpeakSent').addEventListener('click', () => {
+    clearPlaybackTimers();
     const c = getCurrentCard();
     speak(state.scriptMode === 'trad' ? (c.sentZhT || c.sentZhS || '') : (c.sentZhS || c.sentZhT || ''));
   });
 
   document.getElementById('btnPlayFlow').addEventListener('click', () => {
+    clearPlaybackTimers();
     goToPage(1);
     const card = getCurrentCard();
-    speak(card.py);
+    const targetKey = cardKey();
+    speak(card.isInvalid ? card.py : getSpeakTextForCard(card));
     if (card.isInvalid) return;
-    if (state.writer) state.writer.animateCharacter();
-    setTimeout(() => goToPage(2), 1800);
+
+    const advanceToPage2 = () => {
+      if (flowTimer) { clearTimeout(flowTimer); flowTimer = null; }
+      if (cardKey() === targetKey && state.page === 1) {
+        goToPage(2);
+      }
+    };
+
+    if (state.writer) {
+      flowTimer = setTimeout(advanceToPage2, 6500);
+      state.writer.animateCharacter({
+        onComplete: () => {
+          if (flowTimer) { clearTimeout(flowTimer); flowTimer = null; }
+          flowTimer = setTimeout(advanceToPage2, 450);
+        }
+      });
+    } else {
+      flowTimer = setTimeout(advanceToPage2, 1800);
+    }
   });
 
   document.getElementById('btnCompareTones').addEventListener('click', () => {
-    const base = state.initial + state.final;
-    [1,2,3,4].forEach((t, i) => setTimeout(() => speak(addToneMark(base, t)), i * 750));
+    clearPlaybackTimers();
+    const ini = state.initial;
+    const fin = state.final;
+    [1, 2, 3, 4, 0].forEach((t, i) => {
+      const tid = setTimeout(() => {
+        speak(getSpeakTextForTone(ini, fin, t), { rate: t === 0 ? 0.85 : 0.72 });
+      }, i * 820);
+      toneTimers.push(tid);
+    });
   });
 
   document.getElementById('btnPrev').addEventListener('click', () => {
@@ -1430,42 +2274,461 @@ function initSelectors() {
     render();
   });
 
+  /* ===== 3-Section Full Editor (字 / 词 / 句) with Auto Pinyin & English ===== */
+  const autoHintEl = document.getElementById('autoFillStatus');
+  const setAutoHint = msg => { if (autoHintEl) autoHintEl.textContent = msg; };
+  const debounceMap = new Map();
+  function debounce(key, fn, ms) {
+    if (debounceMap.has(key)) clearTimeout(debounceMap.get(key));
+    debounceMap.set(key, setTimeout(() => { debounceMap.delete(key); fn(); }, ms));
+  }
+
+  function addPartRow(part = '', mean = '') {
+    const list = document.getElementById('edPartsList');
+    const row = document.createElement('div');
+    row.className = 'edit-part-row';
+    row.innerHTML = `
+      <input class="edit-row-input part-ch" placeholder="部件" value="${escapeHtml(part)}" />
+      <input class="edit-row-input part-mean" placeholder="英文释义 (e.g. water radical)" value="${escapeHtml(mean)}" />
+      <button type="button" class="mini-btn danger part-del" title="Remove part">×</button>
+    `;
+    const chInput = row.querySelector('.part-ch');
+    const meanInput = row.querySelector('.part-mean');
+    meanInput.addEventListener('input', () => { meanInput.dataset.manual = '1'; });
+    chInput.addEventListener('input', () => {
+      const val = chInput.value.trim();
+      if (!val) return;
+      debounce(`part_en_${Math.random()}`, async () => {}, 0);
+      if (row._enTimer) clearTimeout(row._enTimer);
+      row._enTimer = setTimeout(async () => {
+        if (!meanInput.dataset.manual || !meanInput.value.trim()) {
+          const en = await translateZhToEn(val);
+          if (en && (!meanInput.dataset.manual || !meanInput.value.trim())) {
+            meanInput.value = en;
+            setAutoHint(`Auto-translated part "${val}"`);
+          }
+        }
+      }, 500);
+    });
+    row.querySelector('.part-del').addEventListener('click', () => row.remove());
+    list.appendChild(row);
+  }
+
+  function addWordRow(py = '', simp = '', trad = '', en = '') {
+    const list = document.getElementById('edWordsList');
+    const row = document.createElement('div');
+    row.className = 'edit-grid-4 word-edit-row';
+    row.innerHTML = `
+      <input class="edit-row-input w-simp" placeholder="简体词组" value="${escapeHtml(simp)}" />
+      <input class="edit-row-input w-trad" placeholder="繁體 (auto)" value="${escapeHtml(trad)}" />
+      <input class="edit-row-input w-py" placeholder="拼音 (auto)" value="${escapeHtml(py)}" />
+      <input class="edit-row-input w-en" placeholder="英文释义 (auto)" value="${escapeHtml(en)}" />
+      <button type="button" class="mini-btn danger w-del" title="Delete word">×</button>
+    `;
+    const simpEl = row.querySelector('.w-simp');
+    const tradEl = row.querySelector('.w-trad');
+    const pyEl = row.querySelector('.w-py');
+    const enEl = row.querySelector('.w-en');
+
+    tradEl.addEventListener('input', () => { tradEl.dataset.manual = '1'; });
+    pyEl.addEventListener('input', () => { pyEl.dataset.manual = '1'; });
+    enEl.addEventListener('input', () => { enEl.dataset.manual = '1'; });
+
+    simpEl.addEventListener('input', () => {
+      const val = simpEl.value.trim();
+      if (!val) return;
+      if (!tradEl.dataset.manual || !tradEl.value.trim()) {
+        tradEl.value = toTrad(val, state.scriptStd);
+      }
+      if (row._pyTimer) clearTimeout(row._pyTimer);
+      row._pyTimer = setTimeout(async () => {
+        if (!pyEl.dataset.manual || !pyEl.value.trim()) {
+          const autoPy = await computePinyinString(val);
+          if (autoPy && (!pyEl.dataset.manual || !pyEl.value.trim())) {
+            pyEl.value = autoPy;
+            setAutoHint(`Auto-filled pinyin for "${val}"`);
+          }
+        }
+      }, 350);
+      if (row._enTimer) clearTimeout(row._enTimer);
+      row._enTimer = setTimeout(async () => {
+        if (!enEl.dataset.manual || !enEl.value.trim()) {
+          const autoEn = await translateZhToEn(val);
+          if (autoEn && (!enEl.dataset.manual || !enEl.value.trim())) {
+            enEl.value = autoEn;
+            setAutoHint(`Auto-translated "${val}"`);
+          } else if (!autoEn) {
+            setAutoHint('Auto-translate unavailable (edit manually)');
+          }
+        }
+      }, 500);
+    });
+    row.querySelector('.w-del').addEventListener('click', () => row.remove());
+    list.appendChild(row);
+  }
+
+  const edSimpEl = document.getElementById('edSimp');
+  const edTradEl = document.getElementById('edTrad');
+  const edTradHKEl = document.getElementById('edTradHK');
+  const edMeaningEl = document.getElementById('edMeaning');
+  const edTipEl = document.getElementById('edTip');
+  const edSentZhSEl = document.getElementById('edSentZhS');
+  const edSentZhTEl = document.getElementById('edSentZhT');
+  const edSentPyEl = document.getElementById('edSentPy');
+  const edSentEnEl = document.getElementById('edSentEn');
+  const edSentTipEl = document.getElementById('edSentTip');
+
+  edTradEl.addEventListener('input', () => { edTradEl.dataset.manual = '1'; });
+  edMeaningEl.addEventListener('input', () => { edMeaningEl.dataset.manual = '1'; });
+  edSentZhTEl.addEventListener('input', () => { edSentZhTEl.dataset.manual = '1'; });
+  edSentPyEl.addEventListener('input', () => { edSentPyEl.dataset.manual = '1'; });
+  edSentEnEl.addEventListener('input', () => { edSentEnEl.dataset.manual = '1'; });
+
+  async function autoFillCharEn(force) {
+    const val = edSimpEl.value.trim();
+    if (!val) return;
+    if (!force && edMeaningEl.dataset.manual && edMeaningEl.value.trim()) return;
+    setAutoHint('Translating character...');
+    const en = await translateZhToEn(val);
+    if (en) {
+      edMeaningEl.value = en;
+      if (force) delete edMeaningEl.dataset.manual;
+      setAutoHint(`Auto-translated "${val}"`);
+    } else {
+      setAutoHint('Auto-translate unavailable (edit manually)');
+    }
+  }
+
+  async function autoFillSentPy(force) {
+    const val = edSentZhSEl.value.trim();
+    if (!val) return;
+    if (!force && edSentPyEl.dataset.manual && edSentPyEl.value.trim()) return;
+    const tokens = await computePinyinTokens(val);
+    const nonPunct = tokens.filter(Boolean);
+    if (nonPunct.length) {
+      edSentPyEl.value = nonPunct.join(' ');
+      if (force) delete edSentPyEl.dataset.manual;
+      setAutoHint('Auto-filled sentence pinyin');
+    }
+  }
+
+  async function autoFillSentEn(force) {
+    const val = edSentZhSEl.value.trim();
+    if (!val) return;
+    if (!force && edSentEnEl.dataset.manual && edSentEnEl.value.trim()) return;
+    setAutoHint('Translating sentence...');
+    const en = await translateZhToEn(val);
+    if (en) {
+      edSentEnEl.value = en;
+      if (force) delete edSentEnEl.dataset.manual;
+      setAutoHint('Auto-translated sentence');
+    } else {
+      setAutoHint('Auto-translate unavailable (edit manually)');
+    }
+  }
+
+  edSimpEl.addEventListener('input', () => {
+    const val = edSimpEl.value.trim();
+    if (!val) return;
+    if (!edTradEl.dataset.manual || !edTradEl.value.trim()) {
+      edTradEl.value = toTrad(val, state.scriptStd);
+    }
+    debounce('char_en', () => autoFillCharEn(false), 500);
+  });
+
+  edSentZhSEl.addEventListener('input', () => {
+    const val = edSentZhSEl.value.trim();
+    if (!val) return;
+    if (!edSentZhTEl.dataset.manual || !edSentZhTEl.value.trim()) {
+      edSentZhTEl.value = toTrad(val, state.scriptStd);
+    }
+    debounce('sent_py', () => autoFillSentPy(false), 350);
+    debounce('sent_en', () => autoFillSentEn(false), 500);
+  });
+
+  document.getElementById('btnAutoCharTrad').addEventListener('click', () => {
+    edTradEl.value = toTrad(edSimpEl.value.trim(), state.scriptStd);
+    delete edTradEl.dataset.manual;
+  });
+  document.getElementById('btnAutoCharEn').addEventListener('click', () => autoFillCharEn(true));
+  document.getElementById('btnAutoSentTrad').addEventListener('click', () => {
+    edSentZhTEl.value = toTrad(edSentZhSEl.value.trim(), state.scriptStd);
+    delete edSentZhTEl.dataset.manual;
+  });
+  document.getElementById('btnAutoSentPy').addEventListener('click', () => autoFillSentPy(true));
+  document.getElementById('btnAutoSentEn').addEventListener('click', () => autoFillSentEn(true));
+  document.getElementById('btnAddPart').addEventListener('click', () => addPartRow('', ''));
+  document.getElementById('btnAddWord').addEventListener('click', () => addWordRow('', '', '', ''));
+
   document.getElementById('btnEdit').addEventListener('click', () => {
     const card = getCurrentCard();
-    document.getElementById('edSimp').value = card.isInvalid ? '' : card.simp;
-    document.getElementById('edTrad').value = card.isInvalid ? '' : (card.trad || '');
-    document.getElementById('edMeaning').value = card.isInvalid ? '' : card.meaning;
-    document.getElementById('edTip').value = card.tip || '';
+    const editStatus = document.getElementById('editStatus');
+    editStatus.textContent = '';
+    setAutoHint('Auto Pinyin + English ready');
+    document.getElementById('editDlgTitle').textContent = `Edit Card · ${card.py || cardKey()}`;
+
+    if (card.isInvalid) {
+      editStatus.textContent = 'Invalid syllable combo cannot be saved. Select a valid syllable first.';
+      document.getElementById('btnSaveEdit').disabled = true;
+    } else {
+      document.getElementById('btnSaveEdit').disabled = false;
+    }
+
+    // Clear manual flags on open
+    [edTradEl, edMeaningEl, edSentZhTEl, edSentPyEl, edSentEnEl].forEach(el => delete el.dataset.manual);
+
+    edSimpEl.value = card.isInvalid ? '' : (card.simp || '');
+    edTradEl.value = card.isInvalid ? '' : (card.trad || '');
+    edTradHKEl.value = card.isInvalid ? '' : (card.tradHK || '');
+    edMeaningEl.value = card.isInvalid ? '' : (card.meaning || '');
+    edTipEl.value = card.tip || '';
+
+    const partsList = document.getElementById('edPartsList');
+    partsList.innerHTML = '';
+    const existingParts = Array.isArray(card.parts) ? card.parts : [];
+    existingParts.forEach(p => { if (Array.isArray(p)) addPartRow(p[0] || '', p[1] || ''); });
+
+    const wordsList = document.getElementById('edWordsList');
+    wordsList.innerHTML = '';
+    const existingWords = Array.isArray(card.words) ? card.words : [];
+    existingWords.forEach(w => { if (Array.isArray(w)) addWordRow(w[0] || '', w[1] || '', w[2] || '', w[3] || ''); });
+    if (!existingWords.length && !card.isInvalid) addWordRow('', '', '', '');
+
+    edSentZhSEl.value = card.isInvalid ? '' : (card.sentZhS || '');
+    edSentZhTEl.value = card.isInvalid ? '' : (card.sentZhT || '');
+    const sentArr = Array.isArray(card.sent) ? card.sent : [];
+    const sentPyStr = sentArr
+      .filter(t => Array.isArray(t) && t[0] && !/[。！？，、；：]/.test(t[0]))
+      .map(t => (t[1] || '').trim())
+      .filter(Boolean)
+      .join(' ');
+    edSentPyEl.value = sentPyStr;
+    edSentEnEl.value = card.isInvalid ? '' : (card.sentEn || '');
+    edSentTipEl.value = card.isInvalid ? '' : (card.sentTip || '');
+
+    loadPinyinPro();
     document.getElementById('dlgEdit').showModal();
   });
 
-  document.getElementById('btnSaveEdit').addEventListener('click', () => {
+  document.getElementById('btnSaveEdit').addEventListener('click', async () => {
     const key = cardKey(), card = getCurrentCard();
-    const simp = document.getElementById('edSimp').value.trim() || '字';
-    const trad = document.getElementById('edTrad').value.trim() || simp;
-    const meaning = document.getElementById('edMeaning').value.trim();
-    const tip = document.getElementById('edTip').value.trim();
-    state.customMap[key] = {
-      ...card, simp, trad, meaning, tip,
-      words: [[card.py, simp, trad, meaning]],
-      sent: [[simp, card.py, meaning]],
-      sentZhS: `${simp}。`, sentZhT: `${trad}。`, sentEn: meaning
+    const editStatus = document.getElementById('editStatus');
+    if (card.isInvalid) {
+      editStatus.textContent = 'Cannot save an invalid syllable combo.';
+      return;
+    }
+
+    const simp = edSimpEl.value.trim() || card.simp || '字';
+    const trad = edTradEl.value.trim() || card.trad || simp;
+    const tradHK = edTradHKEl.value.trim();
+    const meaning = edMeaningEl.value.trim();
+    const tip = edTipEl.value.trim();
+
+    const parts = Array.from(document.querySelectorAll('#edPartsList .edit-part-row'))
+      .map(r => [r.querySelector('.part-ch').value.trim(), r.querySelector('.part-mean').value.trim()])
+      .filter(p => p[0]);
+
+    const words = Array.from(document.querySelectorAll('#edWordsList .word-edit-row'))
+      .map(r => {
+        const wSimp = r.querySelector('.w-simp').value.trim();
+        const wTrad = r.querySelector('.w-trad').value.trim() || toTrad(wSimp, state.scriptStd);
+        const wPy = r.querySelector('.w-py').value.trim();
+        const wEn = r.querySelector('.w-en').value.trim();
+        return [wPy, wSimp, wTrad, wEn];
+      })
+      .filter(w => w[1]);
+
+    const sentZhS = edSentZhSEl.value.trim();
+    const sentZhT = edSentZhTEl.value.trim() || (sentZhS ? toTrad(sentZhS, state.scriptStd) : '');
+    const sentPyTokens = edSentPyEl.value.trim().split(/\s+/).filter(Boolean);
+    const sentEn = edSentEnEl.value.trim();
+    const sentTip = edSentTipEl.value.trim();
+
+    let pyIdx = 0;
+    const sent = sentZhS ? [...sentZhS].map(ch => {
+      if (/[。！？，、；：]/.test(ch)) return [ch, '', ''];
+      return [ch, sentPyTokens[pyIdx++] || '', ''];
+    }) : (Array.isArray(card.sent) ? card.sent : []);
+
+    const existing = state.customMap[key] || {};
+    const updated = {
+      ...existing,
+      py: card.py,
+      simp,
+      trad,
+      meaning,
+      tip,
+      parts,
+      words,
+      sent,
+      sentZhS,
+      sentZhT,
+      sentEn,
+      sentTip
     };
-    localStorage.setItem('py_custom_map', JSON.stringify(state.customMap));
+    if (tradHK) updated.tradHK = tradHK;
+    else if (trad !== card.trad) delete updated.tradHK;
+
+    state.customMap[key] = updated;
+    try {
+      localStorage.setItem('py_custom_map', JSON.stringify(state.customMap));
+    } catch (e) {
+      editStatus.textContent = `Save failed: ${e.message || e}`;
+      return;
+    }
+
+    editStatus.textContent = '';
     document.getElementById('dlgEdit').close();
     render();
+
+    if (state.ghConfig && state.ghConfig.token && state.ghConfig.token.trim()) {
+      if (window.showToast) window.showToast('Uploading edit to GitHub...');
+      const res = await pushEditsToGitHub(`Update ${key} (${simp}) via Pinyin Flow`);
+      if (res.ok) {
+        if (window.showToast) window.showToast(res.created ? `Created & synced ${state.ghConfig.path}` : `Synced to GitHub (${res.count} edits)`);
+      } else {
+        if (window.showToast) window.showToast(`Saved locally; GitHub sync failed: ${res.error}`);
+      }
+    } else {
+      if (window.showToast) window.showToast('Saved locally. Add GitHub Token in Settings to auto-sync.');
+    }
+  });
+
+  /* ===== Settings & GitHub Sync Controls ===== */
+  function readGhFormIntoState() {
+    state.ghConfig.repo = document.getElementById('cfgGhRepo').value.trim() || 'chaulede/PY';
+    state.ghConfig.branch = document.getElementById('cfgGhBranch').value.trim() || 'main';
+    state.ghConfig.path = document.getElementById('cfgGhPath').value.trim() || 'py_edits.json';
+    state.ghConfig.token = document.getElementById('cfgGhToken').value.trim();
+    saveGhConfig();
+  }
+
+  document.getElementById('btnToggleToken').addEventListener('click', e => {
+    const inp = document.getElementById('cfgGhToken');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    e.target.textContent = isPw ? 'Hide' : 'Show';
   });
 
   document.getElementById('btnSettings').addEventListener('click', () => {
     document.getElementById('cfgDeckUrl').value = state.deckUrl;
+    document.getElementById('cfgGhRepo').value = state.ghConfig.repo || 'chaulede/PY';
+    document.getElementById('cfgGhBranch').value = state.ghConfig.branch || 'main';
+    document.getElementById('cfgGhPath').value = state.ghConfig.path || 'py_edits.json';
+    document.getElementById('cfgGhToken').value = state.ghConfig.token || '';
+    const st = document.getElementById('syncStatus');
+    st.className = 'sync-status info';
+    st.textContent = Object.keys(state.dbDeck).length
+      ? `Currently loaded: ${Object.keys(state.dbDeck).length} deck entries.`
+      : 'No external deck loaded yet (using built-in cards).';
+    const gst = document.getElementById('ghSyncStatus');
+    gst.className = 'sync-status info';
+    gst.textContent = `Cloud edits: ${Object.keys(state.cloudEdits || {}).length} · Local pending: ${Object.keys(state.customMap || {}).length}`;
     document.getElementById('dlgSettings').showModal();
   });
 
+  document.getElementById('btnGhSaveCfg').addEventListener('click', () => {
+    readGhFormIntoState();
+    const gst = document.getElementById('ghSyncStatus');
+    gst.className = 'sync-status ok';
+    gst.textContent = state.ghConfig.token ? 'Settings & token saved locally.' : 'Settings saved (no token; local-only mode).';
+  });
+
+  document.getElementById('btnGhPull').addEventListener('click', async () => {
+    readGhFormIntoState();
+    const gst = document.getElementById('ghSyncStatus');
+    gst.className = 'sync-status info';
+    gst.textContent = 'Pulling from GitHub...';
+    const res = await pullEditsFromGitHub();
+    if (res.ok) {
+      gst.className = 'sync-status ok';
+      gst.textContent = res.missing
+        ? `${state.ghConfig.path} not created yet (click Push to create).`
+        : `Pulled ${res.count} cloud edits from GitHub.`;
+    } else {
+      gst.className = 'sync-status err';
+      gst.textContent = `Pull failed: ${res.error}`;
+    }
+  });
+
+  document.getElementById('btnGhPush').addEventListener('click', async () => {
+    readGhFormIntoState();
+    const gst = document.getElementById('ghSyncStatus');
+    if (!state.ghConfig.token) {
+      gst.className = 'sync-status err';
+      gst.textContent = 'Please enter a GitHub PAT token first.';
+      return;
+    }
+    gst.className = 'sync-status info';
+    gst.textContent = 'Uploading edits to GitHub...';
+    const res = await pushEditsToGitHub(`Sync edits to ${state.ghConfig.path} via Pinyin Flow`);
+    if (res.ok) {
+      gst.className = 'sync-status ok';
+      gst.textContent = res.created
+        ? `Created ${state.ghConfig.path} with ${res.count} entries!`
+        : `Uploaded ${res.count} entries to GitHub.`;
+    } else {
+      gst.className = 'sync-status err';
+      gst.textContent = `Upload failed: ${res.error}`;
+    }
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const merged = { ...state.cloudEdits, ...state.customMap };
+    const blob = new Blob([JSON.stringify(merged, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (state.ghConfig.path || 'py_edits.json').split('/').pop() || 'py_edits.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importJsonFile').click();
+  });
+
+  document.getElementById('importJsonFile').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    const gst = document.getElementById('ghSyncStatus');
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('JSON must be an object map');
+      }
+      state.customMap = { ...state.customMap, ...data };
+      localStorage.setItem('py_custom_map', JSON.stringify(state.customMap));
+      render();
+      gst.className = 'sync-status ok';
+      gst.textContent = `Imported ${Object.keys(data).length} entries into local edits.`;
+    } catch (err) {
+      gst.className = 'sync-status err';
+      gst.textContent = `Import failed: ${err.message || err}`;
+    }
+    e.target.value = '';
+  });
+
   document.getElementById('btnSyncNow').addEventListener('click', async () => {
+    const btn = document.getElementById('btnSyncNow');
+    const st = document.getElementById('syncStatus');
     state.deckUrl = document.getElementById('cfgDeckUrl').value.trim() || './pinyin-flow-deck.json';
-    localStorage.setItem('py_deck_url', state.deckUrl);
-    await syncDeck();
-    document.getElementById('dlgSettings').close();
+    try {
+      localStorage.setItem('py_deck_url', state.deckUrl);
+    } catch (e) {}
+    btn.disabled = true;
+    st.className = 'sync-status info';
+    st.textContent = 'Syncing deck & edits...';
+    const result = await syncDeck();
+    btn.disabled = false;
+    if (result.ok) {
+      st.className = 'sync-status ok';
+      st.textContent = `Synced ${result.count} deck entries + ${Object.keys(state.cloudEdits || {}).length} cloud edits.`;
+    } else {
+      st.className = 'sync-status err';
+      st.textContent = `Sync failed (${result.error}). Check URL or network and retry.`;
+    }
   });
 }
 
